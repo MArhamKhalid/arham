@@ -22,9 +22,8 @@
 }
 
 body {
-  background: var(--background);
+  background: var(--background), var(--second);
   color: var(--text-color);
-  background: var(--second);
   border: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }

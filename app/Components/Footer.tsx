@@ -21,7 +21,7 @@ const Socialicons = [
 const Footer = () => {
   return (
     <>
-    <footer className="footer w-full flex flex-col items-center relative bg-second">
+    <footer className="footer w-full flex flex-col items-center relative bg-gray-200">
         <div className='flex justify-center  absolute inset-0 opacity-8'>
             <img src="/assets/img/logo_black_transparent.png" alt='footer logo' className="footer-logo logos"/>
 
