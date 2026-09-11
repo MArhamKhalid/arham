@@ -1,19 +1,19 @@
 import React from 'react'
 const Socialicons = [
     {
-        imagePath: "assets/icons/linkedin.svg",
+        iconPath: "fa-brands fa-facebook-f",
         Sociallink: "https://www.linkedin.com/in/arhamkhalid2003/"
     },
     {
-        imagePath: "assets/icons/instagram.svg",
+        iconPath: "fa-brands fa-instagram",
         Sociallink: "#"
     },
     {
-        imagePath: "assets/icons/facebook.svg",
+        iconPath: "fa-brands fa-linkedin-in",
         Sociallink: "#"
     },
     {
-        imagePath: "assets/icons/github.svg",
+        iconPath: "fa-brands fa-github",
         Sociallink: "https://github.com/arhamk12"
     },
 ]
@@ -21,22 +21,23 @@ const Socialicons = [
 const Footer = () => {
   return (
     <>
-    <footer className="footer w-full flex flex-col items-center relative bg-gray-200">
+    <footer className="footer w-full flex flex-col items-center relative bg-background">
         <div className='flex justify-center  absolute inset-0 opacity-8'>
-            <img src="/assets/img/logo_black_transparent.png" alt='footer logo' className="footer-logo logos"/>
+            <img src="/assets/img/logo_brown_theme.png" alt='footer logo' className="footer-logo logos"/>
 
         </div>
         <div className="footer-section flex justify-between w-full px-25 py-30 relative z-1">
             {/* <div className='flex justify-center'> */}
                 <div className="flex flex-col gap-y-4" >
                     <div className="footer-img">
-                        <img src="/assets/img/logo_black_transparent.png" alt='footer logo' className="footer-logo logos w-12 "/>
+                        <img src="/assets/img/logo_brown_theme.png" alt='footer logo' className="footer-logo logos w-12 "/>
                         <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit.<br/> Ipsa sit obcaecati libero quam et veritatis commodi.</p>
                     </div>
                     <div className="max-w-max h-[34px] flex items-center gap-x-7" >
                         {Socialicons.map((Socialicon , i) => (
-                        <a href={Socialicon.Sociallink} className='cursor-pointer w-[34px] h-full flex justify-center items-center border-2 border-foreground rounded-full hover:bg-foreground hover:-translate-y-[10px] duration-300 ease-in-out '  key={i}>
-                            <img src={Socialicon.imagePath} alt="" className='object-cover w-7 h-7 p-1 stroke-white'/>
+                        <a href={Socialicon.Sociallink} className='group w-10 h-10 flex justify-center items-center border-2 border-foreground rounded-full hover:bg-foreground hover:-translate-y-[10px] duration-300 ease-in-out '  key={i}>
+                            {/* <img src={Socialicon.imagePath} alt="" className='object-cover w-7 h-7 p-1 stroke-white'/> */}
+                            <i className={`${Socialicon.iconPath} text-lg text-foreground group-hover:text-background rounded-full `}></i>
                         </a>
                         ))}
                     </div>

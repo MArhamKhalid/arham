@@ -2,19 +2,19 @@ import React from 'react'
 
 const Socialicons = [
     {
-        imagePath: "assets/icons/linkedin.svg",
+        iconPath: "fa-brands fa-facebook-f",
         Sociallink: "https://www.linkedin.com/in/arhamkhalid2003/"
     },
     {
-        imagePath: "assets/icons/instagram.svg",
+        iconPath: "fa-brands fa-instagram",
         Sociallink: "#"
     },
     {
-        imagePath: "assets/icons/facebook.svg",
+        iconPath: "fa-brands fa-linkedin-in",
         Sociallink: "#"
     },
     {
-        imagePath: "assets/icons/github.svg",
+        iconPath: "fa-brands fa-github",
         Sociallink: "https://github.com/arhamk12"
     },
 ]
@@ -22,9 +22,9 @@ const Socialicons = [
 const Hero = () => {
   return (
     <>
-    <section className="home w-full h-dvh bg-background flex justify-between items-center pt-30 pb-25 overflow-hidden" id="home">
-        <div className=' w-full h-full flex justify-between items-center px-25'>
-            <div  className="home-content w-[40vw] h-[50vh] flex flex-col gap-y-4 py-20 ">
+    <section className="home w-full h-dvh bg-background flex items-end pt-30 pb-25  overflow-hidden" id="home">
+        <div className=' w-full h-[92%] flex justify-between items-center px-25 '>
+            <div  className="home-content w-[40vw] h-[50vh] flex flex-col gap-y-8 py-20 ">
                 <div>
                     <h1 className='text-8xl font-bold text-color'>Hi, It's <span>Arham</span></h1>
                     <h3  className="text-animation text-5xl">And I'm a <span className='typinSpan text-foreground font-bold'>Software Engineer</span></h3>
@@ -36,10 +36,11 @@ const Hero = () => {
                     </p>
                 </div>
 
-                <div className=" max-w-max h-[44px] flex items-center gap-x-10" >
+                <div className=" max-w-max h-[44px] flex items-center gap-x-10 " >
                     {Socialicons.map((Socialicon , i) => (
-                    <a href={Socialicon.Sociallink} className='cursor-pointer w-max h-full flex justify-center items-center border-2 border-foreground rounded-full hover:bg-foreground hover:-translate-y-[10px] duration-300 ease-in-out '  key={i}>
-                        <img src={Socialicon.imagePath} alt="" className='object-cover w-10 h-10 p-1.5 hover:filler-foreground rounded-full'/>
+                    <a href={Socialicon.Sociallink} className='group w-12 h-12 flex justify-center items-center border-2 border-foreground rounded-full hover:bg-foreground hover:-translate-y-[10px] duration-300 ease-in-out '  key={i}>
+                        {/* <img src={Socialicon.imagePath} alt="" className='object-cover w-10 h-10 p-1.5 hover:filler-foreground rounded-full'/> */}
+                        <i className={`${Socialicon.iconPath} text-lg text-foreground group-hover:text-background rounded-full `}></i>
                     </a>
                     ))}
                 </div>
@@ -51,7 +52,7 @@ const Hero = () => {
             
             <div  className=" w-[40vw] h-full flex justify-center items-center" >
                 <div  className=" w-[44vw] h-[74vh] bg-foreground rounded-full flex justify-center items-center">
-                    <img src="/assets/img/arham3.png" alt='Profile img' className=' w-[98%] h-[98%] object-cover object-top rounded-full' />
+                    <img src="/assets/img/arham3-removebg-preview.png" alt='Profile img' className=' w-[98%] h-[98%] object-cover object-top rounded-full' />
                 </div>
             </div>
         </div>

@@ -73,7 +73,7 @@ const rightcards = [
 const Skills = () => {
   return (
     <>
-    <section className="Skills w-full h-[150vh] lg:h-dvh bg-gray-200 flex flex-col justify-between items-center py-25 px-25" id="Skills">
+    <section className="Skills w-full h-[150vh] lg:h-dvh bg-background flex flex-col justify-between items-center py-25 px-25" id="Skills">
       <h2 className="heading text-8xl font-bold h-[10vh]">Skills</h2>
       <div className="w-full h-[25vh] flex justify-center">
 
@@ -84,8 +84,8 @@ const Skills = () => {
                     <span className='w-[50px]'><img src={centercard.imagePath} alt={centercard.imagePath} /></span>
                     <p className="percentage">{centercard.percent}</p>
                 </div>
-                <div className="bar relative h-[15%] bg-background rounded-full">
-                    <span className="progress absolute h-full bar bg-foreground shadow-[0_0_20px_rgba(168,85,247,0.35)] rounded-full" style={{ width: centercard.bar }} data-count="35"></span>
+                <div className="bar relative h-[15%] bg-foreground rounded-full">
+                    <span className="progress absolute h-full bar  bg-[var(--text-color)] shadow-[0_0_20px_var(--text-color)] rounded-full" style={{ width: centercard.bar }}></span>
                 </div>
             </div>
           ))}
@@ -102,8 +102,8 @@ const Skills = () => {
                     <span className='w-[40px]'><img src={leftcard.imagePath} alt={leftcard.imagePath} /></span>
                     <p className="percentage">{leftcard.percent}</p>
                 </div>
-                <div className="bar relative h-[20%] bg-background rounded-full">
-                    <span className="progress absolute h-full bar bg-foreground shadow-[0_0_20px_rgba(168,85,247,0.35)] rounded-full" style={{ width: leftcard.bar }} data-count="35"></span>
+                <div className="bar relative h-[20%] bg-foreground rounded-full">
+                    <span className="progress absolute h-full bar  bg-[var(--text-color)] shadow-[0_0_20px_var(--text-color)] rounded-full" style={{ width: leftcard.bar }} data-count="35"></span>
                 </div>
             </div>
           ))}
@@ -111,7 +111,7 @@ const Skills = () => {
         </div>
 
         <div className="skills-main-middle w-full h-[90%] flex flex-col gap-y-10 items-center justify-start border-l border-foreground">
-          <h3 className='text-4xl text-left w-[70%] font-bold'>Libararies</h3>
+          <h3 className='text-4xl text-left w-[70%] font-bold'>Libraries</h3>
           <div className='w-full flex flex-col items-center h-[90%] justify-evenly'>
           {middlecards.map((middlecard, i) => (
             <div className="progress-bar h-[70px] w-[70%] flex flex-col justify-between" key={i}>
@@ -119,8 +119,8 @@ const Skills = () => {
                     <span className='w-[40px]'><img src={middlecard.imagePath} alt={middlecard.imagePath} /></span>
                     <p className="percentage">{middlecard.percent}</p>
                 </div>
-                <div className="bar relative h-[20%] bg-background rounded-full">
-                    <span className="progress absolute h-full bar bg-foreground shadow-[0_0_20px_rgba(168,85,247,0.35)] rounded-full" style={{ width: middlecard.bar }} data-count="35"></span>
+                <div className="bar relative h-[20%] bg-foreground rounded-full">
+                    <span className="progress absolute h-full bar  bg-[var(--text-color)] shadow-[0_0_20px_var(--text-color)] rounded-full" style={{ width: middlecard.bar }} data-count="35"></span>
                 </div>
             </div>
           ))}
@@ -137,8 +137,8 @@ const Skills = () => {
                     <span className='w-[40px]'><img src={rightcard.imagePath} alt={rightcard.imagePath} /></span>
                     <p className="percentage">{rightcard.percent}</p>
                 </div>
-                <div className="bar relative h-[20%] bg-background rounded-full">
-                    <span className="progress absolute h-full bar bg-foreground shadow-[0_0_20px_rgba(168,85,247,0.35)] rounded-full" style={{ width: rightcard.bar }} data-count="35"></span>
+                <div className="bar relative h-[20%] bg-foreground rounded-full">
+                    <span className="progress absolute h-full bar  bg-[var(--text-color)] shadow-[0_0_20px_var(--text-color)] rounded-full" style={{ width: rightcard.bar }} data-count="35"></span>
                 </div>
             </div>
           ))}

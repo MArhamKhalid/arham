@@ -2,22 +2,22 @@ import React from 'react'
 
 const Socialicons = [
     {
-        imagePath: "assets/icons/linkedin.svg",
+        iconPath: "fa-brands fa-facebook-f",
         Sociallink: "https://www.linkedin.com/in/arhamkhalid2003/",
         iconName: "Linkedin"
     },
     {
-        imagePath: "assets/icons/instagram.svg",
+        iconPath: "fa-brands fa-instagram",
         Sociallink: "#",
         iconName: "Instagram"
     },
     {
-        imagePath: "assets/icons/facebook.svg",
+        iconPath: "fa-brands fa-linkedin-in",
         Sociallink: "#",
         iconName: "Facebook"
     },
     {
-        imagePath: "assets/icons/github.svg",
+        iconPath: "fa-brands fa-github",
         Sociallink: "https://github.com/arhamk12",
         iconName: "Github"
     },
@@ -36,11 +36,12 @@ const Contact = () => {
           <h1 className=' text-[110px] font-bold z-1 text-white'>
               Get in Touch
           </h1>
-          <div className="sub-end-details w-full h-[40%] flex flex-col justify-between">
+          <div className="sub-end-details w-max h-max mt-6 flex flex-col justify-between gap-y-5">
             {Socialicons.map((Socialicon , i) => (
               <div className='flex justify-start items-center gap-x-5'>
-                <a href={Socialicon.Sociallink} className='cursor-pointer w-max h-full flex justify-center items-center border-2 border-foreground rounded-full hover:bg-foreground hover:-translate-y-[10px] duration-300 ease-in-out '  key={i}>
-                    <img src={Socialicon.imagePath} alt="" className='object-cover w-10 h-10 p-1.5 hover:filler-foreground rounded-full'/>
+                <a href={Socialicon.Sociallink} className='group w-12 h-12 flex justify-center items-center border-2 border-foreground rounded-full hover:bg-foreground hover:-translate-y-[10px] duration-300 ease-in-out '  key={i}>
+                    {/* <img src={Socialicon.iconPath} alt="" className='object-cover w-10 h-10 p-1.5 hover:filler-foreground rounded-full'/> */}
+                  <i className={`${Socialicon.iconPath} text-xl text-foreground group-hover:text-background rounded-full `}></i>
                 </a>
                 <p className='text-xl'>{Socialicon.iconName}</p>
               </div>

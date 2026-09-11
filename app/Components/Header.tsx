@@ -6,7 +6,7 @@ import themeswitch from '/img/moon2.png'
 const Header = () => {
   return (
     <>
-    <div className='fixed bottom-5 left-25 border border-foreground rounded-3xl w-[120px] h-[50px] flex justify-between items-center px-3 bg-gray-100 z-10'>
+    <div className='fixed bottom-5 left-25 border border-foreground rounded-3xl w-[120px] h-[44px] flex justify-between items-center px-3 bg-background z-10'>
       <div>
         <svg  xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 24 24" >
         <path d="M12.2 22c4.53 0 8.45-2.91 9.76-7.24a1.002 1.002 0 0 0-1.25-1.25c-.78.23-1.58.35-2.38.35-4.52 0-8.2-3.68-8.2-8.2 0-.8.12-1.6.35-2.38.11-.35.01-.74-.25-1s-.64-.36-1-.25A10.17 10.17 0 0 0 2 11.8C2 17.42 6.57 22 12.2 22M8.18 4.65c-.03.34-.05.68-.05 1.02 0 5.62 4.57 10.2 10.2 10.2.34 0 .68-.02 1.02-.05C17.93 18.38 15.23 20 12.2 20 7.68 20 4 16.32 4 11.8a8.15 8.15 0 0 1 4.18-7.15"></path>
@@ -18,15 +18,15 @@ const Header = () => {
         </svg>
       </div>
     </div>
-    <header className="header absolute w-full h-max">
-      <nav className="navbar w-full h-[120px] flex items-center px-20 py-4">
-        <div className='w-[120px] h-full'>
+    <header className="header absolute w-full h-max top-2">
+      <nav className="navbar w-full h-[120px] flex justify-between items-center px-25 py-4 bg-background">
+        <div className='w-[120px] h-auto '>
           <a href="/home" className="logo flex justify-start items-center w-full h-full">
-            <img className="logos object-contain w-full h-full" src="/assets/img/logo_black_transparent.png" alt='portfolio-logo'/>
+            <img className="logos object-contain w-full h-full" src="/assets/img/logo_brown_theme.png" alt='portfolio-logo'/>
           </a>
         </div>
-        <div className='flex justify-end w-[90%] h-[84%]'>
-          <div className="links-container text-xl font-light w-max gap-x-15 flex justify-between items-center px-8 rounded-[50px] shadow-[0_0_30px_rgba(168,85,247,0.35)] " >
+        <div className='flex justify-end w-max h-[84%]  '>
+          <div className="links-container text-xl font-light w-max gap-x-15 flex justify-between items-center px-8 rounded-[50px] shadow-[0_0_30px_var(--foreground)] " >
             {/* <img  src="/img/logo_black_transparent.png" className="logo_sidebar logos" alt='logo-black' /> */}
             <a href="/home" className="active border-b-2 border-foreground text-foreground">Home</a>
             <a href="/Skills">Skills</a>
