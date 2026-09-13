@@ -12,7 +12,15 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>("main");
+  // Lazy initializer - direct localStorage se initial value uthao
+  // (ye extra re-render bachata hai jo useEffect wale approach mein hota)
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("theme") as Theme | null;
+      return saved || "main";
+    }
+    return "main";
+  });
 
   const applyTheme = (newTheme: Theme) => {
     if (newTheme === "main") {
@@ -28,14 +36,11 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem("theme", newTheme);
   };
 
-  // Page load par saved theme restore karo
+  // Sirf attribute ko state ke sath sync rakhne ke liye
+  // (blink is se nahi hoti - wo already head script se lag chuka hai)
   useEffect(() => {
-    const saved = localStorage.getItem("theme") as Theme | null;
-    if (saved) {
-      setTheme(saved);
-      applyTheme(saved);
-    }
-  }, []);
+    applyTheme(theme);
+  }, [theme]);
 
   return (
     <ThemeContext.Provider value={{ theme, changeTheme }}>
