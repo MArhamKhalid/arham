@@ -30,7 +30,7 @@ const Experience = () => {
     <section className='w-full h-[65vh] px-25 py-25 bg-[var(--second-bg)] text-[var(--second-text-color)] '>
       <div className='w-full h-full flex flex-col items-center gap-y-15'>
           <div className='w-full h-full flex justify-between items-start text-[var(--text-color)]'>
-            <div className='w-[28%] h-max flex flex-col justify-between items-start gap-y-8 '>
+            <div className='w-max h-max flex flex-col justify-between items-start gap-y-8 '>
               <div className='w-full flex flex-col gap-y-4 '>
                 <span className="heading text-2xl font-bold capitalize text-[var(--foreground)] font-medium">MY Journey</span>
                 {/* <h2 className="heading text-8xl font-bold text-[var(--second-text-color)]">About</h2> */}
@@ -39,7 +39,7 @@ const Experience = () => {
               </div>
                 <span className='w-[80px] h-[4px] bg-[var(--background)]'></span>
             </div>
-            <div className='w-[55%] h-full rounded-xl px-4 flex justify-between text-[var(--second-text-color)]'>
+            <div className='w-[55%] h-full rounded-xl flex justify-between text-[var(--second-text-color)]'>
                 <div className='relative w-[2px] h-full bg-[var(--second-text-color)] hidden lg:flex justify-center items-center'>
                     <div className='absolute w-[30px] h-full flex flex-col justify-around'>
                     <span className=' w-full h-[30px] bg-[var(--second-bg)] border-4 border-[var(--background)] rounded-full '></span>
@@ -48,11 +48,11 @@ const Experience = () => {
 
                     </div>
                 </div>
-              <div className='w-full h-full flex flex-col gap-y-3 justify-between  items-end'>
+              <div className='w-[90%] h-full flex flex-col gap-y-3 justify-between  items-end'>
                 {experiencecards.map((experiencecard , i) => (
-                <span className='group w-full lg:w-[90%] h-max border border-[var(--background)] rounded-lg flex justify-start gap-x-4 items-center px-8 py-6 hover:scale-110 duration-300 ease-out' key={i}>
-                    <div className='w-[13%] h-full flex justify-center'>
-                        <div className='w-full h-[60%] bg-[var(--foreground)] flex justify-center items-center rounded-3xl'>
+                <span className='group w-full lg:w-full h-max border border-[var(--background)] rounded-lg flex justify-start gap-x-4 items-center px-8 py-6 hover:scale-110 duration-300 ease-out' key={i}>
+                    <div className='w-[90px] h-full flex justify-center'>
+                        <div className='w-full h-[80px] bg-[var(--foreground)] flex justify-center items-center rounded-3xl'>
                             <i className={` ${experiencecard.cardIcon} text-3xl`}></i>
                         </div>
                     </div>

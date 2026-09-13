@@ -16,7 +16,7 @@ const showCards = [
     },
     {
         projectLink: "https://adeel-khaleel.vercel.app/",
-        imagePath: "assets/img/logo_dark_theme.png",
+        imagePath: "assets/img/adeel-khaleel.png",
         projectName: "Adeel Khaleel",
         basename: "Landing Page",
     },

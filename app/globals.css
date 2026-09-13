@@ -49,3 +49,86 @@ body {
   box-shadow: var(--foreground);
   font-family: Arial, Helvetica, sans-serif; */
 }
+::-webkit-scrollbar{
+    width: 8px;
+    /* z-index: -50; */
+}
+::-webkit-scrollbar-thumb{
+    background-color: var(--second-text-color);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-track{
+    background-color: var(--text-color);
+    width: 50px;
+}
+ #preloader{
+    background: var(--second-bg) ;
+    border-radius: 100%;
+    animation: loader 3s linear infinite;
+}
+@keyframes loader {
+  0%{
+      transform: scale(1) rotate(0deg);
+  }
+  25%{
+      transform:  scale(0.9) rotate(45deg);
+  }
+  50%{
+      transform:  scale(0.8) rotate(90deg);
+  }
+  65%{
+      transform:  scale(0.9) rotate(180deg);
+  }
+  80%{
+      transform:  scale(0.8) rotate(240deg);
+  }
+  100%{
+      transform:  scale(1) rotate(360deg);
+  }
+}
+/* .loadericon{
+      transform: scale(1) ;
+    animation: loadericon 3s linear infinite;
+}
+@keyframes loadericon {
+  0%{
+      transform: scale(0.5) ;
+  }
+  100%{
+      transform: scale(1) ;
+  }
+} */
+
+  /* .sub-preloader::before {
+    content: '';
+    position: absolute;
+    width: 150px;
+    background: var(--foreground);
+    height: 150px;
+    border-radius: 100%;
+    animation: rotBGimg 3s linear infinite;
+    transition: all 0.2s linear;
+  }
+  
+  @keyframes rotBGimg {
+    from {
+      transform: rotate(0deg);
+    }
+  
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .sub-preloader::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    right: 0;
+    border-radius: 100%;
+    background: var(--text-color);
+
+    height: 50%;
+    animation: rotBGimg 3s linear infinite;
+    transition: all 0.2s linear;
+  } */

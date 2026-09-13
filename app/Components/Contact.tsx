@@ -95,7 +95,7 @@ const Contact = () => {
                 </div>
               </form>
             </div>
-          <button className="sendMessage-btn w-[220px] h-[60px] font-bold bg-[var(--foreground)] rounded-3xl cursor-pointer">Send Message</button>
+          <button className="sendMessage-btn w-[220px] h-[60px] font-bold bg-[var(--foreground)] text-[var(--second-text-color)] rounded-xl cursor-pointer text-lg">Send Message</button>
         </div>
       </div>
           

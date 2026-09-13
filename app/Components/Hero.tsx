@@ -39,14 +39,13 @@ const Hero = () => {
                 <div className=" max-w-max h-[44px] flex items-center gap-x-10 " >
                     {Socialicons.map((Socialicon , i) => (
                     <a href={Socialicon.Sociallink} className='group w-12 h-12 flex justify-center items-center border-2 border-[var(--foreground)] rounded-full hover:bg-[var(--foreground)] hover:-translate-y-[10px] duration-300 ease-in-out '  key={i}>
-                        {/* <img src={Socialicon.imagePath} alt="" className='object-cover w-10 h-10 p-1.5 hover:filler-foreground rounded-full'/> */}
                         <i className={`${Socialicon.iconPath} text-lg text-[var(--foreground)] group-hover:text-[var(--background)] rounded-full `}></i>
                     </a>
                     ))}
                 </div>
                 
                 <div  className="btn-group w-full h-[60px] flex ">
-                    <a href="./asessts/Arham's resume.pdf" className="btn text-lg bg-[var(--foreground)] rounded-[24px] w-[200px] h-[50px] flex justify-center items-center">Download CV</a>
+                    <a href="./assets/" className="btn text-lg bg-[var(--foreground)] rounded-xl w-[200px] h-[50px] flex justify-center items-center hover:scale-110 hover:bg-[var(--text-color)] hover:text-[var(--foreground)] hover:shadow-[0_0_30px_var(--foreground)] duration-200 ease-in">Download CV</a>
                 </div>
             </div>
             
