@@ -1,0 +1,97 @@
+import React from 'react'
+
+const skillCards = [
+    {
+        imagePath: "/assets/img/languages/html.png",
+        imageName: "HTML"
+    },
+    {
+        imagePath: "/assets/img/languages/css.png",
+        imageName: "CSS"
+    },
+    {
+        imagePath: "/assets/img/languages/javascript.png",
+        imageName: "JavaScript"
+    },
+    {
+        imagePath: "/assets/img/languages/bootstrap.png",
+        imageName: "Bootstrap"
+    },
+    {
+        imagePath: "/assets/img/languages/next.png",
+        imageName: "NEXT"
+    },
+    {
+        imagePath: "/assets/img/languages/tailwind.png",
+        imageName: "Tailwind"
+    },
+    {
+        imagePath: "/assets/img/languages/react.png",
+        imageName: "React"
+    },
+    {
+        imagePath: "/assets/img/languages/node.png",
+        imageName: "Node"
+    },
+    {
+        imagePath: "/assets/img/languages/gsap.png",
+        imageName: "Gsap"
+    },
+    {
+        imagePath: "/assets/img/languages/figma.png",
+        imageName: "Figma"
+    },
+    {
+        imagePath: "/assets/img/logo_dark_theme.png",
+        imageName: "Coming Soon"
+    },
+    {
+        imagePath: "/assets/img/logo_dark_theme.png",
+        imageName: "Coming Soon"
+    },
+]
+
+const Skills = () => {
+  return (
+    <>
+    <section className="relative Skills w-full h-[150vh] lg:h-dvh bg-[var(--background)] text-[var(--text-color)] flex flex-col justify-between items-center py-25 px-25" id="Skills">
+      <span className='h-max flex flex-col justify-center items-center'>
+        <h2 className="heading text-8xl font-bold ">Skills</h2>
+        {/* <p className=" text-3xl ">Skills</p> */}
+      </span>
+      <h2 className='capitalize text-6xl absolute font-bold left-0 top-[45%] -rotate-90 border-b-5 border-[var(--foreground)]'>What i Do</h2>
+      <div className="w-[85%] h-[75%] grid grid-cols-1 md:grid-cols-6 justify-items-center content-evenly py-10 px-10 bg-[var(--second-bg)] rounded-xl">
+        {skillCards.map((skillCard, i) => (
+        <div className='group w-[18vh] h-[18vh] border-[1px] border-[var(--background)] px-2 py-6 rounded-xl  hover:scale-120 duration-300 ease-out' key={i}>
+            <div className='flex flex-col justify-evenly items-center h-full gap-y-2'>
+                <div className='w-[75%] h-auto flex items-center '>
+                    <img src={skillCard.imagePath} alt={skillCard.imagePath} className={` w-full ${
+                    i === 0
+                    ? "px-4"
+                    : i === 1
+                    ? "px-4"
+                    : i === 2
+                    ? "px-3"
+                    : i === 3
+                    ? "px"
+                    : i === 4
+                    ? "px-3"
+                    : i === 5
+                    ? "px-2"
+                    : i === 7
+                    ? "px-4.5"
+                    : "px-3"
+                    }`}/>
+                </div>
+                <span className='text-2xl text-[var(--second-text-color)] h-auto opacity-0 translate-y-5 group-hover:opacity-100 group-hover:translate-y-0 duration-300 ease-in-out'>{skillCard.imageName}</span>
+            </div>
+        </div>
+        ))}
+      </div>
+    </section>
+    
+    </>
+  )
+}
+
+export default Skills
