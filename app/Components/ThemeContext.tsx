@@ -25,17 +25,17 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const changeTheme = (newTheme: Theme) => {
     setTheme(newTheme);
     applyTheme(newTheme);
-    // localStorage.setItem("theme", newTheme);
+    localStorage.setItem("theme", newTheme);
   };
 
   // Page load par saved theme restore karo
-//   useEffect(() => {
-//     const saved = localStorage.getItem("theme") as Theme | null;
-//     if (saved) {
-//       setTheme(saved);
-//       applyTheme(saved);
-//     }
-//   }, []);
+  useEffect(() => {
+    const saved = localStorage.getItem("theme") as Theme | null;
+    if (saved) {
+      setTheme(saved);
+      applyTheme(saved);
+    }
+  }, []);
 
   return (
     <ThemeContext.Provider value={{ theme, changeTheme }}>

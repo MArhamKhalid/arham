@@ -3,10 +3,18 @@
 import { useTheme } from "./ThemeContext";
 
 const Socialicons = [
-  { iconPath: "fa-brands fa-facebook-f", Sociallink: "https://www.linkedin.com/in/arhamkhalid2003/" },
-  { iconPath: "fa-brands fa-instagram", Sociallink: "#" },
-  { iconPath: "fa-brands fa-linkedin-in", Sociallink: "#" },
-  { iconPath: "fa-brands fa-github", Sociallink: "https://github.com/arhamk12" },
+  { iconPath: "fa-brands fa-facebook-f", 
+    Sociallink: "https://www.linkedin.com/in/arhamkhalid2003/" 
+  },
+  { iconPath: "fa-brands fa-instagram", 
+    Sociallink: "#" 
+  },
+  { iconPath: "fa-brands fa-linkedin-in", 
+    Sociallink: "#" 
+  },
+  { iconPath: "fa-brands fa-github", 
+    Sociallink: "https://github.com/arhamk12" 
+  },
 ];
 
 const Footer = () => {

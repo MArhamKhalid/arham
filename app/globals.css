@@ -86,6 +86,19 @@ body {
       transform:  scale(1) rotate(360deg);
   }
 }
+.allpreloader{
+  animation: allpreloader 0.5s ;
+  animation-delay: 3s;
+  animation-fill-mode: both;
+}
+@keyframes allpreloader {
+  from{
+    transform: translateY(0%);
+  }
+  to{
+    transform: translateY(-100%);
+  }
+}
 /* .loadericon{
       transform: scale(1) ;
     animation: loadericon 3s linear infinite;
