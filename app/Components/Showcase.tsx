@@ -4,19 +4,19 @@ import React from 'react'
 const showCards = [
     {
         projectLink: "https://mgboost.vercel.app/",
-        imagePath: "/assets/img/mgboost.png",
+        imagePath: "assets/img/mgboost.png",
         projectName: "MGBoost",
         basename: "Web App",
     },
     {
         projectLink: "https://asl-tawny.vercel.app/",
-        imagePath: "/assets/img/asl.png",
+        imagePath: "assets/img/asl.png",
         projectName: "ASL",
         basename: "Landing Page",
     },
     {
         projectLink: "https://adeel-khaleel.vercel.app/",
-        imagePath: "/assets/img/adeel-khaleel.png",
+        imagePath: "assets/img/adeel-khaleel.png",
         projectName: "Adeel Khaleel",
         basename: "Landing Page",
     },
@@ -50,7 +50,7 @@ const Showcase = () => {
                 {showCards.map((showCard, i) => (
                 <a href={showCard.projectLink} target="_blank"  className='w-[28vw] h-[42vh] border border-[var(--second-bg)] text-[var(--second-bg)] rounded-2xl p-3 flex flex-col justify-between hover:scale-90 duration-300 ease-out' key={i}>
                     <div className='w-full h-[75%] rounded-2xl'>
-                        <img src={showCard.imagePath} alt="" className='w-full h-full rounded-lg bg-cover'/>
+                        <img src={showCard.imagePath} alt={showCard.projectName} className='w-full h-full rounded-lg bg-cover'/>
                     </div>
                     <div className='w-full h-[20%] flex justify-between items-center px-4 '>
                         <div className='flex items-center gap-x-3'>
