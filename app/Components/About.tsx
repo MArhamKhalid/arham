@@ -40,49 +40,50 @@ const items = [
 const About = () => {
   return (
     <>
-    <section className='w-full h-[82vh] px-25 py-25 bg-[var(--second-bg)] '>
+    <section className='w-full h-max lg:h-[82vh] px-4 lg:px-25 py-15 lg:py-25 bg-[var(--second-bg)] '>
       <div className='w-full h-full flex flex-col items-center gap-y-15'>
-          <div className='w-full h-full flex justify-between items-start text-[var(--text-color)]'>
-            <div className='w-[28%] h-full flex flex-col justify-between items-start  '>
+          <div className='w-full h-full flex flex-col lg:flex-row lg:justify-between items-start  gap-y-18 lg:gap-y-0 text-[var(--text-color)]'>
+            <div className='w-full lg:w-[28%] h-max lg:h-full flex flex-col justify-between items-start  gap-y-10 lg:gap-y-0'>
               <div className='w-full flex flex-col gap-y-4 '>
-                <span className="heading text-2xl font-bold capitalize text-[var(--foreground)] font-medium">about me</span>
-                {/* <h2 className="heading text-8xl font-bold text-[var(--second-text-color)]">About</h2> */}
-                <h2 className="heading text-7xl font-bold text-[var(--second-text-color)] capitalize leading-[60px] text-left">Turning ideas into <span className='text-[var(--foreground)]'>reality</span></h2>
-                <p className="heading text-xl font-bold  text-[var(--background)] max-w-[530px] mt-5">I'm passionate Frontend Developer who loves creating modern, user-friendly and visually appealing websites. I enjoy turning ideas into real products and constantly learning new technologies to improve my skills.</p>
+                <span className="heading text-lg lg:text-2xl font-bold capitalize text-[var(--foreground)] font-medium">about me</span>
+                <h2 className="heading text-4xl lg:text-7xl font-bold text-[var(--second-text-color)] capitalize leading-[30px] lg:leading-[60px] text-left">Turning ideas into <span className='text-[var(--foreground)]'>reality</span></h2>
+                <p className="heading text-base lg:text-xl font-bold  text-[var(--background)] max-w-[530px] mt-5">I'm passionate Frontend Developer who loves creating modern, user-friendly and visually appealing websites. I enjoy turning ideas into real products and constantly learning new technologies to improve my skills.</p>
               </div>
-              <div className='w-[80%] h-max flex flex-col gap-y-4 px-2 py-4 rounded-xl'>
-                <span className='text-xl text-[var(--second-text-color)] flex items-center gap-x-3'><i className="text-2xl fa-solid fa-location-dot"></i>Pakistan</span>
-                <span className='text-xl text-[var(--second-text-color)] flex items-center gap-x-3'><i className="text-2xl fa-solid fa-graduation-cap"></i>Software Engineering (Diploma)</span>
-                <span className='text-xl text-[var(--second-text-color)] flex items-center gap-x-3'><i className="text-2xl fa-regular fa-calendar-days"></i>Available for opportunities</span>
+              <div className='w-[80%] h-max flex flex-col gap-y-4 lg:px-2 lg:py-4 rounded-xl'>
+                <span className='text-base lg:text-xl text-[var(--second-text-color)] flex items-center gap-x-3'><i className="text-2xl fa-solid fa-location-dot"></i>Pakistan</span>
+                <span className='text-base lg:text-xl text-[var(--second-text-color)] flex items-center gap-x-3'><i className="text-2xl fa-solid fa-graduation-cap"></i>Software Engineering (Diploma)</span>
+                <span className='text-base lg:text-xl text-[var(--second-text-color)] flex items-center gap-x-3'><i className="text-2xl fa-regular fa-calendar-days"></i>Available for opportunities</span>
                 <a href="#" className='w-[200px] h-[50px] bg-[var(--foreground)] text-[var(--text-color)] flex justify-between items-center rounded-xl px-4 font-bold  text-lg'>Download CV <i className="fa-solid fa-arrow-right-to-bracket rotate-90  text-2xl"></i> </a>
               </div>
             </div>
-            <div className='relative w-[35%] h-full flex flex-col justify-end items-center overflow-hidden'>
+            <div className='relative w-full lg:w-[35%] h-full hidden lg:flex flex-col justify-end items-center overflow-hidden'>
               <div className='absolute w-full h-[50%] rounded-xl bg-linear-to-b from-[var(--background)] to-[var(--foreground)] bottom-5'>
               </div>
               <div className='h-[70%] w-[80%] rounded-xl bg-linear-to-b from-[var(--background)] to-[var(--foreground)] absolute bottom-0'>
               <img src="/assets/img/arham3 no background.png" alt="" className='w-auto h-auto z-1 absolute bottom-0 ' />
               </div>
             </div>
-            <div className='w-[28%] h-full border  rounded-xl px-4 py-4  flex flex-col justify-between text-[var(--text-color)]'>
+            <div className='w-full lg:w-[28%] h-max lg:h-full rounded-xl lg:px-4 py-4  gap-y-10 lg:gap-y-0 flex flex-col justify-between text-[var(--text-color)]'>
               <div className='w-full h-max flex flex-col gap-y-3'>
                 {aboutcards.map((aboutcard , i) => (
-                <span className='w-full h-[8vh] border bg-[var(--background)] rounded-lg flex justify-start gap-x-4 items-center px-8 py-3' key={i}>
-                  <div className='w-[15%] h-[90%] bg-[var(--foreground)] flex justify-center items-center rounded-3xl'><i className={` ${aboutcard.cardIcon} text-2xl`}></i></div>
+                <span className='w-full lg:h-[8vh] border bg-[var(--background)] rounded-lg flex justify-start gap-x-4 items-center px-8 py-3' key={i}>
+                  <div className='w-[45px] h-[45px] lg:w-[15%] lg:h-[90%] bg-[var(--foreground)] flex justify-center items-center rounded-3xl'>
+                    <i className={` ${aboutcard.cardIcon} text-lg lg:text-2xl`}></i>
+                  </div>
                   <div className='w-[70%] h-full flex flex-col justify-start'>
-                    <span className='text-xl'>{aboutcard.cardName}</span>
-                    <p className='capitalize text-lg '>{aboutcard.cardDescription}</p>
+                    <span className='text-base lg:text-xl'>{aboutcard.cardName}</span>
+                    <p className='capitalize text-sm lg:text-lg '>{aboutcard.cardDescription}</p>
                   </div>
                 </span>
                 ))}
               </div>
               <div className='w-full h-max flex flex-col gap-y-6'>
-                <p className='capitalize text-[var(--foreground)] text-2xl font-bold'>What i do</p>
+                <p className='capitalize text-[var(--foreground)] text-lg lg:text-2xl font-bold'>What i do</p>
                 <div className='w-full h-max flex flex-col gap-y-4'>
                   {items.map((item , i) => (
                   <span className='flex items-center gap-x-2' key={i}>
                     <i className="fa-solid fa-check text-[var(--foreground)]"></i>
-                    <h3 className='text-[var(--second-text-color)] capitalize text-xl'>{item.cardDescription}</h3>
+                    <h3 className='text-[var(--second-text-color)] capitalize text-base lg:text-xl'>{item.cardDescription}</h3>
                   </span>
                   ))}
                 </div>

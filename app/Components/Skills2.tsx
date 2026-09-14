@@ -54,15 +54,15 @@ const skillCards = [
 const Skills = () => {
   return (
     <>
-    <section className="relative Skills w-full h-[150vh] lg:h-dvh bg-[var(--background)] text-[var(--text-color)] flex flex-col justify-between items-center py-25 px-25" id="Skills">
+    <section className="relative Skills w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] flex flex-col justify-between items-center px-4 py-15 lg:py-25 lg:px-25  gap-y-10 lg:gap-y-0" id="Skills">
       <span className='h-max flex flex-col justify-center items-center'>
-        <h2 className="heading text-8xl font-bold ">Skills</h2>
+        <h2 className="heading text-7xl lg:text-8xl font-bold ">Skills</h2>
         {/* <p className=" text-3xl ">Skills</p> */}
       </span>
-      <h2 className='capitalize text-6xl absolute font-bold left-0 top-[45%] -rotate-90 border-b-5 border-[var(--foreground)]'>What i Do</h2>
-      <div className="w-[85%] h-[75%] grid grid-cols-1 md:grid-cols-6 justify-items-center content-evenly py-10 px-10 bg-[var(--second-bg)] rounded-xl">
+      <h2 className='hidden lg:block capitalize text-6xl absolute font-bold left-0 top-[45%] -rotate-90 border-b-5 border-[var(--foreground)]'>What i Do</h2>
+      <div className="w-full h-max lg:w-[85%] lg:h-[75%] grid grid-cols-1 md:grid-cols-6 justify-items-center content-evenly py-10 px-10 lg:bg-[var(--second-bg)] rounded-xl  gap-y-10 lg:gap-y-0">
         {skillCards.map((skillCard, i) => (
-        <div className='group w-[18vh] h-[18vh] border-[1px] border-[var(--background)] px-2 py-6 rounded-xl  hover:scale-120 duration-300 ease-out' key={i}>
+        <div className='group w-[200px] h-[200px] lg:w-[18vh] lg:h-[18vh] border-[1px] border-[var(--background)] bg-[var(--second-bg)] lg:bg-transparent px-2 py-6 rounded-xl hover:scale-120 duration-300 ease-out' key={i}>
             <div className='flex flex-col justify-evenly items-center h-full gap-y-2'>
                 <div className='w-[75%] h-auto flex items-center '>
                     <img src={skillCard.imagePath} alt={skillCard.imagePath} className={` w-full ${

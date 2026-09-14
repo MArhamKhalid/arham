@@ -71,9 +71,10 @@ const Header = () => {
         </button>
       </div>
 
-      <header className="header absolute w-full h-max top-2">
-        <nav className="navbar w-full h-[120px] flex justify-between items-center px-25 py-4">
-          <div className="w-[120px] h-auto">
+      <header className="header lg:absolute w-full h-max top-2">
+        
+        <nav className="navbar w-full h-[120px] flex justify-center lg:justify-between items-center px-25 py-4">
+          <div className="w-full h-auto">
             <a href="/home" className="logo flex justify-start items-center w-full h-full">
               <img
                 className="logos object-contain w-full h-full px-4 main"
@@ -88,7 +89,7 @@ const Header = () => {
               />
             </a>
           </div>
-          <div className="flex justify-end w-max h-max">
+          <div className="hidden lg:flex justify-end w-max h-max">
             <div className="text-[var(--text-color)] links-container font-light w-max gap-x-15 flex justify-between items-center px-8.5 py-7 rounded-[50px] shadow-[0_0_30px_var(--foreground)]" >
               {/* <a href="/home" className="active border-b-2 border-[var(--foreground)] text-foreground">Home</a> */}
               

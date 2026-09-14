@@ -14,11 +14,10 @@ export default function Home() {
     <Hero/>
     <About/>
     <Skills2/>
-    <Experience/>
-    {/* <Skills/> */}
+    {/* <Experience/>
     <Showcase/>
     <Services/>
-    <Contact/>
+    <Contact/> */}
     </>
   );
 }

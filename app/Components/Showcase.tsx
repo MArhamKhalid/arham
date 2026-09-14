@@ -26,7 +26,7 @@ const showCards = [
 const Showcase = () => {
   return (
     <>
-    <section className='w-full h-[105vh]  px-25 py-25 bg-[var(--background)] text-[var(--second-text-color)]'>
+    <section className='w-full h-[105vh]  px-25 py-25 bg-[var(--background)] text-[var(--second-text-color)] '>
         <div className='w-full h-full flex flex-col items-center gap-y-15'>
             <div className='w-full h-max flex flex-col gap-y-6'>
                 <div className='w-full h-max flex justify-between items-center'>

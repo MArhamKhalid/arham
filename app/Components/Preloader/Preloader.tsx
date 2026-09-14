@@ -18,7 +18,7 @@ const Preloader = () => {
             }
             return prev + 1;
         });
-    }, 20);
+    }, 30);
 
     return () => clearInterval(interval);
 }, []);
@@ -28,7 +28,7 @@ const Preloader = () => {
     <>
     <div className='w-full h-dvh bg-[var(--second-bg)] z-30 fixed allpreloader'>
         <div className='w-full h-full flex justify-center items-center'>
-            <div className=' w-[300px] h-[300px] rounded-full bg-[var(--background)] flex justify-center items-center'>
+            <div className='w-[200px] h-[200px] lg:w-[300px] lg:h-[300px] rounded-full bg-[var(--background)] flex justify-center items-center'>
                 <div className='w-[95%] h-[95%] flex px-4 py-4 relative'>
                     <div id="preloader" className='w-full h-full bg-amber-400'>
                       <img src={
@@ -43,8 +43,8 @@ const Preloader = () => {
 
                 </div>
             </div>
-            <div className='absolute bottom-10 w-[400px] h-[150px] border-b-5 border-[var(--background)] text-[var(--background)] flex justify-center items-center'>
-                <span className={`text-8xl w-max `}>{loaderCount}%</span>
+            <div className='hidden lg:flex absolute bottom-10 w-[300px] lg:w-[400px] h-[150px] border-b-5 border-[var(--background)] text-[var(--background)] justify-center items-center'>
+                <span className={`text-4xl lg:text-8xl w-max `}>{loaderCount}%</span>
             </div>
         </div>
 
