@@ -22,9 +22,9 @@ const Socialicons = [
 const Hero = () => {
   return (
     <>
-    <section className="home w-full h-max lg:h-dvh bg-[var(--background)] flex justify-center items-start lg:items-end px-4 pt-4 pb-14 lg:py-25 lg:px-25 overflow-hidden" id="home">
-        <div className=' w-full h-max lg:h-[92%] flex flex-col-reverse lg:flex-row justify-end lg:justify-between items-center gap-y-10'>
-            <div  className="home-content w-full h-max lg:w-[40vw] flex flex-col gap-y-8 lg:py-20 text-[var(--text-color)] mt-20">
+    <section className="home w-full h-max lg:h-dvh bg-[var(--background)] flex justify-center items-center lg:items-end px-4 pt-4 pb-14 lg:py-25 lg:px-25 overflow-hidden" id="home">
+        <div className=' w-full h-max lg:h-[92%] flex flex-col-reverse lg:flex-row justify-end lg:justify-between items-center gap-y-10 '>
+            <div  className="home-content w-full h-max lg:w-[40vw] flex flex-col gap-y-8 lg:mt-25 text-[var(--text-color)]">
                 <div>
                     <h1 className='lg:text-8xl font-bold text-4xl'>Hi, It's <span>Arham</span></h1>
                     <h3  className="text-animation text-2xl flex flex-col lg:flex-row lg:text-5xl lg:gap-x-2">And I'm a <span className='typinSpan text-[var(--foreground)] font-bold'>Software Engineer</span></h3>
