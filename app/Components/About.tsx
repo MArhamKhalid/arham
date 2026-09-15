@@ -53,7 +53,7 @@ const About = () => {
                 <span className='text-base lg:text-xl text-[var(--second-text-color)] flex items-center gap-x-3'><i className="text-2xl fa-solid fa-location-dot"></i>Pakistan</span>
                 <span className='text-base lg:text-xl text-[var(--second-text-color)] flex items-center gap-x-3'><i className="text-2xl fa-solid fa-graduation-cap"></i>Software Engineering (Diploma)</span>
                 <span className='text-base lg:text-xl text-[var(--second-text-color)] flex items-center gap-x-3'><i className="text-2xl fa-regular fa-calendar-days"></i>Available for opportunities</span>
-                <a href="#" className='w-[200px] h-[50px] bg-[var(--foreground)] text-[var(--text-color)] flex justify-between items-center rounded-xl px-4 font-bold  text-lg'>Download CV <i className="fa-solid fa-arrow-right-to-bracket rotate-90  text-2xl"></i> </a>
+                <a href="#" className=' text-sm w-[150px] h-[40px] lg:text-lg lg:w-[200px] lg:h-[50px] bg-[var(--foreground)] text-[var(--text-color)] flex justify-between items-center rounded-xl px-4 font-bold'>Download CV <i className="fa-solid fa-arrow-right-to-bracket rotate-90 text-base lg:text-2xl"></i> </a>
               </div>
             </div>
             <div className='relative w-full lg:w-[35%] h-full hidden lg:flex flex-col justify-end items-center overflow-hidden'>

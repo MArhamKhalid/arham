@@ -26,46 +26,46 @@ const Socialicons = [
 const Contact = () => {
   return (
     <>
-    <section className="contact w-full h-dvh flex flex-col justify-between items-center py-25 px-25 text-[var(--text-color)] bg-[var(--background)]" id="contact">
-      <h2 className="heading text-8xl font-bold">Contact</h2>
-      <div className="sub-contact w-full h-[65vh] flex justify-between ">
-        <div className="end-details relative w-[50%] h-full border border-[var(--foreground)] rounded-4xl flex flex-col justify-around items-center">
-          <span className='absolute w-[97%] h-[22vh] bg-[var(--foreground)] rounded-4xl top-6 -rotate-3'>
+    <section className="contact w-full h-max lg:h-dvh flex flex-col gap-y-10 lg:gap-y-0 lg:justify-between items-center px-4 py-15 lg:py-25 lg:px-25 text-[var(--text-color)] bg-[var(--background)]" id="contact">
+      <h2 className="heading text-6xl lg:text-8xl font-bold">Contact</h2>
+      <div className="sub-contact w-full h-max lg:h-[65vh] flex flex-col lg:flex-row lg:justify-between gap-y-10 lg:gap-y-0">
+        <div className="end-details relative w-full h-max lg:w-[50%] lg:h-full border border-[var(--foreground)] rounded-4xl flex flex-col lg:justify-around items-center">
+          <span className='absolute w-[95%] lg:w-[97%] h-[16vh] lg:h-[20vh] bg-[var(--foreground)] rounded-xl lg:rounded-4xl top-6 -rotate-3'>
           </span>
-          <div className='z-1 w-[90%] h-[100%] py-15 flex flex-col justify-between'>
-            <h1 className=' text-[110px] font-bold z-1 text-[var(--second-text-color)]'>
+          <div className='z-1 w-[90%] lg:h-full py-12 lg:py-15 flex flex-col gap-y-6 lg:gap-y-0 lg:justify-between'>
+            <h1 className='text-4xl lg:text-[110px] font-bold z-1 text-[var(--second-text-color)]'>
                 Get in Touch
             </h1>
-            <div className="sub-end-details w-max h-max mt-6 flex flex-col justify-between gap-y-5">
+            <div className="sub-end-details w-max h-max mt-6 flex lg:flex-col justify-between gap-x-5 lg:gap-y-5">
               {Socialicons.map((Socialicon , i) => (
-              <div className='flex justify-start items-center gap-x-5'  key={i}>
-                <a href={Socialicon.Sociallink} className='group w-12 h-12 flex justify-center items-center border-2 border-[var(--foreground)] rounded-full hover:bg-[var(--foreground)] hover:-translate-y-[10px] duration-300 ease-in-out ' >
+              <div className='flex justify-start items-center gap-x-5 w-full'  key={i}>
+                <a href={Socialicon.Sociallink} className='group w-[35px] h-[35px] lg:w-12 lg:h-12 flex justify-center items-center border-2 border-[var(--foreground)] rounded-full hover:bg-[var(--foreground)] hover:-translate-y-[10px] duration-300 ease-in-out ' >
                     {/* <img src={Socialicon.iconPath} alt="" className='object-cover w-10 h-10 p-1.5 hover:filler-foreground rounded-full'/> */}
-                  <i className={`${Socialicon.iconPath} text-xl text-[var(--foreground)] group-hover:text-[var(--background)] rounded-full `}></i>
+                  <i className={`${Socialicon.iconPath} text-base lg:text-xl text-[var(--foreground)] group-hover:text-[var(--background)] rounded-full `}></i>
                 </a>
-                <p className='text-xl'>{Socialicon.iconName}</p>
+                <p className='hidden lg:block text-base lg:text-xl'>{Socialicon.iconName}</p>
               </div>
               ))}
             </div>
-            <div>
+            <div className='hidden lg:block'>
               <p className='capitalize text-xl'> you can also send a Message on <span className='text-[var(--foreground)]'>Contact</span> <i className='bx bx-right-arrow-alt bx-flashing' ></i></p>
             </div>
           </div>
         </div>
 
-        <div className="form-card1 w-[40%] h-full flex flex-col justify-between ">
-          <h1 className=' text-[50px] font-bold z-1 capitalize text-[var(--text-color)]'>
+        <div className="form-card1 w-full lg:w-[40%] h-max lg:h-full flex flex-col px-2 lg:px-0 lg:justify-between gap-y-6 lg:gap-y-0">
+          <h1 className=' text-2xl lg:text-5xl font-bold z-1 capitalize text-[var(--text-color)] flex flex-col lg:flex-row lg:gap-x-2'>
               <span>wanna chat?</span> <span className='text-[var(--foreground)]'>Message</span> <span>me</span>
           </h1>
-            <div className=" w-full h-[60vh]">
-              <form className="form flex flex-col justify-between w-full h-[90%]" id="form" method="POST">
+            <div className=" w-full h-max lg:h-[60vh]">
+              <form className="form flex flex-col justify-between gap-y-6 lg:gap-y-0 w-full h-[90%]" id="form" method="POST">
                 <div id="result"></div>
                 <input type="hidden" name="access_key" value="#"/>
-                <div className="form-field w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
+                <div className="form-field w-full md:w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
                   <input name="name" placeholder="Name" className="input-field outline-none w-full h-[90%]" type="text" required/>
                 </div>
             
-                <div className="form-field w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
+                <div className="form-field  w-full md:w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
                   <input
                     name="email"
                     placeholder="Email"
@@ -75,7 +75,7 @@ const Contact = () => {
                   />
                 </div>
             
-                 <div className="form-field w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
+                 <div className="form-field  w-full md:w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
                   <input
                     name="Subject"
                     placeholder="Subject"
@@ -85,7 +85,7 @@ const Contact = () => {
                   />
                 </div> 
             
-                <div className="form-field1 w-[80%] h-[150px] flex items-center border-b border-[var(--foreground)]">
+                <div className="form-field1  w-full md:w-[80%] h-[150px] flex items-center border-b border-[var(--foreground)]">
                   <textarea
                     name="Message"
                     placeholder="Message"
@@ -95,7 +95,7 @@ const Contact = () => {
                 </div>
               </form>
             </div>
-          <button className="sendMessage-btn w-[220px] h-[60px] font-bold bg-[var(--foreground)] text-[var(--second-text-color)] rounded-xl cursor-pointer text-lg">Send Message</button>
+          <button className="sendMessage-btn w-[150px] h-[45px] lg:w-[220px] lg:h-[60px] text-sm lg:text-lg font-bold bg-[var(--foreground)] text-[var(--second-text-color)] rounded-xl cursor-pointer ">Send Message</button>
         </div>
       </div>
           

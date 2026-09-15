@@ -22,15 +22,15 @@ const Socialicons = [
 const Hero = () => {
   return (
     <>
-    <section className="home w-full h-[120vh] lg:h-dvh bg-[var(--background)] flex justify-center items-start lg:items-end px-4 pt-12 lg:py-25 lg:px-25 overflow-hidden" id="home">
-        <div className=' w-full h-max lg:h-[92%] flex flex-col-reverse lg:flex-row justify-end lg:justify-between items-center  '>
-            <div  className="home-content w-full lg:w-[40vw] h-[50vh] flex flex-col gap-y-8 py-20 text-[var(--text-color)]">
+    <section className="home w-full h-max lg:h-dvh bg-[var(--background)] flex justify-center items-start lg:items-end px-4 pt-4 pb-14 lg:py-25 lg:px-25 overflow-hidden" id="home">
+        <div className=' w-full h-max lg:h-[92%] flex flex-col-reverse lg:flex-row justify-end lg:justify-between items-center gap-y-10'>
+            <div  className="home-content w-full h-max lg:w-[40vw] flex flex-col gap-y-8 lg:py-20 text-[var(--text-color)] mt-20">
                 <div>
                     <h1 className='lg:text-8xl font-bold text-4xl'>Hi, It's <span>Arham</span></h1>
-                    <h3  className="text-animation text-2xl flex flex-col lg:flex-row lg:text-5xl">And I'm a <span className='typinSpan text-[var(--foreground)] font-bold'>Software Engineer</span></h3>
+                    <h3  className="text-animation text-2xl flex flex-col lg:flex-row lg:text-5xl lg:gap-x-2">And I'm a <span className='typinSpan text-[var(--foreground)] font-bold'>Software Engineer</span></h3>
                 </div>
                 <div className='w-full lg:max-w-[34vw]'>
-                    <p className='text-sm lg:text-lg'>My journey began with Aptech Institute, where I developed my skills in HTML5,CSS3,JavaScript,Bootstrap.
+                    <p className='text-sm lg:text-lg'>My journey began with Aptech Institute, where I developed my skills in HTML5, CSS3, JavaScript, Bootstrap.
                         On this website, you'll find a <a href="#Showcase" className='text-[var(--foreground)] font-bold'>Showcase</a> section to see my previous project, which demonstrate my skills and enthusiasm. I'm always excited to explore new ideas and collaborations.
                         Join me on this journey and let's see what we can achieve together!
                     </p>
@@ -45,7 +45,7 @@ const Hero = () => {
                 </div>
                 
                 <div  className="btn-group w-full h-[60px] flex ">
-                    <a href="./assets/" className="btn text-lg bg-[var(--foreground)] rounded-xl w-[200px] h-[50px] flex justify-center items-center hover:scale-110 hover:bg-[var(--text-color)] hover:text-[var(--foreground)] hover:shadow-[0_0_30px_var(--foreground)] duration-200 ease-in">Download CV</a>
+                    <a href="./assets/" className="btn text-sm w-[140px] h-[40px] lg:text-lg lg:w-[200px] lg:h-[50px] bg-[var(--foreground)]  rounded-xl flex justify-center items-center hover:scale-110 hover:bg-[var(--text-color)] hover:text-[var(--foreground)] hover:shadow-[0_0_30px_var(--foreground)] duration-200 ease-in">Download CV</a>
                 </div>
             </div>
             

@@ -26,42 +26,42 @@ const showCards = [
 const Showcase = () => {
   return (
     <>
-    <section className='w-full h-[105vh]  px-25 py-25 bg-[var(--background)] text-[var(--second-text-color)] '>
+    <section className='w-full h-max lg:h-[105vh] px-4 py-15 lg:px-25 lg:py-25 bg-[var(--background)] text-[var(--second-text-color)] '>
         <div className='w-full h-full flex flex-col items-center gap-y-15'>
             <div className='w-full h-max flex flex-col gap-y-6'>
-                <div className='w-full h-max flex justify-between items-center'>
+                <div className='w-full h-max flex flex-col lg:flex-row gap-y-6 lg:gap-y-0 lg:justify-between lg:items-center'>
                     <div className='max-w-[600px] text-[var(--foreground)]'>                
-                        <span className="heading text-2xl font-bold capitalize text-[var(--foreground)] font-medium">my portfolio</span>
-                        <h2 className="heading text-8xl font-bold text-[var(--text-color)]">Showcase</h2>
-                        <p className="heading text-xl font-bold ">Here are some of the projects I've worked on. Each one represent my step in my journey of learning. Building and growing as a developer.</p>
+                        <span className="heading text-lg lg:text-2xl font-bold capitalize text-[var(--foreground)] font-medium">my portfolio</span>
+                        <h2 className="heading text-4xl lg:text-8xl font-bold text-[var(--text-color)]">Showcase</h2>
+                        <p className="heading text-sm lg:text-xl font-bold max-w-[250px] lg:max-w-[530px]">Here are some of the projects I've worked on. Each one represent my step in my journey of learning. Building and growing as a developer.</p>
                     </div>
-                    <div className='max-w-[400px] text-[var(--text-color)]'>
-                        <h3 className='capitalize text-xl flex items-center gap-x-2'><i className="fa-solid fa-star"></i>features</h3>
+                    <div className='max-w-max lg:max-w-[400px] text-[var(--text-color)]'>
+                        <h3 className='capitalize text-base lg:text-xl flex items-center gap-x-2'><i className="fa-solid fa-star"></i>features</h3>
                         <p className='capitalize text-base'>a few selected projects that showcase my skills and creativity</p>
                     </div>
                 </div>
-                <div className='w-[600px] h-[42px] flex justify-between '>
+                <div className='w-[600px] h-[42px] hidden lg:flex justify-between'>
                     <a href="/all" className='w-max px-6 h-full bg-[var(--second-bg)] text-[var(--second-text-color)] text-lg flex items-center rounded-3xl'>All</a>
                     <a href="/all" className='w-max px-6 h-full border border-[var(--second-bg)] text-[var(--second-bg)] text-lg flex items-center rounded-3xl hover:bg-[var(--second-bg)] hover:text-[var(--second-text-color)] duration-150 ease-in'>Web Apps</a>
                     <a href="/all" className='w-max px-6 h-full border border-[var(--second-bg)] text-[var(--second-bg)] text-lg flex items-center rounded-3xl hover:bg-[var(--second-bg)] hover:text-[var(--second-text-color)] duration-150 ease-in'>Landing Pages</a>
                     <a href="/all" className='w-max px-6 h-full border border-[var(--second-bg)] text-[var(--second-bg)] text-lg flex items-center rounded-3xl hover:bg-[var(--second-bg)] hover:text-[var(--second-text-color)] duration-150 ease-in'>UI/UX</a>
                 </div>
             </div>
-            <div className='w-full h-max flex justify-between '>
+            <div className='w-full h-max flex flex-col lg:flex-row justify-between gap-y-6 lg:gap-y-0'>
                 {showCards.map((showCard, i) => (
-                <a href={showCard.projectLink} target="_blank"  className='w-[28vw] h-[42vh] border border-[var(--second-bg)] text-[var(--second-bg)] rounded-2xl p-3 flex flex-col justify-between hover:scale-90 duration-300 ease-out' key={i}>
+                <a href={showCard.projectLink} target="_blank"  className='w-full h-max lg:w-[28vw] lg:h-[42vh]  gap-y-4 lg:gap-y-0 border border-[var(--second-bg)] text-[var(--second-bg)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-90 duration-300 ease-out' key={i}>
                     <div className='w-full h-[75%] rounded-2xl'>
                         <img src={showCard.imagePath} alt={showCard.projectName} className='w-full h-full rounded-lg bg-cover'/>
                     </div>
-                    <div className='w-full h-[20%] flex justify-between items-center px-4 '>
+                    <div className='w-full h-[20%] flex justify-between items-center px-2 lg:px-4 '>
                         <div className='flex items-center gap-x-3'>
-                            <i className="fa-solid fa-up-right-from-square text-4xl"></i>
+                            <i className="fa-solid fa-up-right-from-square text-xl lg:text-4xl"></i>
                             <div>
-                                <h4 className='text-lg font-bold'>{showCard.projectName}</h4>
+                                <h4 className='text-sm lg:text-lg font-bold'>{showCard.projectName}</h4>
                                 <p className='text-sm'>{showCard.basename}</p>
                             </div>
                         </div>
-                        <div className='flex items-center gap-x-3'>
+                        <div className='hidden lg:flex items-center gap-x-3'>
                             <p >View Project</p>
                             <i className="fa-solid fa-arrow-right"></i>
                         </div>
@@ -69,7 +69,7 @@ const Showcase = () => {
                 </a>
                 ))}
             </div>
-            <a href='#' className='px-12 py-3 text-xl text-center bg-foreground rounded-xl ' >Load More</a>
+            <a href='#' className='px-6 lg:px-12 py-3 text-base lg:text-xl text-center bg-foreground rounded-xl ' >Load More</a>
 
         </div>
 

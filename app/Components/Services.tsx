@@ -36,29 +36,28 @@ const servicecards = [
 const Services = () => {
   return (
     <>
-    <section className='w-full h-[75vh] px-25 py-25 bg-[var(--second-bg)] text-[var(--second-text-color)] '>
+    <section className='w-full h-max lg:h-[75vh] px-4 py-15 lg:px-25 lg:py-25 bg-[var(--second-bg)] text-[var(--second-text-color)] '>
       <div className='w-full h-full flex flex-col items-center gap-y-15'>
-          <div className='w-full h-full flex justify-between items-start text-[var(--text-color)]'>
+          <div className='w-full h-full flex flex-col lg:flex-row lg:justify-between gap-y-10 lg:gap-y-0 items-start text-[var(--text-color)]'>
             <div className='w-max h-max flex flex-col justify-between items-start gap-y-8 '>
-              <div className='w-full flex flex-col gap-y-4 '>
-                <span className="heading text-2xl font-bold capitalize text-[var(--foreground)] font-medium ">WHAT I OFFER</span>
-                {/* <h2 className="heading text-8xl font-bold text-[var(--second-text-color)]">About</h2> */}
-                <h2 className="heading text-8xl font-bold text-[var(--second-text-color)] capitalize text-left">Services</h2>
-                <p className="heading text-xl font-bold  text-[var(--background)] max-w-[530px] ">I provide modern web solutions with clean code, beautiful design and a focus on performance. Whether it's a website, UI/UX or custom project, I'm here to help bring your ideas to life.</p>
+              <div className='w-full flex flex-col gap-y-2 lg:gap-y-4 '>
+                <span className="heading text-lg lg:text-2xl font-bold capitalize text-[var(--foreground)] font-medium ">WHAT I OFFER</span>
+                <h2 className="heading text-4xl lg:text-8xl font-bold text-[var(--second-text-color)] capitalize text-left">Services</h2>
+                <p className="heading text-sm lg:text-xl font-bold  text-[var(--background)] max-w-[250px] lg:max-w-[530px] ">I provide modern web solutions with clean code, beautiful design and a focus on performance. Whether it's a website, UI/UX or custom project, I'm here to help bring your ideas to life.</p>
               </div>
                 <span className='w-[80px] h-[4px] bg-[var(--background)]'></span>
             </div>
-            <div className='w-[65%] h-full rounded-xl flex justify-between text-[var(--second-text-color)]'>
-              <div className='w-full h-full  grid grid-cols-1 md:grid-cols-3 justify-items-center content-between gap-y-3 '>
+            <div className='w-full h-max lg:w-[65%] lg:h-full rounded-xl flex justify-between text-[var(--second-text-color)]'>
+              <div className='w-full h-full grid grid-cols-1 md:grid-cols-3 gap-y-6 lg:gap-y-0 justify-items-center content-between gap-y-3 '>
                 {servicecards.map((servicecard , i) => (
-                <span className='w-[17vw] h-[26vh] border border-[var(--background)] rounded-lg flex flex-col justify-between px-4 py-6 hover:scale-110 duration-300 ease-out' key={i}>
+                <span className='w-full h-max lg:w-[17vw] lg:h-[26vh] border border-[var(--background)] rounded-lg flex flex-col gap-y-4 lg:gap-y-0 lg:justify-between px-4 py-6 lg:hover:scale-110 duration-300 ease-out' key={i}>
                     <div className='w-[65px] h-[65px] bg-[var(--foreground)] flex justify-center items-center rounded-full'>
                         <i className={` ${servicecard.cardIcon} text-2xl`}></i>
                     </div>
-                    <div className='w-full h-max flex flex-col justify-start gap-y-4'>
-                      <h2 className='w-max text-2xl text-[var(--background)]'>{servicecard.cardName}</h2>
-                      <h4 className='capitalize text-base leading-[22px]'>{servicecard.cardDescription}</h4>
-                      <i className="fa-solid fa-arrow-right text-2xl"></i>
+                    <div className='w-full h-max flex flex-col justify-start gap-y-1 lg:gap-y-4'>
+                      <h2 className='w-max text-lg lg:text-2xl text-[var(--background)]'>{servicecard.cardName}</h2>
+                      <h4 className='capitalize text-sm 3xs:text-base leading-[22px]'>{servicecard.cardDescription}</h4>
+                      <i className="fa-solid fa-arrow-right text-base 3xs:text-2xl mt-3 md:mt-0"></i>
                     </div>
                 </span>
                 ))}

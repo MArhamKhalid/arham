@@ -22,8 +22,8 @@ const Footer = () => {
 
   return (
     <>
-    <footer className="footer w-full flex flex-col items-center relative bg-[var(--second-bg)] text-[var(--second-text-color)]">
-      <div className="flex justify-center absolute inset-0 opacity-8">
+    <footer className="footer w-full h-max flex flex-col items-center relative bg-[var(--second-bg)] text-[var(--second-text-color)]">
+      <div className="hidden lg:flex justify-center absolute inset-0 opacity-8">
         <img src={
                 theme === "dark"
                   ? "/assets/img/logo_light_theme.png"
@@ -32,7 +32,7 @@ const Footer = () => {
                   : "/assets/img/logo_dark_theme.png"
               } alt="footer logo" className="footer-logo logos" />
       </div>
-      <div className="footer-section flex justify-between w-full px-25 py-30 relative z-1">
+      <div className="footer-section flex flex-col lg:flex-row lg:justify-between w-full gap-y-10 lg:gap-y-0 px-4 py-15 lg:px-25 lg:py-30 relative z-1">
         <div className="flex flex-col gap-y-4 w-max">
           <div className="footer-img">
             <img
@@ -46,7 +46,7 @@ const Footer = () => {
               alt="portfolio-logo"
               className="footer-logo logos w-12"
             />
-            <p className="max-w-[300px]">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ipsa sit obcaecati libero quam et veritatis commodi.</p>
+            <p className="max-w-[300px] mt-4">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ipsa sit obcaecati libero quam et veritatis commodi.</p>
           </div>
           <div className="max-w-max h-[34px] flex items-center gap-x-7">
             {Socialicons.map((Socialicon, i) => (
@@ -61,15 +61,15 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="newsletter w-max flex flex-col items-start">
-          <h2 className="w-full text-center text-2xl">Newsletter</h2>
-          <div className="newsletter-form h-[60px] flex justify-center items-center border-b border-[var(--foreground)]">
-            <input name="email" placeholder="Email" className="outline-none" type="email" required />
-            <button className="newsletter-btn cursor-pointer text-lg px-5 rounded-xl flex items-center h-[40px] bg-[var(--foreground)] text-[var(--second-text-color)] font-bold">Subscribe</button>
+        <div className="newsletter w-full lg:w-max flex flex-col  gap-y-4 lg:gap-y-0 items-start px-6">
+          <h2 className="w-full text-center text-2xl font-bold">Newsletter</h2>
+          <div className="newsletter-form w-full h-max lg:h-[60px] flex flex-col gap-y-4 lg:gap-y-0 lg:flex-row justify-center items-center lg:border-b border-[var(--foreground)] mt-4">
+            <input name="email" placeholder="Email" className="outline-none h-full flex items-end" type="email" required />
+            <button className="newsletter-btn cursor-pointer lg:text-base px-4 py-2 rounded-xl flex items-center  bg-[var(--foreground)] text-[var(--second-text-color)] font-bold">Subscribe</button>
           </div>
         </div>
 
-        <div className="footer-list grid grid-cols-2 w-[300px] justify-items-center gap-x-12">
+        <div className="footer-list grid lg:grid-cols-2 w-max lg:w-[300px] justify-items-start lg:justify-items-center gap-y-10 lg:gap-y-0 gap-x-12 mt-10 lg:mt-0">
           <div className="flex flex-col w-max ">
             <h3 className="font-semibold text-xl border-b border-[var(--foreground)] w-max mb-3">Quick Links</h3>
             <ul className="grid grid-cols-2 gap-2">
@@ -88,12 +88,11 @@ const Footer = () => {
               <a className=" w-max" href="/">Support</a>
               <a className=" w-max" href="/">Terms & Condition</a>
               <a className=" w-max" href="/">FAQ</a>
-
             </ul>
           </div>
         </div>
       </div>
-      <div className="copyright h-[5vh]">
+      <div className="copyright lg:h-[5vh] w-full text-center">
         <div className="copyright-sub">&copy; All Copyrights reserved. This website made with <i className="bx bx-heart"></i> by <a href="#home">Arham</a></div>
       </div>
     </footer>

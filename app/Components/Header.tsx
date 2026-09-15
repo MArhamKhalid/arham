@@ -47,7 +47,7 @@ const Header = () => {
 
   return (
     <>
-      <div className="fixed bottom-5 left-25 border border-[var(--foreground)] rounded-3xl w-[120px] h-[44px] flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
+      <div className="fixed hidden bottom-5 left-25 border border-[var(--foreground)] rounded-3xl w-[120px] h-[44px] flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
         {settingsOpen && (
           <div className="absolute bottom-[25px] left-25 w-[220px] p-4 rounded-2xl border border-[var(--foreground)] bg-[var(--background)] text-[var(--text-color)] duration-800 ease-in shadow-[0_0_30px_color-mix(in_srgb,var(--foreground)_30%,transparent)]">
             <h3 className="font-semibold mb-3">Theme</h3>
@@ -74,7 +74,7 @@ const Header = () => {
       <header className="header lg:absolute w-full h-max top-2">
         
         <nav className="navbar w-full h-[120px] flex justify-center lg:justify-between items-center px-25 py-4">
-          <div className="w-full h-auto">
+          <div className="w-full h-[70px] lg:w-[120px]">
             <a href="/home" className="logo flex justify-start items-center w-full h-full">
               <img
                 className="logos object-contain w-full h-full px-4 main"

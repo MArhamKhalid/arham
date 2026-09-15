@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Preloader/>
           <Header/>
           {children}
-          {/* <Footer/> */}
+          <Footer/>
         </ThemeProvider>
       </body>
     </html>
