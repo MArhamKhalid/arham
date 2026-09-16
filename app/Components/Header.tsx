@@ -97,10 +97,10 @@ const Header = () => {
   return (
     <>
 
-          <div ref={headermobileRef} className="lg-hidden header-mobile fixed w-full h-dvh bg-[var(--second-bg)] text-[var(--second-text-color)] px-6 py-4 flex flex-col justify-between items-center z-10 translate-x-[100%]">
+          <div ref={headermobileRef} className="lg-hidden header-mobile fixed w-full h-dvh bg-[var(--second-bg)] text-[var(--second-text-color)] px-6 md:px-14 py-4 flex flex-col justify-between items-center z-10 translate-x-[100%]">
             {/* <div> */}
               <div className="w-full flex justify-between items-center mt-3">
-                <Link href="/Home" className="logo flex justify-start items-center h-[70px] 3xs:h-[90px] lg:w-[120px]">
+                <Link href="/Home" className="logo flex justify-start items-center h-[70px] 3xs:h-[90px] mobile:h-[100px] lg:w-[120px]">
                   <img
                     className="logos object-contain w-full h-full py-2 lg:px-4 main"
                     src={
@@ -113,18 +113,19 @@ const Header = () => {
                     alt="portfolio-logo"
                   />
                 </Link>
-                <button onClick={closeSidebar} className=" text-2xl lg:hidden"><i className="fa-solid fa-x"></i></button>
+                <button onClick={closeSidebar} className=" text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-x"></i></button>
               </div>
 
             {/* </div> */}
             <div className=" links-container font-light w-full gap-x-15 4xs:flex 4xs:flex-col 4xs:items-start gap-y-5 grid grid-cols-2" >
               {navLinks.map((navLink, i) => {
+                const isActive = pathname === navLink.href;
                 return (
                   <Link
                     href={navLink.href}
                     key={i}
                     onClick={closeSidebar}
-                    className={` font-medium text-xl  w-max h-max mobile-links border-b outline-none`}>
+                    className={` font-bold text-xl md:text-3xl w-max h-max mobile-links outline-none ${isActive ? " text-[var(--foreground)] border-b md:border-b-3" : "text-[var(--second-text-color)] "}`}>
                     {navLink.navName}
                   </Link>
                 );
@@ -151,9 +152,9 @@ const Header = () => {
       {/* /////////////////////////////////////////// DESKTOP //////////////////////////////////////////////////// */}
       <header className="header lg:absolute w-full h-max top-2 z-1">
         
-        <nav className="navbar w-full h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 lg:mt-0 lg:px-25">
-          <div className="w-max h-[70px] 3xs:h-[90px] mobile:h-[100px] lg:w-[120px]">
-            <Link href="/Home" className="logo flex justify-start items-center w-full h-full">
+        <nav className="navbar w-full h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-16 lg:mt-0 lg:px-25">
+          <div className="w-max h-[70px] 3xs:h-[90px] mobile:h-[100px] md:w-[120px]">
+            <Link href="/" className="logo flex justify-start items-center w-full h-full">
               <img
                 className="logos object-contain w-full h-full py-2  lg:px-4 main"
                 src={
@@ -167,7 +168,7 @@ const Header = () => {
               />
             </Link>
           </div>
-          <button onClick={openSidebar} className="w-max text-2xl lg:hidden"><i className="fa-solid fa-bars-staggered"></i></button>
+          <button onClick={openSidebar} className="w-max text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-bars-staggered"></i></button>
           <div className="hidden lg:flex justify-end w-max h-max relative">
             <div className=" links-container font-light w-max gap-x-15 flex justify-between items-center px-8.5 py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)]" >
               {navLinks.map((navLink, i) => {
