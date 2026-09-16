@@ -97,7 +97,7 @@ const Header = () => {
   return (
     <>
 
-          <div ref={headermobileRef} className="header-mobile fixed w-full h-dvh bg-[var(--second-bg)] text-[var(--second-text-color)] px-6 py-4 flex flex-col justify-between items-center z-10 translate-x-[100%]">
+          <div ref={headermobileRef} className="lg-hidden header-mobile fixed w-full h-dvh bg-[var(--second-bg)] text-[var(--second-text-color)] px-6 py-4 flex flex-col justify-between items-center z-10 translate-x-[100%]">
             {/* <div> */}
               <div className="w-full flex justify-between items-center mt-3">
                 <Link href="/Home" className="logo flex justify-start items-center h-[70px] 3xs:h-[90px] lg:w-[120px]">
@@ -124,7 +124,7 @@ const Header = () => {
                     href={navLink.href}
                     key={i}
                     onClick={closeSidebar}
-                    className={` font-medium text-xl  w-max h-max mobile-links border-b`}>
+                    className={` font-medium text-xl  w-max h-max mobile-links border-b outline-none`}>
                     {navLink.navName}
                   </Link>
                 );
@@ -174,7 +174,7 @@ const Header = () => {
                   <Link
                     href={navLink.href}
                     key={i}
-                    className={` font-medium text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
+                    className={`outline-none font-medium text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
                       ${isActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "}`}
                   >
                     {navLink.navName}
