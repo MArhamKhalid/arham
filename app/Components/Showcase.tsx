@@ -26,14 +26,14 @@ const showCards = [
 const Showcase = () => {
   return (
     <>
-    <section className='w-full h-max lg:h-[105vh] px-4 py-15 lg:px-25 lg:py-25 bg-[var(--background)] text-[var(--second-text-color)] '>
+    <section className='w-full h-max lg:h-[105vh] px-4 py-15 mobile:px-10 lg:px-25 lg:py-25 bg-[var(--background)] text-[var(--second-text-color)] '>
         <div className='w-full h-full flex flex-col items-center gap-y-15'>
             <div className='w-full h-max flex flex-col gap-y-6'>
                 <div className='w-full h-max flex flex-col lg:flex-row gap-y-6 lg:gap-y-0 lg:justify-between lg:items-center'>
                     <div className='max-w-[600px] text-[var(--foreground)] flex flex-col gap-y-2 lg:gap-y-4'>                
-                        <span className="heading text-lg 4xs:text-xl lg:text-2xl font-bold capitalize text-[var(--foreground)] font-medium">my portfolio</span>
-                        <h2 className="heading text-4xl 4xs:text-5xl lg:text-8xl font-bold text-[var(--text-color)]">Showcase</h2>
-                        <p className="heading text-sm 4xs:text-base lg:text-xl lg:font-bold max-w-[250px] 4xs:max-w-[300px] lg:max-w-[530px]">Here are some of the projects I've worked on. Each one represent my step in my journey of learning. Building and growing as a developer.</p>
+                        <span className="heading text-lg 4xs:text-xl lg:text-2xl capitalize text-[var(--foreground)] font-medium">my portfolio</span>
+                        <h2 className="heading text-4xl 4xs:text-5xl mobile:text-6xl lg:text-8xl font-bold text-[var(--text-color)]">Showcase</h2>
+                        <p className="heading text-sm 4xs:text-base mobile:text-lg lg:text-xl lg:font-bold max-w-[250px] 4xs:max-w-[300px] xs:max-w-[350px] mobile:max-w-[450px] lg:max-w-[530px]">Here are some of the projects I've worked on. Each one represent my step in my journey of learning. Building and growing as a developer.</p>
                     </div>
                     <div className='max-w-max lg:max-w-[400px] text-[var(--text-color)] flex flex-col gap-y-1 lg:gap-y-4'>
                         <h3 className='capitalize text-sm 3xs:text-base lg:text-xl flex items-center gap-x-2'><i className="fa-solid fa-star"></i>features</h3>
@@ -49,15 +49,15 @@ const Showcase = () => {
             </div>
             <div className='w-full h-max flex flex-col lg:flex-row justify-between gap-y-6 lg:gap-y-0'>
                 {showCards.map((showCard, i) => (
-                <a href={showCard.projectLink} target="_blank"  className='w-full h-max lg:w-[28vw] lg:h-[42vh]  gap-y-4 lg:gap-y-0 border border-[var(--second-bg)] text-[var(--second-bg)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-90 duration-300 ease-out' key={i}>
+                <a href={showCard.projectLink} target="_blank" className='w-full h-max lg:w-[28vw] lg:h-[42vh]  gap-y-4 lg:gap-y-0 border border-[var(--second-bg)] text-[var(--second-bg)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-90 duration-300 ease-out' key={i}>
                     <div className='w-full h-[75%] rounded-2xl'>
                         <img src={showCard.imagePath} alt={showCard.projectName} className='w-full h-full rounded-lg bg-cover'/>
                     </div>
                     <div className='w-full h-[20%] flex justify-between items-center px-2 lg:px-4 '>
                         <div className='flex items-center gap-x-3'>
-                            <i className="fa-solid fa-up-right-from-square text-xl 4xs:text-2xl lg:text-4xl"></i>
+                            <i className="fa-solid fa-up-right-from-square text-xl 4xs:text-2xl mobile:text-3xl lg:text-4xl"></i>
                             <div>
-                                <h4 className='text-sm 4xs:text-base lg:text-lg font-bold'>{showCard.projectName}</h4>
+                                <h4 className='text-sm 4xs:text-base mobile:text-lg lg:text-lg font-bold'>{showCard.projectName}</h4>
                                 <p className='text-sm'>{showCard.basename}</p>
                             </div>
                         </div>
@@ -69,7 +69,7 @@ const Showcase = () => {
                 </a>
                 ))}
             </div>
-            <a href='#' className='px-6 lg:px-12 py-3 text-base 4xs:text-lg lg:text-xl text-center bg-foreground rounded-xl ' >Load More</a>
+            <a href='#' className='px-6 mobile:px-8 lg:px-12 py-3 text-base 4xs:text-lg lg:text-xl text-center bg-foreground rounded-xl ' >Load More</a>
 
         </div>
 

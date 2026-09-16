@@ -147,13 +147,15 @@ const Header = () => {
                 </button>
               </div>
           </div>
+
+      {/* /////////////////////////////////////////// DESKTOP //////////////////////////////////////////////////// */}
       <header className="header lg:absolute w-full h-max top-2 z-1">
         
-        <nav className="navbar w-full h-[120px] flex justify-between items-center px-6 lg:px-25 py-4">
-          <div className="w-max h-[70px] 3xs:h-[90px] lg:w-[120px]">
+        <nav className="navbar w-full h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 lg:mt-0 lg:px-25">
+          <div className="w-max h-[70px] 3xs:h-[90px] mobile:h-[100px] lg:w-[120px]">
             <Link href="/Home" className="logo flex justify-start items-center w-full h-full">
               <img
-                className="logos object-contain w-full h-full py-2 lg:px-4 main"
+                className="logos object-contain w-full h-full py-2  lg:px-4 main"
                 src={
                   theme === "dark"
                     ? "/assets/img/logo_dark_theme.png"

@@ -54,9 +54,9 @@ const skillCards = [
 const Skills = () => {
   return (
     <>
-    <section className="relative Skills w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] flex flex-col justify-between items-center px-4 py-15 lg:py-25 lg:px-25  gap-y-10 lg:gap-y-0" id="Skills">
+    <section className="relative Skills w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] flex flex-col justify-between items-center px-4 py-15 mobile:px-10 lg:py-25 lg:px-25 gap-y-10 lg:gap-y-0" id="Skills">
       <span className='h-max flex flex-col justify-center items-center'>
-        <h2 className="heading text-5xl 4xs:text-6xl 2xs:text-7xl lg:text-8xl font-bold ">Skills</h2>
+        <h2 className="heading text-5xl 4xs:text-6xl 2xs:text-7xl mobile:text-8xl lg:text-8xl font-bold ">Skills</h2>
         {/* <p className=" text-3xl ">Skills</p> */}
       </span>
       <h2 className='hidden lg:block capitalize text-6xl absolute font-bold left-0 top-[45%] -rotate-90 border-b-5 border-[var(--foreground)]'>What i Do</h2>

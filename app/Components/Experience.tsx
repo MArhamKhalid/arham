@@ -27,14 +27,14 @@ const experiencecards = [
 const Experience = () => {
   return (
     <>
-    <section className='w-full h-max px-4 py-15 lg:h-[65vh] lg:px-25 lg:py-25 bg-[var(--second-bg)] text-[var(--second-text-color)] '>
+    <section className='w-full h-max px-4 py-15 lg:h-[65vh] mobile:px-10 lg:px-25 lg:py-25 bg-[var(--second-bg)] text-[var(--second-text-color)] '>
       <div className='w-full h-full flex flex-col items-center gap-y-15'>
           <div className='w-full h-full flex flex-col lg:flex-row gap-y-10 lg:justify-between items-start text-[var(--text-color)]'>
             <div className='w-max h-max flex flex-col justify-between items-start gap-y-8 '>
               <div className='w-full flex flex-col gap-y-2 lg:gap-y-4 '>
                 <span className="heading text-lg 4xs:text-xl lg:text-2xl font-bold capitalize text-[var(--foreground)] font-medium">My Journey</span>
-                <h2 className="heading text-4xl 4xs:text-5xl lg:text-8xl font-bold text-[var(--second-text-color)] capitalize text-left">Experience</h2>
-                <p className="heading text-sm 4xs:text-base lg:text-xl lg:font-bold  text-[var(--background)] max-w-[250px] 4xs:max-w-[300px] lg:max-w-[530px] ">My professional journey so far, where I've gained hands-on experience, built real projects and continually grown my skills.</p>
+                <h2 className="heading text-4xl 4xs:text-5xl mobile:text-6xl lg:text-8xl font-bold text-[var(--second-text-color)] capitalize text-left">Experience</h2>
+                <p className="heading text-sm 4xs:text-base mobile:text-lg lg:text-xl lg:font-bold  text-[var(--background)] max-w-[250px] 4xs:max-w-[300px] xs:max-w-[350px] mobile:max-w-[450px] lg:max-w-[530px] ">My professional journey so far, where I've gained hands-on experience, built real projects and continually grown my skills.</p>
               </div>
                 <span className='w-[80px] h-[4px] bg-[var(--background)]'></span>
             </div>
@@ -57,11 +57,11 @@ const Experience = () => {
                     </div>
                     <div className='w-full lg:w-[70%] h-full flex flex-col justify-start gap-y-4'>
                         <div className='w-max flex flex-col-reverse lg:flex-row justify-center lg:items-center gap-y-3 gap-x-5'>
-                            <h2 className='text-xl lg:text-3xl text-[var(--background)]'>{experiencecard.cardName}</h2>
+                            <h2 className='text-xl mobile:text-2xl lg:text-3xl text-[var(--background)]'>{experiencecard.cardName}</h2>
                             <span className='w-max text-base border px-4 rounded-2xl text-[var(--second-text-color)] group-hover:text-[var(--text-color)] group-hover:bg-[var(--background)] duration-200 ease-out'>{experiencecard.cardInfo}</span>
                         </div>
                       <p className='capitalize text-base flex items-center gap-x-2'><i className="fa-regular fa-calendar-days"></i>{experiencecard.cardDate}</p>
-                      <h4 className='capitalize text-sm lg:text-lg leading-[22px]'>{experiencecard.cardDescription}</h4>
+                      <h4 className='capitalize text-sm mobile:text-base lg:text-lg leading-[22px]'>{experiencecard.cardDescription}</h4>
                     </div>
                 </span>
                 ))}

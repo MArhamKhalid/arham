@@ -1,4 +1,6 @@
+"use client"
 import React from 'react'
+import { useState, useLayoutEffect, useRef } from 'react';
 
 const Socialicons = [
     {
@@ -24,16 +26,45 @@ const Socialicons = [
 ]
 
 const Contact = () => {
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setStatus("loading");
+
+  try {
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    });
+
+    if (!res.ok) throw new Error("Failed to send");
+
+    setStatus("success");
+    setFormData({ name: "", email: "", subject: "", message: "" });
+
+    // 4 second baad message hide ho jayega
+    setTimeout(() => setStatus("idle"), 2000);
+  } catch (error) {
+    setStatus("error");
+    setTimeout(() => setStatus("idle"), 2000);
+  }
+};
   return (
     <>
-    <section className="contact w-full h-max lg:h-dvh flex flex-col gap-y-10 lg:gap-y-0 lg:justify-between items-center px-4 py-15 lg:py-25 lg:px-25 text-[var(--text-color)] bg-[var(--background)]" id="contact">
-      <h2 className="heading text-6xl lg:text-8xl font-bold">Contact</h2>
+    <section className="contact w-full h-max lg:h-dvh flex flex-col gap-y-10 lg:gap-y-0 lg:justify-between items-center px-4 py-15 mobile:px-10 lg:py-25 lg:px-25 text-[var(--text-color)] bg-[var(--background)]" id="contact">
+      <h2 className="heading text-5xl 4xs:text-6xl 2xs:text-7xl mobile:text-8xl lg:text-8xl font-bold">Contact</h2>
       <div className="sub-contact w-full h-max lg:h-[65vh] flex flex-col lg:flex-row lg:justify-between gap-y-10 lg:gap-y-0">
         <div className="end-details relative w-full h-max lg:w-[50%] lg:h-full border border-[var(--foreground)] rounded-4xl flex flex-col lg:justify-around items-center">
-          <span className='absolute w-[95%] lg:w-[97%] h-[16vh] 4xs:h-[13vh] lg:h-[20vh] bg-[var(--foreground)] rounded-xl lg:rounded-4xl top-6 -rotate-3'>
+          <span className='absolute w-[95%] h-[16vh] 4xs:h-[13vh] mobile:h-[16vh] lg:w-[97%] lg:h-[20vh] bg-[var(--foreground)] rounded-xl lg:rounded-4xl top-6 -rotate-3'>
           </span>
           <div className='z-1 w-[90%] lg:h-full py-12 2xs:py-14 lg:py-15 flex flex-col gap-y-6 2xs:gap-y-10 lg:gap-y-0 lg:justify-between'>
-            <h1 className='text-4xl 4xs:text-5xl lg:text-[110px] font-bold z-1 text-[var(--second-text-color)]'>
+            <h1 className='text-4xl 4xs:text-5xl mobile:text-6xl lg:text-[110px] font-bold z-1 text-[var(--second-text-color)]'>
                 Get in Touch
             </h1>
             <div className="sub-end-details w-max h-max mt-6 flex lg:flex-col justify-between gap-x-5 lg:gap-y-5">
@@ -53,49 +84,32 @@ const Contact = () => {
           </div>
         </div>
 
+
         <div className="form-card1 w-full lg:w-[40%] h-max lg:h-full flex flex-col px-2 lg:px-0 lg:justify-between gap-y-6 lg:gap-y-0">
-          <h1 className=' text-2xl 4xs:text-3xl lg:text-5xl font-bold z-1 capitalize text-[var(--text-color)] flex flex-col lg:flex-row leading-[28px] lg:leading-0 lg:gap-x-2'>
+          <h1 className='text-2xl 4xs:text-3xl mobile:text-4xl lg:text-5xl font-bold z-1 capitalize text-[var(--text-color)] flex flex-col lg:flex-row leading-[28px] mobile:leading-[32px] lg:leading-0 lg:gap-x-2'>
               <span>wanna chat?</span> <span className='text-[var(--foreground)]'>Message</span> <span>me</span>
           </h1>
-            <div className=" w-full h-max lg:h-[60vh]">
-              <form className="form flex flex-col justify-between gap-y-6 lg:gap-y-0 w-full h-[90%]" id="form" method="POST">
-                <div id="result"></div>
-                <input type="hidden" name="access_key" value="#"/>
-                <div className="form-field w-full md:w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
-                  <input name="name" placeholder="Name" className="input-field outline-none w-full h-[90%]" type="text" required/>
-                </div>
-            
-                <div className="form-field  w-full md:w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
-                  <input
-                    name="email"
-                    placeholder="Email"
-                    className="input-field outline-none w-full h-[90%]"
-                    type="email"
-                    required
-                  />
-                </div>
-            
-                 <div className="form-field  w-full md:w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
-                  <input
-                    name="Subject"
-                    placeholder="Subject"
-                    className="input-field outline-none w-full h-[90%]"
-                    type="text"
-                    required
-                  />
-                </div> 
-            
-                <div className="form-field1  w-full md:w-[80%] h-[150px] flex items-center border-b border-[var(--foreground)]">
-                  <textarea
-                    name="Message"
-                    placeholder="Message"
-                    className="input-field outline-none w-full h-[90%] scrollbar-none"
-                    required
-                  ></textarea>
-                </div>
-              </form>
-            </div>
-          <button className="sendMessage-btn w-[150px] h-[40px] 4xs:h-[45px] lg:w-[220px] lg:h-[60px] text-sm lg:text-lg font-bold bg-[var(--foreground)] text-[var(--second-text-color)] rounded-xl cursor-pointer ">Send Message</button>
+          <div className="w-full h-max lg:h-[60vh]">
+            <form onSubmit={handleSubmit} className="form flex flex-col justify-between gap-y-6 lg:gap-y-0 w-full h-[90%]" id="form">
+              <div className="form-field w-full md:w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
+                <input name="name" placeholder="Name" className="input-field outline-none w-full h-[90%]" type="text" value={formData.name} onChange={handleChange} required/>
+              </div>
+              <div className="form-field w-full md:w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
+                <input name="email" placeholder="Email" className="input-field outline-none w-full h-[90%]" type="email" value={formData.email} onChange={handleChange} required/>
+              </div>
+              <div className="form-field w-full md:w-[80%] h-[50px] flex items-center border-b border-[var(--foreground)]">
+                <input name="subject" placeholder="Subject" className="input-field outline-none w-full h-[90%]" type="text" value={formData.subject} onChange={handleChange} required/>
+              </div>
+              <div className="form-field1 w-full md:w-[80%] h-[150px] flex items-center border-b border-[var(--foreground)]">
+                <textarea name="message" placeholder="Message" className="input-field outline-none w-full h-[90%] scrollbar-none" value={formData.message} onChange={handleChange} required></textarea>
+              </div>
+              {status === "success" && <p className="text-green-600 text-sm">Message sent successfully!</p>}
+              {status === "error" && <p className="text-red-600 text-sm">Something went wrong. Try again.</p>}
+              <button type="submit" disabled={status === "loading"} className="sendMessage-btn w-[150px] h-[40px] 4xs:h-[45px] mobile:w-[180px] mobile:h-[53px] lg:w-[220px] lg:h-[60px] text-sm mobile:text-base lg:text-lg font-bold bg-[var(--foreground)] text-[var(--second-text-color)] rounded-xl cursor-pointer disabled:opacity-60">
+                {status === "loading" ? "Sending..." : "Send Message"}
+              </button>
+            </form>
+          </div>
         </div>
       </div>
           

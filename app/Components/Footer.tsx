@@ -32,7 +32,7 @@ const Footer = () => {
                   : "/assets/img/logo_dark_theme.png"
               } alt="footer logo" className="footer-logo logos" />
       </div>
-      <div className="footer-section flex flex-col lg:flex-row lg:justify-between w-full gap-y-10 lg:gap-y-0 px-4 py-15 lg:px-25 lg:py-30 relative z-1">
+      <div className="footer-section flex flex-col lg:flex-row lg:justify-between w-full gap-y-10 lg:gap-y-0 px-4 py-15 mobile:px-10 lg:px-25 lg:py-30 relative z-1">
         <div className="flex flex-col gap-y-4 w-full 3xs:items-center lg:items-start lg:w-max">
           <div className="footer-img">
             <img
@@ -46,12 +46,13 @@ const Footer = () => {
               alt="portfolio-logo"
               className="footer-logo logos w-12"
             />
-            <p className="max-w-[300px] mt-4">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ipsa sit obcaecati libero quam et veritatis commodi.</p>
+            <p className="max-w-[250px] 4xs:max-w-[300px] xs:max-w-[350px] mobile:max-w-[450px] lg:max-w-[300px] mt-4">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ipsa sit obcaecati libero quam et veritatis commodi.</p>
           </div>
           <div className="max-w-max h-[34px] flex items-center gap-x-7">
             {Socialicons.map((Socialicon, i) => (
                 <a
                 href={Socialicon.Sociallink}
+                target="_blank"
                 className="group w-10 h-10 flex justify-center items-center border-2 border-[var(--foreground)] rounded-full hover:bg-[var(--foreground)] hover:-translate-y-[10px] duration-300 ease-in-out"
                 key={i}
               >
@@ -69,31 +70,31 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="footer-list w-full grid 4xs:grid-cols-2 lg:grid-cols-2 lg:w-max lg:w-[300px] justify-items-start 3xs:justify-items-center lg:justify-items-center gap-y-10 lg:gap-y-0 gap-x-12 mt-10 lg:mt-0">
-          <div className="flex flex-col w-max ">
+        <div className="footer-list grid 4xs:grid-cols-2 lg:grid-cols-2 max-w-[250px] 4xs:max-w-[300px] xs:max-w-[350px] mobile:max-w-[450px] lg:w-[300px] 3xs:justify-items-center lg:justify-items-center gap-y-10 lg:gap-y-0 gap-x-12 mt-10 lg:mt-0">
+          <div className="flex flex-col w-max">
             <h3 className="font-semibold text-xl border-b border-[var(--foreground)] w-max mb-3">Quick Links</h3>
             <ul className="grid 4xs:grid-cols-1 grid-cols-2 gap-2">
-              <a className=" w-max" href="#Home">Home</a>
-              <a className=" w-max" href="#Showcase">Showcase</a>
-              <a className=" w-max" href="#About">About</a>
-              <a className=" w-max" href="#Services">Services</a>
-              <a className=" w-max" href="#Skills">Skills</a>
-              <a className=" w-max" href="#Contact">Contact</a>
-              <a className=" w-max" href="#Experience">Experience</a>
+              <a className=" w-max" href="/">Home</a>
+              <a className=" w-max" href="/showcase">Showcase</a>
+              <a className=" w-max" href="/about">About</a>
+              <a className=" w-max" href="/services">Services</a>
+              <a className=" w-max" href="/skill">Skills</a>
+              <a className=" w-max" href="/contact">Contact</a>
+              <a className=" w-max" href="/experience">Experience</a>
             </ul>
           </div>
           <div className="flex flex-col w-max">
             <h3 className="font-semibold text-xl border-b border-[var(--foreground)] w-max mb-3">Support</h3>
             <ul className="w-max flex flex-col gap-y-2">
-              <a className=" w-max" href="/">Support</a>
-              <a className=" w-max" href="/">Terms & Condition</a>
-              <a className=" w-max" href="/">FAQ</a>
+              <a className=" w-max" href="#">Support</a>
+              <a className=" w-max" href="#">Terms & Condition</a>
+              <a className=" w-max" href="#">FAQ</a>
             </ul>
           </div>
         </div>
       </div>
-      <div className="copyright lg:h-[5vh] w-full text-center 4xs:px-6">
-        <div className="copyright-sub">&copy; All Copyrights reserved. This website made with <i className="bx bx-heart"></i> by <a href="#home">Arham</a></div>
+      <div className="copyright lg:h-[5vh] w-full text-center 4xs:px-6 4xs:pb-6 text-base mobile:text-lg lg:text-base">
+        <span className="copyright-sub flex flex-col"><span>This is Portfolio website for <a href="https://github.com/arhamk12" target="_blank" className="font-bold">Arham Khalid</a></span> <span>&copy; All Copyrights reserved.</span></span>
       </div>
     </footer>
     </>
