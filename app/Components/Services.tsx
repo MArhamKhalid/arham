@@ -41,9 +41,9 @@ const Services = () => {
           <div className='w-full h-full flex flex-col lg:flex-row lg:justify-between gap-y-10 lg:gap-y-0 items-start text-[var(--text-color)]'>
             <div className='w-max h-max flex flex-col justify-between items-start gap-y-8 '>
               <div className='w-full flex flex-col gap-y-2 lg:gap-y-4 '>
-                <span className="heading text-lg lg:text-2xl font-bold capitalize text-[var(--foreground)] font-medium ">WHAT I OFFER</span>
-                <h2 className="heading text-4xl lg:text-8xl font-bold text-[var(--second-text-color)] capitalize text-left">Services</h2>
-                <p className="heading text-sm lg:text-xl font-bold  text-[var(--background)] max-w-[250px] lg:max-w-[530px] ">I provide modern web solutions with clean code, beautiful design and a focus on performance. Whether it's a website, UI/UX or custom project, I'm here to help bring your ideas to life.</p>
+                <span className="heading text-lg 4xs:text-xl lg:text-2xl font-bold capitalize text-[var(--foreground)] font-medium ">WHAT I OFFER</span>
+                <h2 className="heading text-4xl 4xs:text-5xl lg:text-8xl font-bold text-[var(--second-text-color)] capitalize text-left">Services</h2>
+                <p className="heading text-sm 4xs:text-base lg:text-xl lg:font-bold  text-[var(--background)] max-w-[250px] 4xs:max-w-[300px] lg:max-w-[530px] ">I provide modern web solutions with clean code, beautiful design and a focus on performance. Whether it's a website, UI/UX or custom project, I'm here to help bring your ideas to life.</p>
               </div>
                 <span className='w-[80px] h-[4px] bg-[var(--background)]'></span>
             </div>
@@ -55,9 +55,9 @@ const Services = () => {
                         <i className={` ${servicecard.cardIcon} text-2xl`}></i>
                     </div>
                     <div className='w-full h-max flex flex-col justify-start gap-y-1 lg:gap-y-4'>
-                      <h2 className='w-max text-lg lg:text-2xl text-[var(--background)]'>{servicecard.cardName}</h2>
+                      <h2 className='w-max text-lg 4xs:text-xl lg:text-2xl text-[var(--background)]'>{servicecard.cardName}</h2>
                       <h4 className='capitalize text-sm 3xs:text-base leading-[22px]'>{servicecard.cardDescription}</h4>
-                      <i className="fa-solid fa-arrow-right text-base 3xs:text-2xl mt-3 md:mt-0"></i>
+                      <i className="fa-solid fa-arrow-right text-base 4xs:text-lg 3xs:text-2xl mt-3 md:mt-0"></i>
                     </div>
                 </span>
                 ))}

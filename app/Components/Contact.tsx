@@ -30,10 +30,10 @@ const Contact = () => {
       <h2 className="heading text-6xl lg:text-8xl font-bold">Contact</h2>
       <div className="sub-contact w-full h-max lg:h-[65vh] flex flex-col lg:flex-row lg:justify-between gap-y-10 lg:gap-y-0">
         <div className="end-details relative w-full h-max lg:w-[50%] lg:h-full border border-[var(--foreground)] rounded-4xl flex flex-col lg:justify-around items-center">
-          <span className='absolute w-[95%] lg:w-[97%] h-[16vh] lg:h-[20vh] bg-[var(--foreground)] rounded-xl lg:rounded-4xl top-6 -rotate-3'>
+          <span className='absolute w-[95%] lg:w-[97%] h-[16vh] 4xs:h-[13vh] lg:h-[20vh] bg-[var(--foreground)] rounded-xl lg:rounded-4xl top-6 -rotate-3'>
           </span>
-          <div className='z-1 w-[90%] lg:h-full py-12 lg:py-15 flex flex-col gap-y-6 lg:gap-y-0 lg:justify-between'>
-            <h1 className='text-4xl lg:text-[110px] font-bold z-1 text-[var(--second-text-color)]'>
+          <div className='z-1 w-[90%] lg:h-full py-12 2xs:py-14 lg:py-15 flex flex-col gap-y-6 2xs:gap-y-10 lg:gap-y-0 lg:justify-between'>
+            <h1 className='text-4xl 4xs:text-5xl lg:text-[110px] font-bold z-1 text-[var(--second-text-color)]'>
                 Get in Touch
             </h1>
             <div className="sub-end-details w-max h-max mt-6 flex lg:flex-col justify-between gap-x-5 lg:gap-y-5">
@@ -54,7 +54,7 @@ const Contact = () => {
         </div>
 
         <div className="form-card1 w-full lg:w-[40%] h-max lg:h-full flex flex-col px-2 lg:px-0 lg:justify-between gap-y-6 lg:gap-y-0">
-          <h1 className=' text-2xl lg:text-5xl font-bold z-1 capitalize text-[var(--text-color)] flex flex-col lg:flex-row lg:gap-x-2'>
+          <h1 className=' text-2xl 4xs:text-3xl lg:text-5xl font-bold z-1 capitalize text-[var(--text-color)] flex flex-col lg:flex-row leading-[28px] lg:leading-0 lg:gap-x-2'>
               <span>wanna chat?</span> <span className='text-[var(--foreground)]'>Message</span> <span>me</span>
           </h1>
             <div className=" w-full h-max lg:h-[60vh]">
@@ -95,7 +95,7 @@ const Contact = () => {
                 </div>
               </form>
             </div>
-          <button className="sendMessage-btn w-[150px] h-[45px] lg:w-[220px] lg:h-[60px] text-sm lg:text-lg font-bold bg-[var(--foreground)] text-[var(--second-text-color)] rounded-xl cursor-pointer ">Send Message</button>
+          <button className="sendMessage-btn w-[150px] h-[40px] 4xs:h-[45px] lg:w-[220px] lg:h-[60px] text-sm lg:text-lg font-bold bg-[var(--foreground)] text-[var(--second-text-color)] rounded-xl cursor-pointer ">Send Message</button>
         </div>
       </div>
           

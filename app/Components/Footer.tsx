@@ -33,7 +33,7 @@ const Footer = () => {
               } alt="footer logo" className="footer-logo logos" />
       </div>
       <div className="footer-section flex flex-col lg:flex-row lg:justify-between w-full gap-y-10 lg:gap-y-0 px-4 py-15 lg:px-25 lg:py-30 relative z-1">
-        <div className="flex flex-col gap-y-4 w-max">
+        <div className="flex flex-col gap-y-4 w-full 3xs:items-center lg:items-start lg:w-max">
           <div className="footer-img">
             <img
               src={
@@ -64,15 +64,15 @@ const Footer = () => {
         <div className="newsletter w-full lg:w-max flex flex-col  gap-y-4 lg:gap-y-0 items-start px-6">
           <h2 className="w-full text-center text-2xl font-bold">Newsletter</h2>
           <div className="newsletter-form w-full h-max lg:h-[60px] flex flex-col gap-y-4 lg:gap-y-0 lg:flex-row justify-center items-center lg:border-b border-[var(--foreground)] mt-4">
-            <input name="email" placeholder="Email" className="outline-none h-full flex items-end" type="email" required />
+            <input name="email" placeholder="Email" className="outline-none h-full flex items-end py-2 border-b lg:py-0 lg:border-none" type="email" required />
             <button className="newsletter-btn cursor-pointer lg:text-base px-4 py-2 rounded-xl flex items-center  bg-[var(--foreground)] text-[var(--second-text-color)] font-bold">Subscribe</button>
           </div>
         </div>
 
-        <div className="footer-list grid lg:grid-cols-2 w-max lg:w-[300px] justify-items-start lg:justify-items-center gap-y-10 lg:gap-y-0 gap-x-12 mt-10 lg:mt-0">
+        <div className="footer-list w-full grid 4xs:grid-cols-2 lg:grid-cols-2 lg:w-max lg:w-[300px] justify-items-start 3xs:justify-items-center lg:justify-items-center gap-y-10 lg:gap-y-0 gap-x-12 mt-10 lg:mt-0">
           <div className="flex flex-col w-max ">
             <h3 className="font-semibold text-xl border-b border-[var(--foreground)] w-max mb-3">Quick Links</h3>
-            <ul className="grid grid-cols-2 gap-2">
+            <ul className="grid 4xs:grid-cols-1 grid-cols-2 gap-2">
               <a className=" w-max" href="#Home">Home</a>
               <a className=" w-max" href="#Showcase">Showcase</a>
               <a className=" w-max" href="#About">About</a>
@@ -92,7 +92,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className="copyright lg:h-[5vh] w-full text-center">
+      <div className="copyright lg:h-[5vh] w-full text-center 4xs:px-6">
         <div className="copyright-sub">&copy; All Copyrights reserved. This website made with <i className="bx bx-heart"></i> by <a href="#home">Arham</a></div>
       </div>
     </footer>

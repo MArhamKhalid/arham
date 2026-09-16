@@ -3,7 +3,7 @@
 @theme {
     --breakpoint-4xs: 360px;
     --breakpoint-3xs: 375px;
-    --breakpoint-2xs: 490px;
+    --breakpoint-2xs: 390px;
     --breakpoint-xs: 428px;
     --breakpoint-mobile: 500px;
     --breakpoint-sm: 640px;
@@ -26,6 +26,10 @@
   --foreground: #946928;
   --second-text-color: #DED6C7;
   --text-color: #2B2620;
+  --banner-bg: #F8F5EF;
+  --banner-second-bg: #292313;
+  --banner-third-bg: #946928;
+  --banner-forth-bg: #DED6C7;
 }
 
 @theme inline {
@@ -55,6 +59,10 @@
     --foreground:  #946928;
     --second-text-color: #292313;
     --text-color: #DED6C7;
+  --banner-bg: #F8F5EF;
+  --banner-second-bg: #292313;
+  --banner-third-bg: #946928;
+  --banner-forth-bg: #DED6C7;
 }
 
 body {
@@ -62,7 +70,7 @@ body {
   background: var(--background);
   color: var(--text-color);
   transition:
-    background-color 4.5s ease,
+    background-color 0.5s ease,
     color 0.4s ease;
   /* background: var(--background);
   color: var(--text-color);

@@ -30,14 +30,14 @@ const Showcase = () => {
         <div className='w-full h-full flex flex-col items-center gap-y-15'>
             <div className='w-full h-max flex flex-col gap-y-6'>
                 <div className='w-full h-max flex flex-col lg:flex-row gap-y-6 lg:gap-y-0 lg:justify-between lg:items-center'>
-                    <div className='max-w-[600px] text-[var(--foreground)]'>                
-                        <span className="heading text-lg lg:text-2xl font-bold capitalize text-[var(--foreground)] font-medium">my portfolio</span>
-                        <h2 className="heading text-4xl lg:text-8xl font-bold text-[var(--text-color)]">Showcase</h2>
-                        <p className="heading text-sm lg:text-xl font-bold max-w-[250px] lg:max-w-[530px]">Here are some of the projects I've worked on. Each one represent my step in my journey of learning. Building and growing as a developer.</p>
+                    <div className='max-w-[600px] text-[var(--foreground)] flex flex-col gap-y-2 lg:gap-y-4'>                
+                        <span className="heading text-lg 4xs:text-xl lg:text-2xl font-bold capitalize text-[var(--foreground)] font-medium">my portfolio</span>
+                        <h2 className="heading text-4xl 4xs:text-5xl lg:text-8xl font-bold text-[var(--text-color)]">Showcase</h2>
+                        <p className="heading text-sm 4xs:text-base lg:text-xl lg:font-bold max-w-[250px] 4xs:max-w-[300px] lg:max-w-[530px]">Here are some of the projects I've worked on. Each one represent my step in my journey of learning. Building and growing as a developer.</p>
                     </div>
-                    <div className='max-w-max lg:max-w-[400px] text-[var(--text-color)]'>
-                        <h3 className='capitalize text-base lg:text-xl flex items-center gap-x-2'><i className="fa-solid fa-star"></i>features</h3>
-                        <p className='capitalize text-base'>a few selected projects that showcase my skills and creativity</p>
+                    <div className='max-w-max lg:max-w-[400px] text-[var(--text-color)] flex flex-col gap-y-1 lg:gap-y-4'>
+                        <h3 className='capitalize text-sm 3xs:text-base lg:text-xl flex items-center gap-x-2'><i className="fa-solid fa-star"></i>features</h3>
+                        <p className='capitalize text-sm 3xs:text-base'>a few selected projects that showcase my skills and creativity</p>
                     </div>
                 </div>
                 <div className='w-[600px] h-[42px] hidden lg:flex justify-between'>
@@ -55,13 +55,13 @@ const Showcase = () => {
                     </div>
                     <div className='w-full h-[20%] flex justify-between items-center px-2 lg:px-4 '>
                         <div className='flex items-center gap-x-3'>
-                            <i className="fa-solid fa-up-right-from-square text-xl lg:text-4xl"></i>
+                            <i className="fa-solid fa-up-right-from-square text-xl 4xs:text-2xl lg:text-4xl"></i>
                             <div>
-                                <h4 className='text-sm lg:text-lg font-bold'>{showCard.projectName}</h4>
+                                <h4 className='text-sm 4xs:text-base lg:text-lg font-bold'>{showCard.projectName}</h4>
                                 <p className='text-sm'>{showCard.basename}</p>
                             </div>
                         </div>
-                        <div className='hidden lg:flex items-center gap-x-3'>
+                        <div className='hidden md:flex items-center gap-x-3'>
                             <p >View Project</p>
                             <i className="fa-solid fa-arrow-right"></i>
                         </div>
@@ -69,7 +69,7 @@ const Showcase = () => {
                 </a>
                 ))}
             </div>
-            <a href='#' className='px-6 lg:px-12 py-3 text-base lg:text-xl text-center bg-foreground rounded-xl ' >Load More</a>
+            <a href='#' className='px-6 lg:px-12 py-3 text-base 4xs:text-lg lg:text-xl text-center bg-foreground rounded-xl ' >Load More</a>
 
         </div>
 
