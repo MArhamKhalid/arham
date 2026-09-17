@@ -10,37 +10,33 @@ const navLinks = [
   {
     navName:"Home",
     href: "/",
-    nameStyle:"",
   },
   {
     navName:"About",
     href: "/about",
-    nameStyle:"",
-  },
-  {
-    navName:"Skills",
-    href: "/skill",
-    nameStyle:"",
-  },
-  {
-    navName:"Experience",
-    href: "/experience",
-    nameStyle:"",
+    // iconNav:"fa-solid fa-angle-down",
+    // subNavlinks: [
+    //   {
+    //     navName:"Skills",
+    //     href: "/skill",
+    //   },
+    //   {
+    //     navName:"Experience",
+    //     href: "/experience",
+    //   },
+    // ],
   },
   {
     navName:"Showcase",
     href: "/showcase",
-    nameStyle:"",
   },
   {
     navName:"Services",
     href: "/services",
-    nameStyle:"",
   },
   {
     navName:"Contact",
     href: "/contact",
-    nameStyle:"",
   },
 ]
 
@@ -97,7 +93,7 @@ const Header = () => {
   return (
     <>
 
-          <div ref={headermobileRef} className="lg-hidden header-mobile fixed w-full h-dvh bg-[var(--second-bg)] text-[var(--second-text-color)] px-6 md:px-14 py-4 flex flex-col justify-between items-center z-10 translate-x-[100%]">
+          <div ref={headermobileRef} className="lg-hidden header-mobile fixed w-full h-dvh bg-[var(--second-bg)] text-[var(--second-text-color)] px-6  mobile:px-12 md:px-16 py-4 flex flex-col justify-between items-center z-10 translate-x-[100%]">
             {/* <div> */}
               <div className="w-full flex justify-between items-center mt-3">
                 <Link href="/Home" className="logo flex justify-start items-center h-[70px] 3xs:h-[90px] mobile:h-[100px] lg:w-[120px]">
@@ -117,7 +113,7 @@ const Header = () => {
               </div>
 
             {/* </div> */}
-            <div className=" links-container font-light w-full gap-x-15 4xs:flex 4xs:flex-col 4xs:items-start gap-y-5 grid grid-cols-2" >
+            <div className=" links-container font-light w-full gap-x-15 4xs:flex 4xs:flex-col 4xs:items-start sm:items-center gap-y-5 md:grid grid-cols-2" >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
@@ -125,14 +121,17 @@ const Header = () => {
                     href={navLink.href}
                     key={i}
                     onClick={closeSidebar}
-                    className={` font-bold text-xl md:text-3xl w-max h-max mobile-links outline-none ${isActive ? " text-[var(--foreground)] border-b md:border-b-3" : "text-[var(--second-text-color)] "}`}>
+                    className={` font-bold text-xl sm:text-2xl md:text-3xl w-max h-max mobile-links outline-none ${isActive ? " text-[var(--foreground)] border-b md:border-b-3" : "text-[var(--second-text-color)] "} 
+                    `}>
                     {navLink.navName}
+                    
                   </Link>
                 );
               })}
 
             </div>
-              <div className=" relative mb-10 border border-[var(--foreground)] rounded-3xl w-[100px] py-1 flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
+            
+              <div className=" relative mb-10 sm:mb-50 border border-[var(--foreground)] rounded-3xl w-[100px] py-1 flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
                 {settingsOpen && (
                   <div className="absolute bottom-7 left-10 w-[180px] h-[190px] p-4 rounded-2xl border border-[var(--foreground)] bg-[var(--background)] text-[var(--text-color)] duration-800 ease-in shadow-[0_0_30px_color-mix(in_srgb,var(--foreground)_30%,transparent)] z-1">
                     <h3 className="font-semibold mb-3">Theme</h3>
@@ -152,7 +151,7 @@ const Header = () => {
       {/* /////////////////////////////////////////// DESKTOP //////////////////////////////////////////////////// */}
       <header className="header lg:absolute w-full h-max top-2 z-1">
         
-        <nav className="navbar w-full h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-16 lg:mt-0 lg:px-25">
+        <nav className="navbar w-full h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-16 lg:mt-0 lg:px-10 xl:px-25">
           <div className="w-max h-[70px] 3xs:h-[90px] mobile:h-[100px] md:w-[120px]">
             <Link href="/" className="logo flex justify-start items-center w-full h-full">
               <img
@@ -170,18 +169,38 @@ const Header = () => {
           </div>
           <button onClick={openSidebar} className="w-max text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-bars-staggered"></i></button>
           <div className="hidden lg:flex justify-end w-max h-max relative">
-            <div className=" links-container font-light w-max gap-x-15 flex justify-between items-center px-8.5 py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)]" >
+            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 flex justify-between items-center px-8.5 py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)]" >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
+                  <div key={i} className={i === 1 ? " relative group" : "relative"}>
                   <Link
                     href={navLink.href}
                     key={i}
-                    className={`outline-none font-medium text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
-                      ${isActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "}`}
+                    className={` outline-none font-medium lg:text-lg xl:text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
+                      ${isActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "} `}
                   >
                     {navLink.navName}
+                    {/* <i className={` text-base ${navLink.iconNav} group-hover:rotate-180 duration-150 ease-in-out`}></i> */}
                   </Link>
+                  {/* {i === 1 && (
+                    <div className="absolute w-max h-max bg-[var(--background)] border border-[var(--foreground)] rounded-[10px] top-8 -left-8 opacity-0 invisible group-hover:opacity-100 group-hover:visible flex flex-col gap-y-4 items-start px-4 py-4 transition-all duration-200 ease-in">
+                      {navLink.subNavlinks?.map((subNavlink, j) => {
+                        const isSubActive = pathname === subNavlink.href;
+                        return (
+                        <Link
+                          key={j}
+                          href={subNavlink.href}
+                          className={`outline-none font-medium text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
+                            ${isSubActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "} `}
+                        >
+                          {subNavlink.navName}
+                        </Link>
+                        );
+                      })}
+                    </div>
+                  )} */}
+                  </div>
                 );
               })}
               <div className=" hidden relative border border-[var(--foreground)] rounded-3xl w-[100px] py-1 lg:flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">

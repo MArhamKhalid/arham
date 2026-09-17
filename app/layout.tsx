@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import CustomCursor from "./Components/CustomCursor";
 import "./globals.css";
 import { ThemeProvider } from "./Components/ThemeContext";
 import Preloader from "./Components/Preloader/Preloader";
@@ -48,8 +49,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         /> */}
       </head>
-      <body className="min-h-full flex flex-col ">
+      <body className="min-h-full flex flex-col cursor-none">
         <ThemeProvider>
+          <CustomCursor/>
           <Preloader/>
           <Header/>
           {children}

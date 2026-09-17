@@ -77,6 +77,26 @@ body {
   border: var(--foreground);
   box-shadow: var(--foreground);
   font-family: Arial, Helvetica, sans-serif; */
+  cursor: none;
+}
+.cursor-custom.cursor-hover-state {
+  width: 3rem;
+  height: 3rem;
+  background-color: var(--foreground);
+  opacity: 0.8;
+}
+.CusorName{
+    animation: CusorName 1s linear infinite; 
+}
+@keyframes CusorName {
+    from{
+        transform: scale(0.8);
+        opacity: 0.50;
+    }
+    to{
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 ::-webkit-scrollbar{
     width: 8px;
