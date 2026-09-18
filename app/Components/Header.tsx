@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useLayoutEffect, useRef } from "react";
+import { useState, useLayoutEffect, useRef ,useEffect } from "react";
 import { useTheme } from "./ThemeContext";
 import gsap from "gsap";
 
@@ -27,6 +27,14 @@ const navLinks = [
     // ],
   },
   {
+    navName:"Skills",
+    href: "/skill",
+  },
+  {
+    navName:"Experience",
+    href: "/experience",
+  },
+  {
     navName:"Showcase",
     href: "/showcase",
   },
@@ -40,52 +48,63 @@ const navLinks = [
   },
 ]
 
-const Header = () => {
-    
-    const headermobileRef = useRef(null);
-    
-    useLayoutEffect(() => {
+const Header = () => {const headermobileRef = useRef(null);
+const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-        gsap.set(
-            ".header-mobile",
-            {
-                x:"100%"
-            }
-        )
-    }, []);
-    const openSidebar = () => {
-        gsap.to(
-            headermobileRef.current, {
+useLayoutEffect(() => {
+    gsap.set(".header-mobile", {
+        x: "100%"
+    })
+}, []);
+
+const openSidebar = () => {
+    setIsSidebarOpen(true);
+
+    gsap.to(headermobileRef.current, {
+        x: "0%",
+        duration: 0.3,
+        ease: "power2.out",
+    });
+
+    gsap.fromTo(
+        ".mobile-links",
+        {
+            opacity: 0,
+            x: "150%",
+        },
+        {
+            opacity: 1,
             x: "0%",
             duration: 0.3,
-            ease: "power2.out",
-        });
+            stagger: 0.15,
+            ease: "power2.inOut"
+        }
+    );
+};
 
-        gsap.fromTo(
-            ".mobile-links",
-            {
-                opacity: 0,
-                x: "150%",
-            },
-            {
-                opacity: 1,
-                x: "0%",
-                duration: 0.3,
-                stagger: 0.15,
-                ease: "power2.inOut"
-            }
-        );
+const closeSidebar = () => {
+    setIsSidebarOpen(false);
 
+    gsap.to(headermobileRef.current, {
+        x: "100%",
+        duration: 0.2,
+        ease: "power2.inOut",
+    });
+};
+
+// Body scroll lock jab sidebar open ho
+useEffect(() => {
+    if (isSidebarOpen) {
+        document.body.style.overflow = "hidden";
+    } 
+    else {
+        document.body.style.overflow = "";
+    }
+
+    return () => {
+        document.body.style.overflow = "";
     };
-
-    const closeSidebar = () => {
-        gsap.to(
-            headermobileRef.current, {
-            x: "100%",
-            duration: 0.2,
-            ease: "power2.inOut",
-        });
-    };
+}, [isSidebarOpen]);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { theme, changeTheme } = useTheme();
   const pathname = usePathname();
@@ -167,40 +186,46 @@ const Header = () => {
               />
             </Link>
           </div>
-          <button onClick={openSidebar} className="w-max text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-bars-staggered"></i></button>
+          <button onClick={openSidebar} className="w-max text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-bars-staggered rotate-180"></i></button>
           <div className="hidden lg:flex justify-end w-max h-max relative">
             <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 flex justify-between items-center px-8.5 py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)]" >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
-                  <div key={i} className={i === 1 ? " relative group" : "relative"}>
+                  // <div key={i} className={i === 1 ? " relative group" : "relative"}>
                   <Link
                     href={navLink.href}
                     key={i}
                     className={` outline-none font-medium lg:text-lg xl:text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
-                      ${isActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "} `}
+                      ${isActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "} ${
+                        i === 2 
+                        ? "hidden" 
+                        : i === 3 
+                        ? "hidden" 
+                        : "block"
+                      }`}
                   >
                     {navLink.navName}
                     {/* <i className={` text-base ${navLink.iconNav} group-hover:rotate-180 duration-150 ease-in-out`}></i> */}
                   </Link>
-                  {/* {i === 1 && (
-                    <div className="absolute w-max h-max bg-[var(--background)] border border-[var(--foreground)] rounded-[10px] top-8 -left-8 opacity-0 invisible group-hover:opacity-100 group-hover:visible flex flex-col gap-y-4 items-start px-4 py-4 transition-all duration-200 ease-in">
-                      {navLink.subNavlinks?.map((subNavlink, j) => {
-                        const isSubActive = pathname === subNavlink.href;
-                        return (
-                        <Link
-                          key={j}
-                          href={subNavlink.href}
-                          className={`outline-none font-medium text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
-                            ${isSubActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "} `}
-                        >
-                          {subNavlink.navName}
-                        </Link>
-                        );
-                      })}
-                    </div>
-                  )} */}
-                  </div>
+                  // {i === 1 && (
+                  //  <div className="absolute w-max h-max bg-[var(--background)] border border-[var(--foreground)] rounded-[10px] top-8 -left-8 opacity-0 invisible group-hover:opacity-100 group-hover:visible flex flex-col gap-y-4 items-start px-4 py-4 transition-all duration-200 ease-in">
+                  //    {navLink.subNavlinks?.map((subNavlink, j) => {
+                  //      const isSubActive = pathname === subNavlink.href;
+                  //      return (
+                  //      <Link
+                  //        key={j}
+                  //        href={subNavlink.href}
+                  //        className={`outline-none font-medium text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
+                  //          ${isSubActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "} `}
+                  //      >
+                  //        {subNavlink.navName}
+                  //      </Link>
+                  //      );
+                  //    })}
+                  //  </div>
+                  //)} 
+                  // </div>
                 );
               })}
               <div className=" hidden relative border border-[var(--foreground)] rounded-3xl w-[100px] py-1 lg:flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">

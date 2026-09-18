@@ -42,7 +42,7 @@ const CustomCursor = () => {
   return (
     <div
       ref={cursorRef}
-      className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full border-2 bg-[var(--text-color)] w-[60px] h-[60px] transition-[width,height,background-color,opacity] duration-150 ease-out cursor-custom flex justify-center items-center"
+      className="hidden fixed top-0 left-0 pointer-events-none z-[9999] rounded-full border-2 bg-[var(--text-color)] w-[60px] h-[60px] transition-[width,height,background-color,opacity] duration-150 ease-out cursor-custom lg:flex justify-center items-center"
       
     >
         <span className="text-[var(--second-text-color)] text-sm CusorName">Move</span>

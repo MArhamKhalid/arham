@@ -1,6 +1,8 @@
 "use client";
 
 import { useTheme } from "./ThemeContext";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const Socialicons = [
   { iconPath: "fa-brands fa-facebook-f", 
@@ -17,8 +19,40 @@ const Socialicons = [
   },
 ];
 
+const footerLinks = [
+  {
+    footerName:"Home",
+    href: "/",
+  },
+  {
+    footerName:"Showcase",
+    href: "/showcase",
+  },
+  {
+    footerName:"About",
+    href: "/about",
+  },
+  {
+    footerName:"Services",
+    href: "/services",
+  },
+  {
+    footerName:"Skills",
+    href: "/skill",
+  },
+  {
+    footerName:"Contact",
+    href: "/contact",
+  },
+  {
+    footerName:"Experience",
+    href: "/experience",
+  },
+]
+
 const Footer = () => {
   const { theme } = useTheme();
+  const pathname = usePathname();
 
   return (
     <>
@@ -70,22 +104,21 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="footer-list grid 4xs:grid-cols-2 lg:grid-cols-2 max-w-[250px] 4xs:max-w-[300px] xs:max-w-[350px] mobile:max-w-[450px] md:max-w-[650px] lg:w-[300px] 3xs:justify-items-center md:justify-items-center gap-y-10 lg:gap-y-0 gap-x-12 mt-10 lg:mt-0">
+        <div className="footer-list grid 4xs:grid-cols-2 lg:grid-cols-2  mobile:max-w-[450px] md:max-w-[650px] lg:w-[300px] 3xs:justify-items-center md:justify-items-center gap-y-10 lg:gap-y-0 gap-x-12 mt-10 lg:mt-0">
           <div className="flex flex-col w-max">
             <h3 className="font-semibold text-xl md:text-2xl lg:text-xl border-b border-[var(--foreground)] w-max mb-3">Quick Links</h3>
-            <ul className="grid 4xs:grid-cols-1 md:grid-cols-2 gap-2 md:text-xl lg:text-base">
-              <a className=" w-max" href="/">Home</a>
-              <a className=" w-max" href="/showcase">Showcase</a>
-              <a className=" w-max" href="/about">About</a>
-              <a className=" w-max" href="/services">Services</a>
-              <a className=" w-max" href="/skill">Skills</a>
-              <a className=" w-max" href="/contact">Contact</a>
-              <a className=" w-max" href="/experience">Experience</a>
+            <ul className="grid 4xs:grid-cols-1 md:grid-cols-2 gap-2 md:text-xl lg:text-base font-bold">
+              {footerLinks.map((footerLink , f) => {
+                const isActive = pathname === footerLink.href;
+                return (
+                  <Link key={f} className={`w-max  ${isActive ? "text-[var(--foreground)]" : ""}`} href={footerLink.href}>{footerLink.footerName}</Link>
+                );
+              })}
             </ul>
           </div>
           <div className="flex flex-col w-max">
             <h3 className="font-semibold text-xl md:text-2xl lg:text-xl border-b border-[var(--foreground)] w-max mb-3">Support</h3>
-            <ul className="w-max flex flex-col gap-y-2 md:text-xl lg:text-base">
+            <ul className="w-max flex flex-col gap-y-2 md:text-xl lg:text-base font-bold">
               <a className=" w-max" href="#">Support</a>
               <a className=" w-max" href="#">Terms & Condition</a>
               <a className=" w-max" href="#">FAQ</a>
