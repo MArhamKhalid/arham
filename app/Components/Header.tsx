@@ -132,7 +132,7 @@ useEffect(() => {
               </div>
 
             {/* </div> */}
-            <div className=" links-container font-light w-full gap-x-15 4xs:flex 4xs:flex-col 4xs:items-start sm:items-center gap-y-5 md:grid grid-cols-2" >
+            <div className=" links-container font-light w-full gap-x-15 4xs:flex 4xs:flex-col 4xs:items-start 2xs:items-center gap-y-5 md:grid grid-cols-2" >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
@@ -170,7 +170,7 @@ useEffect(() => {
       {/* /////////////////////////////////////////// DESKTOP //////////////////////////////////////////////////// */}
       <header className="header lg:absolute w-full h-max top-2 z-1">
         
-        <nav className="navbar w-full h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-16 lg:mt-0 lg:px-10 xl:px-25">
+        <nav className="navbar w-full h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-16 lg:mt-0 lg:px-10 2xl:px-25">
           <div className="w-max h-[70px] 3xs:h-[90px] mobile:h-[100px] md:w-[120px]">
             <Link href="/" className="logo flex justify-start items-center w-full h-full">
               <img
