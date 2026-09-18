@@ -42,11 +42,11 @@ const About = () => {
     <>
     <section className='w-full h-max 2xl:h-[82vh] px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-25 2xl:py-25 bg-[var(--second-bg)] '>
       <div className='w-full h-full flex flex-col items-center gap-y-15'>
-          <div className='w-full h-full flex flex-col 2xl:flex-row 2xl:justify-between items-start  gap-y-18 2xl:gap-y-0 text-[var(--text-color)]'>
+          <div className='w-full h-full flex flex-col 2xl:flex-row 2xl:justify-between items-start gap-y-18 2xl:gap-y-0 text-[var(--text-color)]'>
             <div className='w-full xl:w-[90%] 2xl:w-[28%] h-max lg:h-full flex flex-col justify-between items-start gap-y-10 2xl:gap-y-0'>
               <div className='w-full flex flex-col gap-y-2 lg:gap-y-4 '>
                 <span className="heading text-lg 4xs:text-xl md:text-2xl lg:text-3xl xl:text-2xl capitalize text-[var(--foreground)] font-medium">about me</span>
-                <h2 className="heading text-4xl 4xs:text-5xl mobile:text-6xl md:text-8xl lg:text-9xl xl:text-7xl font-bold text-[var(--second-text-color)] capitalize leading-[30px] 4xs:leading-[40px] mobile:leading-[50px] md:leading-[82px] lg:leading-[110px] xl:leading-[60px] text-left xl:w-[60%] 2xl:w-max">Turning ideas into <span className='text-[var(--foreground)]'>reality</span></h2>
+                <h2 className="heading text-4xl 4xs:text-5xl mobile:text-6xl md:text-8xl lg:text-9xl xl:text-7xl font-bold text-[var(--second-text-color)] capitalize leading-[30px] 4xs:leading-[40px] mobile:leading-[50px] md:leading-[82px] lg:leading-[110px] xl:leading-[60px] text-left xl:w-[60%] 2xl:w-full">Turning ideas into <span className='text-[var(--foreground)]'>reality</span></h2>
                 <p className="heading text-sm 4xs:text-base mobile:text-lg md:text-xl lg:text-2xl xl:text-xl lg:font-bold text-[var(--background)] max-w-[250px] 4xs:max-w-[300px] 2xs:max-w-full mobile:max-w-[450px] md:max-w-[650px] lg:max-w-full 2xl:max-w-[530px] mt-5">I'm passionate Frontend Developer who loves creating modern, user-friendly and visually appealing websites. I enjoy turning ideas into real products and constantly learning new technologies to improve my skills.</p>
               </div>
               <div className='w-[80%] h-max flex flex-col gap-y-4 lg:px-2 lg:py-4 rounded-xl'>
