@@ -126,8 +126,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className="copyright 2xl:h-[5vh] w-full text-center 4xs:px-6 4xs:pb-6 text-base mobile:text-lg md:text-xl lg:text-lg">
-        <span className="copyright-sub flex flex-col"><span>This is Portfolio website for <a href="https://github.com/arhamk12" target="_blank" className="font-bold">Arham Khalid</a></span> <span>&copy; All Copyrights reserved.</span></span>
+      <div className="copyright  w-full text-center 4xs:px-6 4xs:pb-6 text-base mobile:text-lg md:text-xl lg:text-lg">
+        <span className="copyright-sub flex flex-col"><span>This is the Portfolio website of <a href="https://github.com/arhamk12" target="_blank" className="font-bold">Arham Khalid</a></span> <span>&copy; All Copyrights reserved.</span></span>
       </div>
     </footer>
     </>
