@@ -72,14 +72,10 @@ body {
   transition:
     background-color 0.5s ease,
     color 0.4s ease;
-  /* background: var(--background);
-  color: var(--text-color);
-  border: var(--foreground);
+  /* border: var(--foreground);
   box-shadow: var(--foreground);
   font-family: Arial, Helvetica, sans-serif; */
   cursor: none;
-  /* opacity: 0.20; */
-  background: transparent;
 }
 .cursor-custom.cursor-hover-state {
   width: 3rem;
