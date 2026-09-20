@@ -30,6 +30,19 @@
   --banner-second-bg: #292313;
   --banner-third-bg: #946928;
   --banner-forth-bg: #DED6C7;
+  --font-BebasNeue: 'BebasNeue-Regular',
+}
+@font-face {
+    font-family: 'BebasNeue-Regular';
+    src: url('/assets/fonts/BebasNeue-Regular.ttf') format('truetype');
+}
+/* @font-face {
+    font-family: Audiowide-Regular;
+    src: url('/assets/fonts/Audiowide-Regular.ttf') format('truetype');
+} */
+@font-face {
+    font-family: 'Rationale-Regular';
+    src: url('/assets/fonts/Rationale-Regular.ttf') format('truetype');
 }
 
 @theme inline {
@@ -42,6 +55,8 @@
   --color-text-color: var(--text-color);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-Rationale: 'Rationale-Regular';
+  --font-BebasNeue: 'BebasNeue-Regular';
 }
 
 /* @media (prefers-color-scheme: dark) {

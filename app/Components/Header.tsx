@@ -132,7 +132,7 @@ useEffect(() => {
               </div>
 
             {/* </div> */}
-            <div className=" links-container font-light w-full gap-x-15 4xs:flex 4xs:flex-col 4xs:items-start 2xs:items-center gap-y-5 md:grid grid-cols-2" >
+            <div className=" links-container font-light w-full gap-x-15 flex flex-col 4xs:items-start 2xs:items-center gap-y-3 2xs:gap-y-5 md:grid grid-cols-2" >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
@@ -140,7 +140,7 @@ useEffect(() => {
                     href={navLink.href}
                     key={i}
                     onClick={closeSidebar}
-                    className={` font-bold text-xl sm:text-2xl md:text-3xl w-max h-max mobile-links outline-none ${isActive ? " text-[var(--foreground)] border-b md:border-b-3" : "text-[var(--second-text-color)] "} 
+                    className={` font-bold text-sm 3xs:text-lg sm:text-2xl md:text-3xl w-max h-max mobile-links outline-none ${isActive ? " text-[var(--foreground)] border-b md:border-b-3" : "text-[var(--second-text-color)] "} 
                     `}>
                     {navLink.navName}
                     
@@ -150,7 +150,7 @@ useEffect(() => {
 
             </div>
             
-              <div className=" relative mb-10 sm:mb-50 border border-[var(--foreground)] rounded-3xl w-[100px] py-1 flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
+              <div className=" relative mb-5 sm:mb-50 border border-[var(--foreground)] rounded-3xl w-[100px] py-1 flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
                 {settingsOpen && (
                   <div className="absolute bottom-7 left-10 w-[180px] h-[190px] p-4 rounded-2xl border border-[var(--foreground)] bg-[var(--background)] text-[var(--text-color)] duration-800 ease-in shadow-[0_0_30px_color-mix(in_srgb,var(--foreground)_30%,transparent)] z-1">
                     <h3 className="font-semibold mb-3">Theme</h3>
@@ -170,8 +170,8 @@ useEffect(() => {
       {/* /////////////////////////////////////////// DESKTOP //////////////////////////////////////////////////// */}
       <header className="header lg:absolute w-full h-max top-2 z-1">
         
-        <nav className="navbar w-full h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-16 lg:mt-0 lg:px-10 2xl:px-25">
-          <div className="w-max h-[70px] 3xs:h-[90px] mobile:h-[100px] md:w-[120px]">
+        <nav className="navbar w-full h-[120px] 2xl:h-[100px] 5xl:h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-16 lg:mt-0 lg:px-10 xl:px-15 2xl:px-10 5xl:px-25">
+          <div className="w-max h-[70px] 3xs:h-[90px] mobile:h-[100px] md:w-[120px] 2xl:h-[90px] 5xl:h-[120px]">
             <Link href="/" className="logo flex justify-start items-center w-full h-full">
               <img
                 className="logos object-contain w-full h-full py-2  lg:px-4 main"
@@ -188,7 +188,7 @@ useEffect(() => {
           </div>
           <button onClick={openSidebar} className="w-max text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-bars-staggered rotate-180"></i></button>
           <div className="hidden lg:flex justify-end w-max h-max relative">
-            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 flex justify-between items-center px-8.5 py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)]" >
+            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 2xl:gap-x-10 5xl:gap-x-15 flex justify-between items-center px-8.5 py-6 2xl:py-4 5xl:py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)] " >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
@@ -196,7 +196,7 @@ useEffect(() => {
                   <Link
                     href={navLink.href}
                     key={i}
-                    className={` outline-none font-medium lg:text-lg xl:text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
+                    className={` outline-none font-medium lg:text-lg xl:text-xl 2xl:text-lg 5xl:text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
                       ${isActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "} ${
                         i === 2 
                         ? "hidden" 
