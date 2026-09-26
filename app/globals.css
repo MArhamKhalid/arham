@@ -22,9 +22,10 @@
 
 :root {
   --background: #F8F5EF;
-  --second-bg: #292313;
-  --foreground: #946928;
-  --second-text-color: #DED6C7;
+  /* --second-bg: #292313; */
+  --second-bg: #e1d7c4;
+  --foreground: #5A8FC9;
+  --second-text-color: #333332;
   --text-color: #2B2620;
   --banner-bg: #F8F5EF;
   --banner-second-bg: #292313;
@@ -84,20 +85,17 @@ body {
   width: 100%;
   background: var(--background);
   color: var(--text-color);
-  transition:
-    background-color 0.5s ease,
-    color 0.4s ease;
-  /* border: var(--foreground);
-  box-shadow: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif; */
+  transition: background-color 0.5s ease, color 0.4s ease;
+  border: var(--foreground);
   cursor: none;
+  scroll-behavior: smooth;
 }
-.cursor-custom.cursor-hover-state {
+/* .cursor-custom.cursor-hover-state {
   width: 3rem;
   height: 3rem;
   background-color: var(--foreground);
   opacity: 0.8;
-}
+} */
 .CusorName{
     animation: CusorName 1s linear infinite; 
 }
@@ -122,7 +120,6 @@ body {
 }
 ::-webkit-scrollbar{
     width: 8px;
-    /* z-index: -50; */
 }
 ::-webkit-scrollbar-thumb{
     background-color: var(--second-text-color);
@@ -177,7 +174,6 @@ body {
 }
 .text-animation span:before{
     content: "Web Developer";
-    /* color: var(--main-color); */
     animation: words 20s infinite;
 }
 .text-animation span:after{
@@ -240,5 +236,25 @@ body {
     80%,
     85%{
         width: calc(100% + 8px);
+    }
+}
+.beeprate{
+    animation: beeprate 1s linear infinite;
+}
+@keyframes beeprate {
+    40%{
+        transform: scale(1);
+    }
+    50%{
+        transform: scale(1.1);
+    }
+    60%{
+        transform: scale(1);
+    }
+    70%{
+        transform: scale(1.1);
+    }
+    100%{
+        transform: scale(1);
     }
 }

@@ -37,10 +37,11 @@ const CustomCursor = () => {
   return (
     <div
       ref={cursorRef}
-      className="hidden fixed top-0 left-0 pointer-events-none z-[9999] rounded-full border-2 bg-[var(--text-color)] w-[60px] h-[60px] transition-[width,height,background-color,opacity] duration-150 ease-out cursor-custom lmd:flex justify-center items-center"
+      className="hidden fixed top-0 left-0 pointer-events-none z-[9999] rounded-full w-[30px] h-[30px] p-0.5 transition-[width,height,background-color,opacity] duration-150 ease-out cursor-custom lmd:flex justify-center items-center"
       
     >
-        <span className="text-[var(--second-text-color)] text-sm font-bold CusorName">Move</span>
+      <img src="/assets/img/cursor.png" alt="Cursor" className="w-full h-full -rotate-40"/>
+        {/* <span className="text-[var(--second-text-color)] text-sm font-bold CusorName">Move</span> */}
     </div>
   );
 };

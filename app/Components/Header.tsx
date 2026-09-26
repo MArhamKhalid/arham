@@ -168,10 +168,10 @@ useEffect(() => {
           </div>
 
       {/* /////////////////////////////////////////// DESKTOP //////////////////////////////////////////////////// */}
-      <header className="header lg:absolute w-full h-max top-2 z-1">
+      <header className="header lg:absolute h-max top-2 z-1 rounded-[50px] shadow-[0_0_30px_var(--foreground)] bg-[var(--background)] max-w-full mx-2 mobile:mx-4 mt-3 md:mt-5 md:rounded-[60px] lg:rounded-0 lg:shadow-none lg:bg-transparent lg:w-full lg:mx-0 lg:mt-0 ">
         
-        <nav className="navbar w-full h-[120px] 2xl:h-[100px] 5xl:h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-16 lg:mt-0 lg:px-10 xl:px-15 2xl:px-10 5xl:px-25">
-          <div className="w-max h-[70px] 3xs:h-[90px] mobile:h-[100px] md:w-[120px] 2xl:h-[90px] 5xl:h-[120px]">
+        <nav className="navbar w-full h-[80px] md:h-[100px] lg:h-[120px] 2xl:h-[100px] 5xl:h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-14 lg:mt-0 lg:px-10 xl:px-15 2xl:px-10 5xl:px-25 bg-">
+          <div className="w-max h-[60px] 3xs:h-[65px] mobile:h-[90px] lg:w-[120px] 2xl:h-[90px] 5xl:h-[120px]">
             <Link href="/" className="logo flex justify-start items-center w-full h-full">
               <img
                 className="logos object-contain w-full h-full py-2  lg:px-4 main"
@@ -187,8 +187,8 @@ useEffect(() => {
             </Link>
           </div>
           <button onClick={openSidebar} className="w-max text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-bars-staggered rotate-180"></i></button>
-          <div className="hidden lg:flex justify-end w-max h-max relative">
-            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 2xl:gap-x-10 5xl:gap-x-15 flex justify-between items-center px-8.5 py-6 2xl:py-4 5xl:py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)] " >
+          <div className="hidden lg:flex justify-end w-max h-max relative ">
+            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 2xl:gap-x-10 5xl:gap-x-15 flex justify-between items-center px-8.5 py-6 2xl:py-3.5 5xl:py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)] lg:bg-[var(--background)]" >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
@@ -196,7 +196,7 @@ useEffect(() => {
                   <Link
                     href={navLink.href}
                     key={i}
-                    className={` outline-none font-medium lg:text-lg xl:text-xl 2xl:text-lg 5xl:text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
+                    className={` outline-none font-medium lg:text-lg xl:text-xl 2xl:text-base 5xl:text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
                       ${isActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "} ${
                         i === 2 
                         ? "hidden" 

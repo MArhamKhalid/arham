@@ -60,22 +60,22 @@ const Footer = () => {
       <div className="hidden lg:flex justify-center absolute inset-0 opacity-8">
         <img src={
                 theme === "dark"
-                  ? "/assets/img/logo_light_theme.png"
+                  ? "/assets/img/logo_dark_theme.png"
                   : theme === "custom"
                   ? "/logos/logo-custom.svg"
-                  : "/assets/img/logo_dark_theme.png"
+                  : "/assets/img/logo_light_theme.png"
               } alt="footer logo" className="footer-logo logos" />
       </div>
-      <div className="footer-section flex flex-col 2xl:flex-row 2xl:justify-between w-full gap-y-10 2xl:gap-y-0 px-4 py-15 mobile:px-10 md:px-14 md:py-20  2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 relative z-1">
+      <div className="footer-section flex flex-col 2xl:flex-row 2xl:justify-between w-full gap-y-10 2xl:gap-y-0 px-4 py-15 mobile:px-10 md:px-14 md:py-20  2xl:px-10 2xl:pb-10 5xl:px-25 5xl:py-25 relative z-1">
         <div className="flex flex-col gap-y-4 w-full 3xs:items-center 2xl:items-start 2xl:w-max">
           <div className="footer-img">
             <img
               src={
                 theme === "dark"
-                  ? "/assets/img/logo_light_theme.png"
+                  ? "/assets/img/logo_dark_theme.png"
                   : theme === "custom"
                   ? "/logos/logo-custom.svg"
-                  : "/assets/img/logo_dark_theme.png"
+                  : "/assets/img/logo_light_theme.png"
               }
               alt="portfolio-logo"
               className="footer-logo logos w-12"

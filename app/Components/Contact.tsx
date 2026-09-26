@@ -57,13 +57,13 @@ const handleSubmit = async (e: React.FormEvent) => {
 };
   return (
     <>
-    <section className="contact w-full h-max 2xl:h-dvh flex flex-col gap-y-10 2xl:gap-y-0 2xl:justify-between items-center px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 text-[var(--text-color)] bg-[var(--background)]" id="contact">
+    <section className="contact w-full h-max 8xl:h-dvh flex flex-col gap-y-10 8xl:gap-y-0 2xl:justify-between items-center px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 text-[var(--text-color)] bg-[var(--background)]" id="contact">
       <h2 className="heading text-5xl 4xs:text-6xl 2xs:text-7xl mobile:text-8xl lg:text-8xl 2xl:text-[100px] 5xl:text-9xl font-bold font-BebasNeue tracking-wide">Contact</h2>
-      <div className="sub-contact w-full h-max 2xl:h-[65vh] flex flex-col 2xl:flex-row 2xl:justify-between gap-y-10 md:gap-y-14 2xl:gap-y-0">
-        <div className="end-details relative w-full h-max 2xl:w-[50%] 2xl:h-full border border-[var(--foreground)] rounded-4xl flex flex-col 2xl:justify-around items-center">
+      <div className="sub-contact w-full h-max 2xl:h-[500px] 8xl:h-[65vh] flex flex-col 2xl:flex-row 2xl:justify-between gap-y-10 md:gap-y-14 2xl:gap-y-0">
+        <div className="end-details relative w-full h-max 2xl:w-[50%] 2xl:h-full border border-[var(--foreground)] rounded-4xl flex flex-col 2xl:justify-around   items-center">
           <span className='absolute w-[95%] h-[16vh] 4xs:h-[13vh] mobile:h-[16vh] md:h-[16vh]  lg:h-[32vh] xl:h-[24vh] lg:w-[97%] 2xl:h-[20vh] bg-[var(--foreground)] rounded-xl lg:rounded-4xl top-6 -rotate-3'>
           </span>
-          <div className='z-1 w-[90%] lg:h-full py-12 2xs:py-14 md:py-12 lg:py-15 flex flex-col gap-y-6 2xs:gap-y-10 2xl:gap-y-0 2xl:justify-between'>
+          <div className='z-1 w-[90%] lg:h-full py-12 2xs:py-14 md:py-12 lg:py-15 2xl:py-10 8xl:py-15 flex flex-col gap-y-6 2xs:gap-y-10 2xl:gap-y-0 2xl:justify-between'>
             <h1 className='text-5xl 4xs:text-6xl mobile:text-7xl md:text-9xl lg:text-9xl 2xl:text-[110px] 6xl:text-[130px] 7xl:text-[160px] font-bold z-1 text-[var(--second-text-color)] font-BebasNeue tracking-wide'>
                 Get in Touch
             </h1>
@@ -104,7 +104,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               </div>
               {status === "success" && <p className="text-green-600 text-sm">Message sent successfully!</p>}
               {status === "error" && <p className="text-red-600 text-sm">Something went wrong. Try again.</p>}
-              <button type="submit" disabled={status === "loading"} className="sendMessage-btn w-[150px] h-[40px] 4xs:h-[45px] mobile:w-[180px] mobile:h-[53px] lg:w-[220px] lg:h-[60px] 2xl:w-[160px] 2xl:h-[45px] 5xl:w-[220px] 5xl:h-[60px] text-sm mobile:text-base lg:text-lg 2xl:text-base 5xl:text-lg font-bold bg-[var(--foreground)] text-[var(--second-text-color)] rounded-xl cursor-pointer disabled:opacity-60">
+              <button type="submit" disabled={status === "loading"} className="sendMessage-btn w-[150px] h-[40px] 4xs:h-[45px] mobile:w-[180px] mobile:h-[53px] lg:w-[220px] lg:h-[60px] 2xl:w-[140px] 2xl:h-[38px] 5xl:w-[220px] 5xl:h-[60px] text-sm mobile:text-base lg:text-lg 2xl:text-base 5xl:text-lg  bg-[var(--foreground)] text-[var(--second-text-color)] rounded-xl cursor-pointer disabled:opacity-60">
                 {status === "loading" ? "Sending..." : "Send Message"}
               </button>
             </form>
