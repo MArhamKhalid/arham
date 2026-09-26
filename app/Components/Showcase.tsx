@@ -212,13 +212,13 @@ const Showcase = () => {
                     </div>
                 </div>
 
-                <div className='w-full h-[70px] flex justify-between items-center  bg-[var(--background)] '>
+                <div className='w-full h-[40px] lg:h-[70px] flex justify-between items-center  bg-[var(--background)] '>
                     <button
                         onClick={handlePrev}
                         disabled={page === 0}
-                        className='w-[70px] h-full rounded-full border border-[var(--foreground)] text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200 '
+                        className='w-[40px] lg:w-[70px] h-full rounded-full border border-[var(--foreground)] text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200 '
                     >
-                        <i className="text-2xl fa-solid fa-arrow-left"></i>
+                        <i className="text-lg lg:text-2xl fa-solid fa-arrow-left"></i>
                     </button>
 
                     <span className='text-[var(--text-color)] font-medium'>
@@ -228,9 +228,9 @@ const Showcase = () => {
                     <button
                         onClick={handleNext}
                         disabled={page >= totalPages - 1}
-                        className='w-[70px] h-full rounded-full border border-[var(--foreground)] text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200'
+                        className='w-[40px] lg:w-[70px] h-full rounded-full border border-[var(--foreground)] text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200'
                     >
-                        <i className="text-2xl fa-solid fa-arrow-right"></i>
+                        <i className="text-lg lg:text-2xl fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
             </div>
