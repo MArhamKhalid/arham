@@ -57,22 +57,27 @@ const Footer = () => {
   return (
     <>
     <footer className="footer w-full h-max flex flex-col items-center relative bg-[var(--second-bg)] text-[var(--second-text-color)]">
-      <div className="hidden lg:flex justify-center absolute inset-0 opacity-8">
+      <div className="hidden  justify-center absolute inset-0 opacity-8">
         <img src={
                 theme === "dark"
-                  ? "/assets/img/logo_dark_theme.png"
+                  ? "/assets/img/logo_light_theme.png"
                   : theme === "custom"
                   ? "/logos/logo-custom.svg"
                   : "/assets/img/logo_light_theme.png"
               } alt="footer logo" className="footer-logo logos" />
       </div>
-      <div className="footer-section flex flex-col 2xl:flex-row 2xl:justify-between w-full gap-y-10 2xl:gap-y-0 px-4 py-15 mobile:px-10 md:px-14 md:py-20  2xl:px-10 2xl:pb-10 5xl:px-25 5xl:py-25 relative z-1">
+      <div className="hidden lg:flex justify-center items-end absolute w-full bottom-0 left-0 overflow-hidden">
+        <h3 className="lg:text-[130px] xl:text-[145px] text-[210px] leading-none uppercase font-BebasNeue font-bold bg-linear-to-t from-[var(--second-bg)] from-[20%] to-[var(--foreground)] bg-clip-text text-transparent whitespace-nowrap">
+          Muhammad Arham Khalid
+        </h3>
+      </div>
+      <div className="footer-section flex flex-col 2xl:flex-row 2xl:justify-between w-full gap-y-10 2xl:gap-y-0 px-4 py-15 mobile:px-10 md:px-14 md:py-20 xl:pb-30 2xl:px-10 2xl:pb-20 5xl:px-25 5xl:py-25 8xl:pt-25 8xl:pb-35 relative z-1">
         <div className="flex flex-col gap-y-4 w-full 3xs:items-center 2xl:items-start 2xl:w-max">
           <div className="footer-img">
             <img
               src={
                 theme === "dark"
-                  ? "/assets/img/logo_dark_theme.png"
+                  ? "/assets/img/logo_light_theme.png"
                   : theme === "custom"
                   ? "/logos/logo-custom.svg"
                   : "/assets/img/logo_light_theme.png"
@@ -80,7 +85,7 @@ const Footer = () => {
               alt="portfolio-logo"
               className="footer-logo logos w-12"
             />
-            <p className="max-w-[250px] 4xs:max-w-[300px] xs:max-w-[350px] mobile:max-w-[450px] md:max-w-[600px] 2xl:max-w-[300px] mt-4 font-Rationale">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ipsa sit obcaecati libero quam et veritatis commodi.</p>
+            <p className="max-w-full md:max-w-[600px] 2xl:max-w-[300px] mt-4 font-Rationale">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ipsa sit obcaecati libero quam et veritatis commodi.</p>
           </div>
           <div className="max-w-max h-[34px] flex items-center gap-x-7">
             {Socialicons.map((Socialicon, i) => (
@@ -104,29 +109,29 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="footer-list grid 4xs:grid-cols-2 lg:grid-cols-2  w-full mobile:max-w-[450px] md:max-w-[650px] lg:max-w-full 2xl:w-[300px] 3xs:justify-items-center md:justify-items-center gap-y-10 2xl:gap-y-0 gap-x-12 mt-10 2xl:mt-0">
+        <div className="footer-list grid grid-cols-2 lg:grid-cols-2 max-w-full md:max-w-[650px] lg:max-w-full 2xl:w-[300px] 3xs:justify-items-center md:justify-items-center gap-y-10 2xl:gap-y-0 gap-x-12 mt-10 2xl:mt-0">
           <div className="flex flex-col w-max">
-            <h3 className="font-semibold text-xl md:text-2xl lg:text-xl border-b border-[var(--foreground)] w-max mb-3">Quick Links</h3>
-            <ul className="grid 4xs:grid-cols-1 md:grid-cols-2 2xl:grid-cols-1 5xl:grid-cols-2 gap-2 md:text-xl lg:text-base font-bold">
+            <h3 className="font-semibold text-xl md:text-2xl lg:text-xl border-b border-[var(--foreground)] w-max mb-3 font-BebasNeue tracking-wider">Quick Links</h3>
+            <ul className="grid 4xs:grid-cols-1 md:grid-cols-2 2xl:grid-cols-1 5xl:grid-cols-1 gap-2 8xl:gap-y-1 md:text-xl lg:text-base font-bold 8xl:text-lg">
               {footerLinks.map((footerLink , f) => {
                 const isActive = pathname === footerLink.href;
                 return (
-                  <Link key={f} className={`w-max  ${isActive ? "text-[var(--foreground)]" : ""}`} href={footerLink.href}>{footerLink.footerName}</Link>
+                  <Link key={f} className={`w-max font-Rationale ${isActive ? "text-[var(--foreground)]" : ""}`} href={footerLink.href}>{footerLink.footerName}</Link>
                 );
               })}
             </ul>
           </div>
           <div className="flex flex-col w-max">
-            <h3 className="font-semibold text-xl md:text-2xl lg:text-xl border-b border-[var(--foreground)] w-max mb-3">Support</h3>
-            <ul className="w-max flex flex-col gap-y-2 md:text-xl lg:text-base font-bold">
-              <a className=" w-max" href="#">Support</a>
-              <a className=" w-max" href="#">Terms & Condition</a>
-              <a className=" w-max" href="#">FAQ</a>
+            <h3 className="font-semibold text-xl md:text-2xl lg:text-xl border-b border-[var(--foreground)] w-max mb-3 font-BebasNeue tracking-wider">Support</h3>
+            <ul className="w-max flex flex-col gap-y-2 md:text-xl lg:text-base 8xl:text-lg font-bold  8xl:gap-y-1">
+              <a className=" w-max font-Rationale" href="#">Support</a>
+              <a className=" w-max font-Rationale" href="#">Terms & Condition</a>
+              <a className=" w-max font-Rationale" href="#">FAQ</a>
             </ul>
           </div>
         </div>
       </div>
-      <div className="copyright w-full text-center 4xs:px-6 pb-6 text-sm 2xs:text-base mobile:text-lg md:text-xl lg:text-lg font-BebasNeue tracking-widest">
+      <div className="copyright w-full text-center 4xs:px-6 pb-6 text-sm 2xs:text-base mobile:text-lg md:text-xl lg:text-lg font-BebasNeue tracking-widest z-1">
         <span className="copyright-sub flex flex-col"><span>This is the Portfolio website of <a href="https://github.com/arhamk12" target="_blank" className="font-bold tracking-widest">Arham Khalid</a></span> <span>&copy; All Copyrights reserved.</span></span>
       </div>
     </footer>

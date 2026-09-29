@@ -65,7 +65,7 @@ const Showcase = () => {
   useEffect(() => {
     const updateItemsPerPage = () => {
       const width = window.innerWidth;
-      if (width >= 1800) {
+      if (width >= 1280) {
         setItemsPerPage(3);
       }
       else if (width >= 1024) {
@@ -157,7 +157,7 @@ const Showcase = () => {
                 <div className='w-full h-max flex flex-col xl:flex-row gap-y-6 xl:gap-y-0 xl:justify-between xl:items-center'>
                     <div className='w-full 2xl:max-w-[600px] text-[var(--text-color)] flex flex-col gap-y-2 lg:gap-y-4 2xl:gap-y-2 5xl:gap-y-4'>                
                         <span className="heading text-lg 4xs:text-xl md:text-2xl lg:text-3xl xl:text-2xl capitalize text-[var(--foreground)] font-medium">my portfolio</span>
-                        <h2 className="heading text-4xl 4xs:text-5xl 3xs:text-6xl xs:text-7xl mobile:text-6xl md:text-8xl lg:text-9xl xl:text-7xl 2xl:text-8xl 5xl:text-7xl font-bold text-[var(--text-color)] font-BebasNeue tracking-wide">Showcase</h2>
+                        <h2 className="heading text-4xl 4xs:text-5xl 3xs:text-6xl xs:text-7xl mobile:text-6xl md:text-8xl lg:text-9xl xl:text-7xl 2xl:text-8xl 5xl:text-7xl 8xl:text-8xl font-bold text-[var(--text-color)] font-BebasNeue tracking-wide">Showcase</h2>
                         <p className="heading text-sm 4xs:text-base mobile:text-lg md:text-xl lg:text-2xl xl:text-xl 2xl:text-lg 5xl:text-xl  max-w-full mobile:max-w-[450px] md:max-w-[650px] lg:max-w-full xl:max-w-[530px] 2xl:leading-[20px] 5xl:leading-[28px] font-Rationale">Here are some of the projects I've worked on. Each one represent my step in my journey of learning. Building and growing as a developer.</p>
                     </div>
                     <div className='max-w-max lg:max-w-[400px] text-[var(--text-color)] flex flex-col gap-y-1 lg:gap-y-4'>
@@ -189,7 +189,7 @@ const Showcase = () => {
                             <a    key={`${page}-${i}`}
                                 href={showCard.projectLink}
                                 target="_blank"
-                                className='w-full h-max lmd:w-[40vw] lmd:h-[38vh] lg:w-[45vw] lg:h-[50vh] 2xl:w-[30vw] 2xl:h-[320px] 5xl:w-[28vw] 5xl:h-[42vh] gap-y-4 md:gap-y-6 xl:gap-y-0 border border-[var(--second-bg)] text-[var(--text-color)] bg-[var(--background)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-90 duration-300 ease-out'
+                                className='w-full h-[230px] 4xs:h-[270px] 2xs:h-[300px] md:h-[450px] lmd:w-[40vw] lmd:h-[38vh] lg:w-[45vw] lg:h-[50vh] 2xl:w-[30vw] 2xl:h-[320px] 5xl:w-[28vw] 5xl:h-[42vh] gap-y-4 md:gap-y-6 xl:gap-y-0 border border-[var(--second-bg)] text-[var(--text-color)] bg-[var(--background)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-90 duration-300 ease-out'
                             >
                                 <div className="w-full h-[75%] rounded-2xl">
                                     <img src={showCard.imagePath} alt={showCard.projectName} className='w-full h-full rounded-lg bg-cover'/>

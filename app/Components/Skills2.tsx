@@ -62,9 +62,9 @@ const Skills = () => {
         {/* <p className=" text-3xl ">Skills</p> */}
       </span>
       <h2 className='hidden  capitalize text-6xl absolute font-bold left-0 top-[45%] -rotate-90 border-b-5 border-[var(--foreground)]'>What i Do</h2>
-      <div className="w-full h-max 8xl:w-[85%] 8xl:h-[75%] grid grid-cols-1 2xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 justify-items-center content-evenly py-10 px-10 2xs:px-0 lg:px-10 xl:px-6 2xl:px-10 xl:bg-[var(--second-bg)] rounded-xl gap-y-10 8xl:gap-y-0 z-10">
+      <div className="w-full h-max 8xl:w-[85%] 8xl:h-[75%] grid grid-cols-1 4xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 justify-items-center content-evenly py-10 2xs:px-0 lg:px-10 xl:px-6 2xl:px-10 xl:bg-[var(--second-bg)] rounded-xl gap-y-10 8xl:gap-y-0 z-10">
         {skillCards.map((skillCard, i) => (
-        <div className='group w-[200px] h-[200px] 2xs:w-[140px] 2xs:h-[150px] xs:w-[160px] xs:h-[180px] xl:h-[160px] 8xl:w-[18vh] 8xl:h-[18vh] border-[1px] border-[var(--background)] bg-[var(--second-bg)] xl:bg-transparent px-2 py-6 rounded-xl xl:hover:scale-110 2xl:hover:scale-120 duration-300 ease-out' key={i}>
+        <div className='group w-[200px] h-[200px] 4xs:w-[120px] 4xs:h-[130px] 2xs:w-[140px] 2xs:h-[150px] xs:w-[160px] xs:h-[180px] xl:h-[160px] 8xl:w-[18vh] 8xl:h-[18vh] border-[1px] border-[var(--background)] bg-[var(--second-bg)] xl:bg-transparent px-2 py-6 rounded-xl xl:hover:scale-110 2xl:hover:scale-120 duration-300 ease-out' key={i}>
             <div className='flex flex-col 4xs:justify-between xl:justify-evenly items-center h-full gap-y-2'>
                 <div className='w-[75%] h-auto flex items-center '>
                     <img src={skillCard.imagePath} alt={skillCard.imagePath} className={` w-full ${

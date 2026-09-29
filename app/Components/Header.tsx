@@ -112,7 +112,7 @@ useEffect(() => {
   return (
     <>
 
-          <div ref={headermobileRef} className="lg-hidden header-mobile fixed w-full h-dvh bg-[var(--second-bg)] text-[var(--second-text-color)] px-6  mobile:px-12 md:px-16 py-4 flex flex-col justify-between items-center z-10 translate-x-[100%]">
+          <div ref={headermobileRef} className="lg-hidden header-mobile fixed w-full h-dvh bg-[var(--second-bg)] text-[var(--second-text-color)] px-6  mobile:px-12 md:px-16 py-4 flex flex-col justify-between items-center z-70 translate-x-[100%]">
             {/* <div> */}
               <div className="w-full flex justify-between items-center mt-3">
                 <Link href="/Home" className="logo flex justify-start items-center h-[70px] 3xs:h-[90px] mobile:h-[100px] lg:w-[120px]">
@@ -140,7 +140,7 @@ useEffect(() => {
                     href={navLink.href}
                     key={i}
                     onClick={closeSidebar}
-                    className={` font-bold text-sm 3xs:text-lg sm:text-2xl md:text-3xl w-max h-max mobile-links outline-none ${isActive ? " text-[var(--foreground)] border-b md:border-b-3" : "text-[var(--second-text-color)] "} 
+                    className={` font-bold text-sm 4xs:text-base 3xs:text-lg sm:text-2xl md:text-3xl w-max h-max mobile-links outline-none ${isActive ? " text-[var(--foreground)] border-b md:border-b-3" : "text-[var(--second-text-color)] "} 
                     `}>
                     {navLink.navName}
                     
@@ -150,7 +150,7 @@ useEffect(() => {
 
             </div>
             
-              <div className=" relative mb-5 sm:mb-50 border border-[var(--foreground)] rounded-3xl w-[100px] py-1 flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
+              <div className=" relative mb-5 sm:mb-50 border-2 border-[var(--foreground)] rounded-3xl w-[100px] py-1 flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
                 {settingsOpen && (
                   <div className="absolute bottom-7 left-10 w-[180px] h-[190px] p-4 rounded-2xl border border-[var(--foreground)] bg-[var(--background)] text-[var(--text-color)] duration-800 ease-in shadow-[0_0_30px_color-mix(in_srgb,var(--foreground)_30%,transparent)] z-1">
                     <h3 className="font-semibold mb-3">Theme</h3>
@@ -228,10 +228,10 @@ useEffect(() => {
                   // </div>
                 );
               })}
-              <div className=" hidden relative border border-[var(--foreground)] rounded-3xl w-[100px] py-1 lg:flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
+              <div className=" hidden relative border border-[var(--foreground)] rounded-3xl w-[100px] 2xl:w-[85px] 8xl:w-[100px] py-1 lg:flex justify-between items-center px-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
                 {settingsOpen && (
                   <div className="absolute top-10 -left-15 w-[220px] p-4 rounded-2xl border border-[var(--foreground)] bg-[var(--background)] text-[var(--text-color)] duration-800 ease-in shadow-[0_0_30px_color-mix(in_srgb,var(--foreground)_30%,transparent)]">
-                    <h3 className="font-semibold mb-3">Theme</h3>
+                    <h3 className="font-semibold mb-3">Multi Theme</h3>
                       <p>Coming Soon </p>
                     <div className="flex flex-col gap-2">
                       {/* <button onClick={() => changeTheme("main")} className={`text-left px-2 py-1 rounded-lg cursor-pointer ${theme === "main" ? "bg-[var(--foreground)] text-[var(--second-text-color)]" : ""}`}>Light</button> */}
@@ -241,10 +241,10 @@ useEffect(() => {
                   </div>
                 )}
 
-                <button onClick={() => changeTheme(theme === "dark" ? "main" : "dark")} className="cursor-pointer -rotate-25 text-xl -z-1">
+                <button onClick={() => changeTheme(theme === "dark" ? "main" : "dark")} className="cursor-pointer -rotate-25 8xl:text-xl -z-1 outline-none">
                   <i className = { theme === "dark" ? "fa-solid fa-sun" : "fa-regular fa-moon" }></i>
                 </button>
-                <button onClick={() => setSettingsOpen(!settingsOpen)} className="cursor-pointer text-xl">
+                <button onClick={() => setSettingsOpen(!settingsOpen)} className="cursor-pointer 8xl:text-xl outline-none">
                   <i className="fa-solid fa-gear"></i>
                 </button>
               </div>
