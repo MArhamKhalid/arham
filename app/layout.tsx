@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Arham Khalid",
-  description: "Developed by Arham Khalid",
+  description: "This is the Portfolio website of Arham Khalid &copy; All Copyrights reserved.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
