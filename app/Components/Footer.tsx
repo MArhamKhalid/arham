@@ -67,7 +67,7 @@ const Footer = () => {
               } alt="footer logo" className="footer-logo logos" />
       </div>
       <div className="flex justify-center items-end absolute w-full bottom-22 2xs:bottom-25 5xl:bottom-0 left-0 overflow-hidden">
-        <h3 className="text-[35px] 2xs:text-[40px] lg:text-9xl xl:text-[145px] 8xl:text-[210px] leading-none uppercase font-BebasNeue font-bold bg-linear-to-t from-[var(--second-bg)] 5xl:from-[20%] to-[var(--foreground)] bg-clip-text text-transparent whitespace-nowrap">
+        <h3 className="text-[35px] 2xs:text-[40px] lg:text-9xl xl:text-[145px] 8xl:text-[210px] leading-none uppercase font-BebasNeue font-bold bg-linear-to-t from-[var(--second-bg)] 5xl:from-[27%] to-[var(--foreground)] bg-clip-text text-transparent whitespace-nowrap">
           Muhammad Arham Khalid
         </h3>
       </div>
@@ -131,8 +131,14 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <div className="copyright w-full text-center 4xs:px-6 pb-6 text-sm 2xs:text-base mobile:text-lg md:text-xl lg:text-lg font-BebasNeue tracking-widest z-1">
-        <span className="copyright-sub flex flex-col"><span className="flex flex-col md:flex-row"><span>This is the Portfolio website of </span><a href="https://github.com/arhamk12" target="_blank" className="font-bold tracking-widest">Arham Khalid</a></span> <span>&copy; All Copyrights reserved.</span></span>
+      <div className="copyright w-full flex justify-center text-center 4xs:px-6 pb-6 text-sm 2xs:text-base mobile:text-lg md:text-xl lg:text-lg font-BebasNeue tracking-widest z-1">
+        <span className="copyright-sub flex flex-col">
+          <span className="flex flex-col md:flex-row md:gap-x-1">
+            <span>This is the Portfolio website of </span>
+            <a href="https://github.com/arhamk12" target="_blank" className="font-bold tracking-widest">Arham Khalid</a>
+          </span> 
+          <span>&copy; All Copyrights reserved.</span>
+        </span>
       </div>
     </footer>
     </>
