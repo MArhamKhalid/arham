@@ -99,6 +99,26 @@ body {
 .CusorName{
     animation: CusorName 1s linear infinite; 
 }
+.backtotop i{
+    animation: backtotop  2s linear infinite;
+}
+@keyframes backtotop  {
+    40%{
+        transform: scale(1);
+    }
+    50%{
+        transform: scale(0.9);
+    }
+    60%{
+        transform: scale(1);
+    }
+    75%{
+        transform: scale(0.9);
+    }
+    80%{
+        transform: scale(1);
+    }
+}
 @media (hover: hover) and (pointer: fine) {
   * {
     cursor: none !important;

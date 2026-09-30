@@ -67,7 +67,7 @@ const Footer = () => {
               } alt="footer logo" className="footer-logo logos" />
       </div>
       <div className="hidden lg:flex justify-center items-end absolute w-full bottom-0 left-0 overflow-hidden">
-        <h3 className="lg:text-[130px] xl:text-[145px] text-[210px] leading-none uppercase font-BebasNeue font-bold bg-linear-to-t from-[var(--second-bg)] from-[20%] to-[var(--foreground)] bg-clip-text text-transparent whitespace-nowrap">
+        <h3 className="lg:text-[130px] xl:text-[145px] 8xl:text-[210px] leading-none uppercase font-BebasNeue font-bold bg-linear-to-t from-[var(--second-bg)] from-[20%] to-[var(--foreground)] bg-clip-text text-transparent whitespace-nowrap">
           Muhammad Arham Khalid
         </h3>
       </div>

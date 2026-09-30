@@ -76,7 +76,7 @@ const openSidebar = () => {
             opacity: 1,
             x: "0%",
             duration: 0.3,
-            stagger: 0.15,
+            stagger: 0.1,
             ease: "power2.inOut"
         }
     );
@@ -114,8 +114,9 @@ useEffect(() => {
 
           <div ref={headermobileRef} className="lg-hidden header-mobile fixed w-full h-dvh bg-[var(--second-bg)] text-[var(--second-text-color)] px-6  mobile:px-12 md:px-16 py-4 flex flex-col justify-between items-center z-70 translate-x-[100%]">
             {/* <div> */}
-              <div className="w-full flex justify-between items-center mt-3">
-                <Link href="/Home" className="logo flex justify-start items-center h-[70px] 3xs:h-[90px] mobile:h-[100px] lg:w-[120px]">
+              <div className="w-full flex justify-between items-center mt-0">
+                <Link
+                    onClick={closeSidebar} href="/" className="logo flex justify-start items-center h-[70px] 3xs:h-[90px] mobile:h-[100px] lg:w-[120px]">
                   <img
                     className="logos object-contain w-full h-full py-2 lg:px-4 main"
                     src={
@@ -132,7 +133,7 @@ useEffect(() => {
               </div>
 
             {/* </div> */}
-            <div className=" links-container font-light w-full gap-x-15 flex flex-col 4xs:items-start 2xs:items-center gap-y-3 2xs:gap-y-5 md:grid grid-cols-2" >
+            <div className=" links-container font-light w-full gap-x-15 flex flex-col 4xs:items-start gap-y-3 2xs:gap-y-5 md:grid grid-cols-2" >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
@@ -140,7 +141,7 @@ useEffect(() => {
                     href={navLink.href}
                     key={i}
                     onClick={closeSidebar}
-                    className={` font-bold text-sm 4xs:text-base 3xs:text-lg sm:text-2xl md:text-3xl w-max h-max mobile-links outline-none ${isActive ? " text-[var(--foreground)] border-b md:border-b-3" : "text-[var(--second-text-color)] "} 
+                    className={` font-bold text-sm 4xs:text-base 3xs:text-xl sm:text-2xl md:text-3xl w-max h-max mobile-links outline-none ${isActive ? " text-[var(--foreground)] border-b md:border-b-3" : "text-[var(--second-text-color)] "} 
                     `}>
                     {navLink.navName}
                     
@@ -168,7 +169,7 @@ useEffect(() => {
           </div>
 
       {/* /////////////////////////////////////////// DESKTOP //////////////////////////////////////////////////// */}
-      <header className="header lg:absolute h-max top-2 z-1 rounded-[50px] shadow-[0_0_15px_var(--foreground)] bg-[var(--background)] max-w-full mx-2 mobile:mx-4 mt-3 md:mt-5 md:rounded-[60px] lg:rounded-0 lg:shadow-none lg:bg-transparent lg:w-full lg:mx-0 lg:mt-0 ">
+      <header className="header lg:absolute h-max top-2 z-1 rounded-[50px] shadow-[0_0_10px_var(--foreground)] bg-[var(--background)]/85 max-w-full mx-2 mobile:mx-4 mt-3 md:mt-5 md:rounded-[60px] lg:rounded-0 lg:shadow-none lg:bg-transparent lg:w-full lg:mx-0 lg:mt-0 ">
         
         <nav className="navbar w-full h-[80px] md:h-[100px] lg:h-[120px] 2xl:h-[100px] 5xl:h-[120px] flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-14 lg:mt-0 lg:px-10 xl:px-15 2xl:px-10 5xl:px-25 bg-">
           <div className="w-max h-[60px] 3xs:h-[65px] mobile:h-[90px] lg:w-[120px] 2xl:h-[90px] 5xl:h-[120px]">

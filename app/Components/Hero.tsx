@@ -37,7 +37,7 @@ const btnItems = [
 const Hero = () => {
   return (
     <>
-    <section className=" home w-full h-max 2xl:h-dvh bg-[var(--background)] flex justify-center items-center lg:items-end px-4 pt-8 pb-14 xs:py-14 mobile:px-10 md:px-14 md:pb-20 lg:pt-50 lg:pb-25 lg:px-10 xl:px-20 2xl:pt-30 2xl:pb-20 2xl:px-10 3xl:pt-48 3xl:px-14 3xl:pb-22 4xl:pt-50 4xl:px-18 4xl:pb-24 5xl:pt-52 5xl:px-25 5xl:pb-25 6xl:pt-54 6xl:px-28 6xl:pb-27 7xl:pt-56 7xl:px-30 7xl:pb-29 8xl:pt-45 8xl:px-32 8xl:pb-32 overflow-hidden" id="home">
+    <section className=" home w-full h-max 2xl:h-dvh bg-[var(--background)] flex justify-center items-center lg:items-end px-4 pt-8 pb-14 xs:py-14 mobile:px-10 md:px-14 md:pb-20 lg:pt-50 lg:pb-25 lg:px-10 xl:px-20 2xl:pt-30 2xl:pb-20 2xl:px-10 3xl:pt-48 3xl:px-14 3xl:pb-22 4xl:pt-50 4xl:px-18 4xl:pb-24 5xl:pt-52 5xl:px-25 5xl:pb-25 6xl:pt-54 6xl:px-28 6xl:pb-27 7xl:pt-56 7xl:px-30 7xl:pb-29 8xl:pt-45 8xl:px-32 8xl:pb-32 overflow-hidden" id="hero">
         <DotsBackground/>
     <div className='w-full h-max 2xl:h-[85%] 3xl:h-[85%] 4xl:h-[82%] 5xl:h-[85%] 6xl:h-[85%] 7xl:h-[85%] 8xl:h-[85%] flex flex-col-reverse 2xl:flex-row justify-end 2xl:justify-between items-center 5xl:items-center gap-y-10 xs:gap-y-15 relative'>
         <div className="home-content w-full h-max 2xl:w-[42vw] 5xl:w-[40vw] flex flex-col gap-y-8 2xl:gap-y-2 3xl:gap-y-6 4xl:gap-y-7 5xl:gap-y-8 8xl:xl:gap-y-6 text-[var(--text-color)] 2xl:mt-10 8xl:mt-0">

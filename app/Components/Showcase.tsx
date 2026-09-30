@@ -18,7 +18,15 @@ const items = [
         itemStyle:"",
     },
     {
+        itemName :"Responsive Design",
+        itemStyle:"",
+    },
+    {
         itemName :"UI/UX",
+        itemStyle:"",
+    },
+    {
+        itemName :"Coming Soon",
         itemStyle:"",
     },
 ]
@@ -42,15 +50,36 @@ const showCards = [
         projectLink: "https://adeel-khaleel.vercel.app/",
         imagePath: "assets/img/adeel-khaleel.png",
         projectName: "Adeel Khaleel",
-        basename: "Landing Page",
-        category: "Landing Pages",
+        basename: "Responsive Design",
+        category: "Responsive Design",
     },
     {
         imagePath: "assets/img/background image.png",
-        projectName: "Coming Soon",
+        projectName: "Courier Service",
         // imageStyle: "h-[210.70px]",
         basename: "TBA",
-        category: "UI/UX",
+        category: "Coming Soon",
+    },
+    {
+        imagePath: "assets/img/background image.png",
+        projectName: "Gym Web",
+        // imageStyle: "h-[210.70px]",
+        basename: "TBA",
+        category: "Coming Soon",
+    },
+    {
+        imagePath: "assets/img/background image.png",
+        projectName: "Habittat",
+        // imageStyle: "h-[210.70px]",
+        basename: "TBA",
+        category: "Coming Soon",
+    },
+    {
+        imagePath: "assets/img/background image.png",
+        projectName: "Beba Yerba",
+        // imageStyle: "h-[210.70px]",
+        basename: "TBA",
+        category: "Coming Soon",
     },
 ]
 
@@ -182,28 +211,28 @@ const Showcase = () => {
                 <div className='w-full overflow-hidden'>
                     <div
                         ref={cardsContainerRef}
-                        className='w-full h-max flex flex-col justify-center items-center gap-y-6 md:gap-y-14 lg:flex-row lg:flex-wrap lg:gap-x-6 2xl:gap-x-5 5xl:gap-x-10'
+                        className='w-full h-max flex flex-col justify-center items-center gap-y-6 md:gap-y-14 lg:flex-row lg:flex-wrap lg:gap-x-6 2xl:gap-x-5 5xl:gap-x-10 8xl:justify-start 8xl:gap-x-26'
                     >
                         {paginatedCards.map((showCard, i) => (
                             
                             <a    key={`${page}-${i}`}
                                 href={showCard.projectLink}
                                 target="_blank"
-                                className='w-full h-[230px] 4xs:h-[270px] 2xs:h-[300px] md:h-[450px] lmd:w-[40vw] lmd:h-[38vh] lg:w-[45vw] lg:h-[50vh] 2xl:w-[30vw] 2xl:h-[320px] 5xl:w-[28vw] 5xl:h-[42vh] gap-y-4 md:gap-y-6 xl:gap-y-0 border border-[var(--second-bg)] text-[var(--text-color)] bg-[var(--background)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-90 duration-300 ease-out'
+                                className='w-full h-[230px] 4xs:h-[270px] 2xs:h-[300px] md:h-[450px] lmd:w-[40vw] lmd:h-[38vh] lg:w-[45vw] lg:h-[50vh] 2xl:w-[30vw] 2xl:h-[320px] 5xl:w-[28vw] 5xl:h-[42vh] 8xl:w-[26vw] 8xl:h-[40vh] gap-y-4 md:gap-y-6 xl:gap-y-0 border border-[var(--second-bg)] text-[var(--text-color)] bg-[var(--background)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-90 duration-300 ease-out'
                             >
                                 <div className="w-full h-[75%] rounded-2xl">
                                     <img src={showCard.imagePath} alt={showCard.projectName} className='w-full h-full rounded-lg bg-cover'/>
                                 </div>
                                 <div className='w-full h-[20%] flex justify-between items-center px-2 lg:px-4'>
                                     <div className='flex items-center gap-x-3'>
-                                        <i className="fa-solid fa-up-right-from-square text-xl 4xs:text-2xl mobile:text-3xl md:text-5xl lmd:text-3xl lg:text-4xl"></i>
+                                        <i className="fa-solid fa-up-right-from-square text-xl 4xs:text-3xl mobile:text-3xl md:text-5xl lmd:text-3xl lg:text-4xl"></i>
                                         <div>
                                             <h4 className='text-sm 4xs:text-base mobile:text-lg md:text-2xl lmd:text-lg lg:text-lg font-bold font-Rationale tracking-wider'>{showCard.projectName}</h4>
                                             <p className='text-sm md:text-lg lmd:text-sm lg:text-sm'>{showCard.basename}</p>
                                         </div>
                                     </div>
                                     <div className='hidden md:flex items-center gap-x-3'>
-                                        <p className='text-sm md:text-lg lmd:text-base lg:text-sm'>View Project</p>
+                                        <p className='text-base md:text-lg lmd:text-base lg:text-sm'>View Project</p>
                                         <i className="fa-solid fa-arrow-right"></i>
                                     </div>
                                 </div>
