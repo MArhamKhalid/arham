@@ -145,7 +145,7 @@ const Skills = () => {
             </div>
 
             {/* BACK FACE - Sirf mobile flip ke liye (naam dikhata hai) */}
-            <div className='absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] flex justify-center items-center rounded-full md:rounded-xl bg-[var(--second-bg)] text-[var(--background)] lg:hidden'>
+            <div className='absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] flex justify-center items-center rounded-full md:rounded-xl bg-[var(--second-bg)] text-[var(--second-text-color)] lg:hidden'>
                 <p className='text-base 4xs:text-lg 2xs:text-xl xs:text-2xl text-center px-2 font-Rationale'>{skillCard.imageName}</p>
             </div>
         </div>

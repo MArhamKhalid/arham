@@ -82,7 +82,7 @@ const Skills = () => {
           {centercards.map((centercard, i) => (
             <div className="progress-bar h-[100px] w-full 5xl:w-[25%] flex flex-col justify-start border-b border-[var(--foreground)]" key={i}>
                 <div className="skill-info h-[55%] w-full flex justify-between items-center">
-                    <span className='w-[50px] h-[50px] bg-[var(--foreground)] rounded-full flex justify-center items-center'><img src={centercard.imagePath} alt={centercard.imagePath}  className={` ${
+                    <span className='w-[50px] h-[50px] bg-[var(--second-bg)] rounded-full flex justify-center items-center'><img src={centercard.imagePath} alt={centercard.imagePath}  className={` ${
                       i === 0 
                       ? 'p-3' 
                       :i === 2 
@@ -92,8 +92,8 @@ const Skills = () => {
                       `}/></span>
                     <p className="percentage">{centercard.percent}</p>
                 </div>
-                <div className="bar relative h-[15%] bg-[var(--foreground)] rounded-full mt-2">
-                    <span className="progress absolute h-full bar bg-[var(--text-color)] shadow-[0_0_20px_var(--text-color)] rounded-full" style={{ width: centercard.bar }}></span>
+                <div className="bar relative h-[15%] bg-[var(--second-bg)] rounded-full mt-2">
+                    <span className="progress absolute h-full bar bg-[var(--foreground)] shadow-[0_0_20px_var(--foreground)] rounded-full" style={{ width: centercard.bar }}></span>
                 </div>
             </div>
           ))}
@@ -107,7 +107,7 @@ const Skills = () => {
           {leftcards.map((leftcard, i) => (
             <div className="progress-bar h-[70px] w-full 5xl:w-[70%] flex flex-col justify-between" key={i}>
                 <div className="skill-info h-[75%] w-full flex justify-between items-center">
-                    <span className='w-[50px] h-[50px] bg-[var(--foreground)] rounded-full flex justify-center items-center'><img src={leftcard.imagePath} alt={leftcard.imagePath} className={` ${
+                    <span className='w-[50px] h-[50px] bg-[var(--second-bg)] rounded-full flex justify-center items-center'><img src={leftcard.imagePath} alt={leftcard.imagePath} className={` ${
                       i === 3 
                       ? 'p-1.5'
                       : 'p-3'
@@ -115,8 +115,8 @@ const Skills = () => {
                       `} /></span>
                     <p className="percentage">{leftcard.percent}</p>
                 </div>
-                <div className="bar relative h-[20%] bg-[var(--foreground)] rounded-full">
-                    <span className="progress absolute h-full bar bg-[var(--text-color)] shadow-[0_0_20px_var(--text-color)] rounded-full" style={{ width: leftcard.bar }} ></span>
+                <div className="bar relative h-[20%] bg-[var(--second-bg)] rounded-full">
+                    <span className="progress absolute h-full bar bg-[var(--foreground)] shadow-[0_0_20px_var(--foreground)] rounded-full" style={{ width: leftcard.bar }} ></span>
                 </div>
             </div>
           ))}
@@ -129,11 +129,11 @@ const Skills = () => {
           {middlecards.map((middlecard, i) => (
             <div className="progress-bar h-[70px] w-full 5xl:w-[70%] flex flex-col justify-between" key={i}>
                 <div className="skill-info h-[75%] w-full flex justify-between items-center">
-                    <span className='w-[50px] h-[50px] bg-[var(--foreground)] rounded-full flex justify-center items-center'><img src={middlecard.imagePath} alt={middlecard.imagePath} className=' p-2' /></span>
+                    <span className='w-[50px] h-[50px] bg-[var(--second-bg)] rounded-full flex justify-center items-center'><img src={middlecard.imagePath} alt={middlecard.imagePath} className=' p-2' /></span>
                     <p className="percentage">{middlecard.percent}</p>
                 </div>
-                <div className="bar relative h-[20%] bg-[var(--foreground)] rounded-full">
-                    <span className="progress absolute h-full bar bg-[var(--text-color)] shadow-[0_0_20px_var(--text-color)] rounded-full" style={{ width: middlecard.bar }}></span>
+                <div className="bar relative h-[20%] bg-[var(--second-bg)] rounded-full">
+                    <span className="progress absolute h-full bar bg-[var(--foreground)] shadow-[0_0_20px_var(--foreground)] rounded-full" style={{ width: middlecard.bar }}></span>
                 </div>
             </div>
           ))}
@@ -147,11 +147,11 @@ const Skills = () => {
           {rightcards.map((rightcard, i) => (
             <div className="progress-bar h-[70px] w-full 5xl:w-[70%] flex flex-col justify-between" key={i}>
                 <div className="skill-info h-[75%] w-full flex justify-between items-center">
-                    <span className='w-[50px] h-[50px] bg-[var(--foreground)] rounded-full flex justify-center items-center'><img src={rightcard.imagePath} alt={rightcard.imagePath}  className=' p-2' /></span>
+                    <span className='w-[50px] h-[50px] bg-[var(--second-bg)] rounded-full flex justify-center items-center'><img src={rightcard.imagePath} alt={rightcard.imagePath}  className=' p-2' /></span>
                     <p className="percentage">{rightcard.percent}</p>
                 </div>
-                <div className="bar relative h-[20%] bg-[var(--foreground)] rounded-full">
-                    <span className="progress absolute h-full bar bg-[var(--text-color)] shadow-[0_0_20px_var(--text-color)] rounded-full" style={{ width: rightcard.bar }}></span>
+                <div className="bar relative h-[20%] bg-[var(--second-bg)] rounded-full">
+                    <span className="progress absolute h-full bar bg-[var(--foreground)] shadow-[0_0_20px_var(--foreground)] rounded-full" style={{ width: rightcard.bar }}></span>
                 </div>
             </div>
           ))}
