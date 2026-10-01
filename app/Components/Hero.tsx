@@ -1,6 +1,11 @@
-import React from 'react'
+"use client";
+import { useState, useRef, useEffect } from 'react';
 import DotsBackground from './background animations/Background';
 import Link from "next/link";
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Socialicons = [
     {
@@ -37,10 +42,10 @@ const btnItems = [
 const Hero = () => {
   return (
     <>
-    <section className=" home w-full h-max 2xl:h-dvh bg-[var(--background)] flex justify-center items-center lg:items-end px-4 pt-8 pb-14 xs:py-14 mobile:px-10 md:px-14 md:pb-20 lg:pt-50 lg:pb-25 lg:px-10 xl:px-20 2xl:pt-30 2xl:pb-20 2xl:px-10 3xl:pt-48 3xl:px-14 3xl:pb-22 4xl:pt-50 4xl:px-18 4xl:pb-24 5xl:pt-52 5xl:px-25 5xl:pb-25 6xl:pt-54 6xl:px-28 6xl:pb-27 7xl:pt-56 7xl:px-30 7xl:pb-29 8xl:pt-45 8xl:px-32 8xl:pb-32 overflow-hidden" id="hero">
+    <section className="relative home w-full h-max 2xl:h-dvh bg-[var(--background)] flex justify-center items-center lg:items-end px-4 pt-30 pb-15 3xs:pt-35 sm:pt-40 mobile:px-10 md:px-14 md:pb-20 lg:pt-50 lg:pb-25 lg:px-10 xl:px-20 2xl:pt-30 2xl:pb-20 2xl:px-10 3xl:pt-48 3xl:px-14 3xl:pb-22 4xl:pt-50 4xl:px-18 4xl:pb-24 5xl:pt-52 5xl:px-25 5xl:pb-25 6xl:pt-54 6xl:px-28 6xl:pb-27 7xl:pt-56 7xl:px-30 7xl:pb-29 8xl:pt-45 8xl:px-32 8xl:pb-32 overflow-hidden" id="hero">
         <DotsBackground/>
     <div className='w-full h-max 2xl:h-[85%] 3xl:h-[85%] 4xl:h-[82%] 5xl:h-[85%] 6xl:h-[85%] 7xl:h-[85%] 8xl:h-[85%] flex flex-col-reverse 2xl:flex-row justify-end 2xl:justify-between items-center 5xl:items-center gap-y-10 xs:gap-y-15 relative'>
-        <div className="home-content w-full h-max 2xl:w-[42vw] 5xl:w-[40vw] flex flex-col gap-y-8 2xl:gap-y-2 3xl:gap-y-6 4xl:gap-y-7 5xl:gap-y-8 8xl:xl:gap-y-6 text-[var(--text-color)] 2xl:mt-10 8xl:mt-0">
+        <div className="home-content w-full h-max 2xl:w-[42vw] 5xl:w-[40vw] flex flex-col gap-y-8 2xl:gap-y-2 3xl:gap-y-6 4xl:gap-y-7 5xl:gap-y-8 8xl:xl:gap-y-6 text-[var(--text-color)] 2xl:mt-10 ">
             <div>
                 <h1 className='text-4xl 4xs:text-6xl xs:text-7xl mobile:text-7xl md:text-8xl lg:text-8xl 2xl:text-[70px] 3xl:text-[88px] 4xl:text-[96px] 5xl:text-[104px] 6xl:text-[112px] 8xl:text-9xl 11xl:text-[136px] font-bold font-BebasNeue tracking-wide'>Hi, It's <span className='text-[var(--foreground)]'>Arham</span></h1>
                 <h3 className="text-animation text-2xl 4xs:text-3xl xs:text-4xl md:text-5xl lg:text-6xl 2xl:text-3xl 3xl:text-[34px] 4xl:text-4xl 5xl:text-[40px] 6xl:text-[44px] flex flex-col md:flex-row md:mt-4 2xl:mt-0 md:items-center md:gap-x-2 font-BebasNeue tracking-wider">And I'm a 

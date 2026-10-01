@@ -18,7 +18,7 @@ const Preloader = () => {
             }
             return prev + 1;
         });
-    }, 30);
+    }, 10);
 
     return () => clearInterval(interval);
 }, []);

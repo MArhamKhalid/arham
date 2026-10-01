@@ -1,6 +1,4 @@
 "use client"
-import { ScrollBehavior } from 'next/dist/client/components/router-reducer/router-reducer-types'
-import React from 'react'
 import { useEffect, useState } from 'react'
 
 const BackToTop = () => {
