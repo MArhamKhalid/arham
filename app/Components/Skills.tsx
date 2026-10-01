@@ -81,8 +81,11 @@ const sectionRef = useRef<HTMLElement>(null)
 useEffect(() => {
   const ctx = gsap.context(() => {
     gsap.utils.toArray<HTMLElement>(".progress").forEach((bar) => {
-      const target = parseInt(bar.dataset.width!, 10)
-      const count = bar.closest(".progress-bar")?.querySelector(".count")
+      const target = parseInt(bar.dataset.width ?? "0", 10)
+      const count = bar
+        .closest(".progress-bar")
+        ?.querySelector<HTMLElement>(".count")
+      const state = { val: 0 }
       // gsap.set(
       //   bar, 
       //   {
@@ -132,14 +135,20 @@ useEffect(() => {
           duration: 0.9, 
           ease: "power2.out" 
       });
-      tl.to(
-        count,
-        { 
-          textContent: target, 
-          snap: { textContent: 1 }, 
-          duration: 0.9, 
-          ease: "power2.out" 
-      },"<");
+      if (count) {
+        tl.to(
+          state,
+          {
+            val: target,
+            duration: 0.9,
+            ease: "power2.out",
+            onUpdate: () => {
+              count.textContent = String(Math.round(state.val))
+            },
+          },
+          "<"
+        )
+      }
     });
     
   }, sectionRef)
