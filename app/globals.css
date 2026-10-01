@@ -176,7 +176,7 @@ body {
 }
 .allpreloader{
   animation: allpreloader 0.5s ;
-  animation-delay: 3s;
+  animation-delay: 2.5s;
   animation-fill-mode: both;
 }
 @keyframes allpreloader {
