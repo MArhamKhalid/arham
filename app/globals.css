@@ -152,7 +152,7 @@ body {
  #preloader{
     background: var(--second-bg) ;
     border-radius: 100%;
-    animation: loader 3s linear infinite;
+    animation: loader 2.3s linear infinite;
 }
 @keyframes loader {
   0%{
