@@ -185,8 +185,8 @@ useEffect(() => {
         </div>
       </div>
 
-      <div className="hidden lg:flex w-full h-[60vh] z-10">
-        <div className="skills-main-left w-full h-[90%] flex flex-col gap-y-5 5xl:gap-y-10 items-center justify-between" >
+      <div className="hidden lg:grid grid-cols-2 justify-items-center 5xl:flex 5xl:justify-center w-full h-[60vh] z-10">
+        <div className="skills-main-left w-full lg:w-[70%] 5xl:w-full h-[90%] flex flex-col gap-y-5 5xl:gap-y-10 items-center justify-between" >
           <h3 className='text-2xl 5xl:text-4xl text-left w-full 5xl:w-[70%] font-bold'>Languages</h3>
           <div className='w-full flex flex-col items-center h-[90%] justify-evenly  gap-y-10 8xl:gap-y-0'>
           {leftcards.map((leftcard, i) => (
@@ -208,7 +208,7 @@ useEffect(() => {
           </div>
         </div>
 
-        <div className="skills-main-middle w-full h-[90%] flex flex-col gap-y-5 5xl:gap-y-10 items-center justify-start 5xl:border-l border-[var(--foreground)]">
+        <div className="skills-main-middle w-full lg:w-[70%] 5xl:w-full h-[90%] flex flex-col gap-y-5 5xl:gap-y-10 items-center justify-start 5xl:border-l border-[var(--foreground)]">
           <h3 className='text-2xl 5xl:text-4xl text-left w-full 5xl:w-[70%] font-bold'>Libraries</h3>
           <div className='w-full flex flex-col items-center h-[90%] justify-evenly  gap-y-10 8xl:gap-y-0'>
           {middlecards.map((middlecard, i) => (
@@ -226,7 +226,7 @@ useEffect(() => {
         </div>
 
 
-        <div className="skills-main-left w-full h-[90%] flex flex-col gap-y-5 5xl:gap-y-10 items-center justify-start 5xl:border-l border-[var(--foreground)]">
+        <div className="skills-main-left  w-full lg:w-[70%] 5xl:w-full h-[90%] flex flex-col gap-y-5 5xl:gap-y-10 items-center justify-start 5xl:border-l border-[var(--foreground)]">
           <h3 className='text-2xl 5xl:text-4xl text-left w-full 5xl:w-[70%] font-bold'>Frameworks</h3>
           <div className='w-full flex flex-col items-center h-[90%] justify-evenly  gap-y-10 8xl:gap-y-0'>
           {rightcards.map((rightcard, i) => (

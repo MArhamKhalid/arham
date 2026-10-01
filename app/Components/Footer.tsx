@@ -101,12 +101,12 @@ useEffect(() => {
                   : "/assets/img/logo_light_theme.png"
               } alt="footer logo" className="footer-logo logos" />
       </div>
-      <div className="flex justify-center items-end absolute w-full bottom-22 2xs:bottom-25 5xl:bottom-0 left-0 overflow-hidden">
+      <div className="flex justify-center items-end absolute w-full bottom-22 2xs:bottom-25 lg:bottom-15 5xl:bottom-0 left-0 overflow-hidden">
         <h3 className="footerName text-[35px] 2xs:text-[40px] lg:text-9xl xl:text-[145px] 8xl:text-[210px] leading-none uppercase font-BebasNeue font-bold bg-linear-to-t from-[var(--second-bg)] 5xl:from-[27%] to-[var(--foreground)] bg-clip-text text-transparent whitespace-nowrap">
           Muhammad Arham Khalid
         </h3>
       </div>
-      <div className="footer-section flex flex-col 2xl:flex-row 2xl:justify-between w-full gap-y-10 2xl:gap-y-0 px-4 py-15 mobile:px-10 md:px-14 md:py-20 xl:pb-30 2xl:px-10 2xl:pb-20 5xl:px-25 5xl:py-25 8xl:pt-25 8xl:pb-35 relative z-1">
+      <div className="footer-section flex flex-col 2xl:flex-row 2xl:justify-between w-full gap-y-10 2xl:gap-y-0 px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:pb-40 2xl:px-10 2xl:pb-40 5xl:px-25 5xl:py-25 8xl:pt-25 8xl:pb-35 relative z-1">
         <div className="flex flex-col gap-y-4 w-full items-center 2xl:items-start 2xl:w-max">
           <div className="footer-img w-[80%] md:w-[100%]">
             <img
