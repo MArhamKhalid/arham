@@ -49,7 +49,7 @@ export default function ShowcaseAdmin() {
 
   return (
     <>
-    <section className="w-full min-h-screen bg-[var(--background)] text-[var(--text-color)] px-4 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 pb-15 sm:px-6 sm:py-8 md:pl-[90px] md:pt-[90px] relative">
+    <section className="w-full min-h-screen bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 3xs:pb-40 2xs:pt-25 xs:pt-30 xs:pb-30sm:px-6 sm:py-8 md:pl-[90px] md:pt-[90px] relative">
       <DotsBackground />
       <div className="w-full h-max bg-[var(--second-bg)] text-[var(--second-text-color)] px-10 py-10 rounded-2xl relative z-10">
 

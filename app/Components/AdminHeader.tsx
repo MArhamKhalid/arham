@@ -130,7 +130,7 @@ export default function AdminHeader() {
         </div>
       </header>
       
-        <div className="copyright w-full h-max bg-transparent flex justify-center text-center 4xs:px-6  pb-6 text-sm 2xs:text-base mobile:text-lg md:text-xl lg:text-lg font-BebasNeue tracking-widest z-1 absolute bottom-0">
+        <div className="copyright w-full h-max bg-transparent flex justify-center text-center 4xs:px-6 text-sm 2xs:text-base mobile:text-lg md:text-xl lg:text-lg font-BebasNeue tracking-widest z-1 absolute bottom-6">
         <span className="copyright-sub flex flex-col">
             <span className="flex flex-col md:flex-row md:gap-x-1">
               <span>This is the Portfolio website of </span>

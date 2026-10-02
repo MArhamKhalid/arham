@@ -25,7 +25,7 @@ export default function Dashboard() {
 
   return (
     <>
-    <section className="w-full h-max lg:h-screen pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 pb-15 lg:pt-30 lg:pb-20  bg-[var(--background)] flex justify-center items-center relative">
+    <section className="w-full h-max lg:h-screen pb-30 pt-15 3xs:pt-20 3xs:pb-40 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 lg:pt-30 lg:pb-20  bg-[var(--background)] flex justify-center items-center relative">
         <DotsBackground/>
 
         <div className="w-full h-max px-4 py-8 md:px-10 md:py-12 flex flex-col items-start md:items-center z-10">
