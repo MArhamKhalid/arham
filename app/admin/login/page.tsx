@@ -41,10 +41,19 @@ export default function LoginPage() {
     <>
     <section className="w-full h-max 4xs:h-screen bg-[var(--background)] text-[var(--second-text-color)] flex justify-center items-center relative">
         <DotsBackground/>
-        <div className="w-full max-w-3xl h-max flex flex-col lg:flex-row justify-center px-4 md:px-30 lg:p-0 items-center z-10 ">
+        <div className="w-full max-w-3xl h-100 flex flex-col lg:flex-row justify-center px-4 md:px-30 lg:p-0 items-center z-10 ">
+            {/* <div className="hidden lg:flex w-[50%] h-full bg-[var(--second-bg)] px-6 py-50 md:p-8  rounded-br-xl rounded-tr-xl">
+            <img src={
+                theme === "dark"
+                  ? "/assets/img/logo_light_theme.png"
+                  : theme === "custom"
+                  ? "/logos/logo-custom.svg"
+                  : "/assets/img/logo_light_theme.png"
+              } alt="login logo" className="w-auto h-61.5" />
+            </div> */}
           <form
             onSubmit={handleSubmit}
-            className="w-full lg:w-[50%] bg-[var(--second-bg)] p-6 md:p-8 flex flex-col gap-4 rounded-xl lg:rounded-bl-xl lg:rounded-tl-xl lg:rounded-r-none"
+            className="w-full lg:w-[50%] bg-[var(--second-bg)] p-6 md:p-8 flex flex-col gap-4 rounded-xl"
           >
             <div className="w-full flex justify-center">
             <img src={
@@ -56,7 +65,7 @@ export default function LoginPage() {
               } alt="login logo" className="w-18 h-18" />
 
             </div>
-            <h1 className="text-2xl 8xl:text-3xl font-bold text-center mb-2 font-BebasNeue tracking-wider">Admin Login</h1>
+            {/* <h1 className="text-2xl 8xl:text-3xl font-bold text-center mb-2 font-BebasNeue tracking-wider">Admin Login</h1> */}
 
             <input
               type="password"
@@ -76,18 +85,6 @@ export default function LoginPage() {
               Login
             </button>
           </form>
-            <div className="hidden lg:flex w-[50%] bg-[var(--second-bg)] px-6 py-50 md:p-8  rounded-br-xl rounded-tr-xl">
-            <img src={
-                theme === "dark"
-                  ? "/assets/img/logo_light_theme.png"
-                  : theme === "custom"
-                  ? "/logos/logo-custom.svg"
-                  : "/assets/img/logo_light_theme.png"
-              } alt="login logo" className="w-auto h-61.5" />
-
-            
-
-            </div>
         </div>
 
     </section>

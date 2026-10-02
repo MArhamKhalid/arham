@@ -104,7 +104,7 @@ export default function AdminHeader() {
 
       {/*//////////////////////////////////////////////////////////////////////// Top Header ///////////////////////////////////////////////////////////// */}
       <header
-        className={`h-[70px] fixed top-0 right-0  text-[var(--text-color)] bg-[var(--background)]/80 lg:bg-transparent flex justify-between items-center px-4 md:px-8 z-20 duration-300 ease-in-out border-b border-[var(--second-bg)]
+        className={`h-[70px] fixed top-0 right-0  text-[var(--text-color)] bg-[var(--background)]/80  flex justify-between items-center px-4 md:px-8 z-20 duration-300 ease-in-out border-b border-[var(--second-bg)]
           ${isSidebarOpen ? "left-[220px]" : "left-0 md:left-[70px]"}`}
       >
         {/* Hamburger + Search */}

@@ -49,9 +49,9 @@ export default function ShowcaseAdmin() {
 
   return (
     <>
-    <section className="w-full min-h-screen bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 3xs:pb-40 2xs:pt-25 xs:pt-30 xs:pb-30sm:px-6 sm:py-8 md:pl-[90px] md:pt-[90px] relative">
+    <section className="w-full h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20  2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] relative">
       <DotsBackground />
-      <div className="w-full h-max bg-[var(--second-bg)] text-[var(--second-text-color)] px-10 py-10 rounded-2xl relative z-10">
+      <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-10 rounded-lg relative z-10">
 
         {/* Header row */}
         <div className="flex flex-col gap-4 mb-6 sm:mb-8 lg:flex-row lg:justify-between lg:items-center bg-[var(--second-bg)] border-[var(--foreground)]">
@@ -84,16 +84,16 @@ export default function ShowcaseAdmin() {
         </div>
 
         {/* Desktop/Tablet Table - hidden on mobile */}
-        <div className="hidden md:block w-full overflow-x-auto scroll-auto">
-          <table className="w-full min-w-[700px] border-collapse">
+        <div className="block w-full overflow-auto ">
+          <table className="w-max md:w-full md:min-w-[700px] border-collapse ">
             <thead>
-              <tr className="text-left text-sm border-b border-[var(--foreground)]">
-                <th className="py-3 pr-4 text-center font-medium border-[var(--foreground)] border-r border-l">Image</th>
-                <th className="py-3 pr-4 text-center font-medium border-[var(--foreground)] border-r">Project Title</th>
-                <th className="py-3 pr-4 text-center font-medium border-[var(--foreground)] border-r">Category</th>
-                <th className="py-3 pr-4 text-center font-medium border-[var(--foreground)] border-r">Status</th>
-                <th className="py-3 pr-4 text-center font-medium border-[var(--foreground)] border-r">Date Added</th>
-                <th className="py-3 pr-4 text-center font-medium border-[var(--foreground)] border-r">Actions</th>
+              <tr className="text-center text-sm lg:text-base font-BebasNeue tracking-wider lg:tracking-widest font-medium border-b border-[var(--foreground)]">
+                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r border-l">Image</th>
+                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r">Project Title</th>
+                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r">Category</th>
+                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r">Status</th>
+                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r">Date Added</th>
+                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r">Actions</th>
               </tr>
             </thead>
 
@@ -193,7 +193,7 @@ export default function ShowcaseAdmin() {
           ))}
 
           {filteredProjects.length === 0 && (
-            <p className="text-center text-gray-400 py-10">No projects found.</p>
+            <p className="text-center text-gray-400 py-10 hidden">No projects found.</p>
           )}
         </div>
 
