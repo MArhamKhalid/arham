@@ -9,12 +9,17 @@ const navLinks = [
     { 
         name: "Dashboard",
         href: "/admin", 
-        icon: "fa-solid fa-gauge" 
+        icon: "fa-brands fa-dashcube" 
     },
     { 
         name: "Showcase", 
         href: "/admin/showcase", 
         icon: "fa-solid fa-folder" 
+    },
+    { 
+        name: "Settings", 
+        href: "/admin/settings", 
+        icon: "fa-solid fa-gear" 
     },
 ];
 
@@ -116,7 +121,7 @@ export default function AdminHeader() {
         <div className="flex items-center gap-x-3 md:gap-x-5 shrink-0">
           <button
             onClick={() => changeTheme(theme === "dark" ? "main" : "dark")}
-            className="w-9 h-9 flex justify-center items-center rounded-full border border-[var(--second-bg)] cursor-pointer"
+            className="w-9 h-9 flex justify-center items-center rounded-full border border-[var(--second-bg)] cursor-pointer -rotate-20"
           >
             <i className={theme === "dark" ? "fa-solid fa-sun" : "fa-regular fa-moon"}></i>
           </button>

@@ -41,7 +41,7 @@ export default function LoginPage() {
     <>
     <section className="w-full h-max 4xs:h-screen bg-[var(--background)] text-[var(--second-text-color)] flex justify-center items-center relative">
         <DotsBackground/>
-        <div className="w-full max-w-3xl h-max flex flex-col lg:flex-row justify-center px-4 lg:p-0 items-center z-10 ">
+        <div className="w-full max-w-3xl h-max flex flex-col lg:flex-row justify-center px-4 md:px-30 lg:p-0 items-center z-10 ">
           <form
             onSubmit={handleSubmit}
             className="w-full lg:w-[50%] bg-[var(--second-bg)] p-6 md:p-8 flex flex-col gap-4 rounded-xl lg:rounded-bl-xl lg:rounded-tl-xl lg:rounded-r-none"
@@ -63,7 +63,7 @@ export default function LoginPage() {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="border p-2 rounded w-full"
+              className="border p-2 rounded w-full outline-none"
               required
             />
 
