@@ -177,7 +177,7 @@ useEffect(() => {
           </div>
 
       {/* /////////////////////////////////////////// DESKTOP //////////////////////////////////////////////////// */}
-      <header className="header absolute h-max top-2 z-10 mt-3 md:mt-5 w-full lg:mt-0 flex justify-center -translate-y-50">
+      <header className="header absolute h-max top-2 z-20 mt-3 md:mt-5 w-full lg:mt-0 flex justify-center -translate-y-50">
         
         <nav className="navbar w-[96%] lg:w-full h-[60px] 2xs:h-[80px] md:h-[100px] lg:h-[120px] 2xl:h-[100px] 5xl:h-[120px] rounded-[50px] shadow-[0_0_10px_var(--foreground)] bg-[var(--background)]/85 md:rounded-[60px] lg:rounded-0 lg:shadow-none lg:bg-transparent flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-14 lg:mt-0 lg:px-10 xl:px-15 2xl:px-10 5xl:px-25 bg-">
           <div className="w-max h-[50px] 4xs:h-[60px] 3xs:h-[65px] mobile:h-[90px] lg:w-[120px] 2xl:h-[90px] 5xl:h-[120px]">

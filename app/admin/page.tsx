@@ -1,0 +1,96 @@
+"use client";
+import DotsBackground from "../Components/background animations/Background";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+export default function Dashboard() {
+  const [totalProjects, setTotalProjects] = useState(0);
+  const router = useRouter();
+
+  useEffect(() => {
+    fetchStats();
+  }, []);
+
+  const fetchStats = async () => {
+    const res = await fetch("/api/projects");
+    const data = await res.json();
+    setTotalProjects(data.length);
+  };
+
+  const handleLogout = async () => {
+    await fetch("/api/logout", { method: "POST" });
+    router.push("/admin/login");
+  };
+
+  return (
+    <>
+    <section className="w-full h-max lg:h-screen pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 pb-15 lg:pt-30 lg:pb-20  bg-[var(--background)] flex justify-center items-center relative">
+        <DotsBackground/>
+
+        <div className="w-full h-max px-4 py-8 md:px-10 md:py-12 flex flex-col items-start md:items-center z-10">
+            <h1 className="text-3xl 2xs:text-4xl md:text-5xl lg:text-6xl 8xl:text-8xl font-bold mb-2 text-center font-BebasNeue tracking-wider">
+              Dashboard
+            </h1>
+            <p className=" mb-8 text-left lg:text-center">
+              Welcome back, manage your portfolio content here.
+            </p>
+            <div className="w-full max-w-6xl mx-auto flex flex-col lg:flex-row gap-4 items-center">
+              <div className="w-full md:w-auto">
+                  <div className=" bg-[var(--second-bg)] p-6 lg:py-48 lg:px-10 rounded-xl text-[var(--second-text-color)]">
+                    <p className=" text-sm mb-1 lg:text-lg">Total Showcase Projects</p>
+                    <p className="text-3xl lg:text-4xl font-bold">{totalProjects}</p>
+                  </div>
+
+              </div>
+              <div>
+
+                  <div className="grid grid-cols-1 2xs:grid-cols-2 gap-4 mb-10  text-[var(--second-text-color)]">
+
+                    <div className=" bg-[var(--second-bg)] p-6 lg:py-15 rounded-xl">
+                      <p className=" text-sm mb-1 lg:text-lg">Total Showcase Projects</p>
+                      <p className="text-3xl lg:text-4xl font-bold">{totalProjects}</p>
+                    </div>
+
+                    <div className="bg-[var(--second-bg)] p-6 lg:py-15 rounded-xl">
+                      <p className=" text-sm mb-1 lg:text-lg">Messages</p>
+                      <p className="text-3xl lg:text-4xl font-bold">—</p>
+                    </div>
+
+                  </div>
+
+                  <h2 className="text-lg font-semibold mb-4">Manage</h2>
+
+                  <div className="grid grid-cols-1 2xs:grid-cols-2 gap-4  text-[var(--second-text-color)]">
+
+                    <Link
+                      href="/admin/showcase"
+                      className="bg-[var(--second-bg)] p-6 lg:py-15 rounded-xl hover:scale-105 duration-400 ease-out flex flex-col gap-2"
+                    >
+                      <span className="text-xl font-bold lg:text-2xl">📁 Showcase</span>
+                      <span className="text-sm text-gray-500 lg:text-base">Add, edit or delete showcase projects</span>
+                    </Link>
+
+                    <div className="bg-[var(--second-bg)] p-6 lg:py-15 rounded-xl opacity-50 flex flex-col gap-2 cursor-not-allowed">
+                      <span className="text-xl font-bold lg:text-2xl">✉️ Messages</span>
+                      <span className="text-sm text-gray-500 lg:text-base">Coming soon</span>
+                    </div>
+
+                  </div>
+
+              </div>
+              <div className="w-full md:w-auto">
+                  <div className=" bg-[var(--second-bg)] p-6 lg:py-48 lg:px-10 rounded-xl text-[var(--second-text-color)]">
+                    <p className=" text-sm mb-1 lg:text-lg">Total Showcase Projects</p>
+                    <p className="text-3xl lg:text-4xl font-bold">{totalProjects}</p>
+                  </div>
+
+              </div>
+
+            </div>
+        </div>
+
+    </section>
+    </>
+  );
+}

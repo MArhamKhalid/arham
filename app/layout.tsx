@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "./Components/ThemeContext";
-import SmoothScroll from "./Components/SmoothScroll";
-import CustomCursor from "./Components/CustomCursor";
-import Preloader from "./Components/Preloader/Preloader";
-import BackToTop from "./Components/BackToTop";
-import Header from "./Components/Header";
-import Footer from "./Components/Footer";
+import LayoutWrapper from "./Components/LayoutWrapper";
+// import { ThemeProvider } from "./Components/ThemeContext";
+// import SmoothScroll from "./Components/SmoothScroll";
+// import CustomCursor from "./Components/CustomCursor";
+// import Preloader from "./Components/Preloader/Preloader";
+// import BackToTop from "./Components/BackToTop";
+// import Header from "./Components/Header";
+// import Footer from "./Components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,16 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         /> */}
       </head>
       <body className="min-h-full flex flex-col  ">
-        <SmoothScroll>
-          <ThemeProvider>
-            <CustomCursor/>
-            <Preloader/>
-            <BackToTop/>
-            <Header/>
-            {children}
-            <Footer/>
-          </ThemeProvider>
-        </SmoothScroll>
+        <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>
   );

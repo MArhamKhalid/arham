@@ -68,7 +68,7 @@ useEffect(() => {
     const tl = gsap.timeline({
         scrollTrigger: {
         trigger: sectionRef.current,
-        start: "top 40%",
+        start: "top center",
         end: "bottom bottom",
         // markers: true,
         toggleActions: "play none none none",
