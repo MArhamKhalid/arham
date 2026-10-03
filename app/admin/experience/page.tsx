@@ -1,0 +1,144 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import DotsBackground from "@/app/Components/background animations/Background";
+
+type Experience = {
+  id: number;
+  cardIcon: string;
+  cardName: string;
+  cardInfo: string;
+  cardDate: string;
+  cardDescription: string;
+  order: number;
+  status: string;
+};
+
+export default function ExperienceAdmin() {
+  const router = useRouter();
+  const [experiences, setExperiences] = useState<Experience[]>([]);
+  const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [processingId, setProcessingId] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetchExperience();
+  }, []);
+
+  const fetchExperience = async () => {
+    setLoading(true);
+    const res = await fetch("/api/experience");
+    const data = await res.json();
+    setExperiences(data);
+    setLoading(false);
+  };
+
+  const handleDelete = async (id: number) => {
+    setProcessingId(id);
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await fetch(`/api/experience/${id}`, { method: "DELETE" });
+    await fetchExperience();
+    setProcessingId(null);
+  };
+
+  const handleEdit = async (id: number) => {
+    setProcessingId(id);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    router.push(`/admin/experience/new?edit=${id}`);
+  };
+
+  const filtered = experiences.filter((e) =>
+    e.cardName.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <section className="w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] relative">
+      <DotsBackground />
+
+      <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-10 rounded-lg relative z-10 flex flex-col">
+
+        <div className="flex flex-col gap-4 mb-6 sm:mb-8 pb-6 lg:flex-row lg:justify-between lg:items-center shrink-0">
+          <div>
+            <Link href="/admin" className="text-sm text-gray-500 hover:underline mb-2 inline-block">
+              ← Back to Dashboard
+            </Link>
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Manage Experience</h1>
+            <p className="text-xs sm:text-sm mt-1">
+              Add, edit or remove work/project experience entries.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="flex items-center gap-2 border border-[var(--foreground)] rounded-lg px-3 py-2 w-full sm:w-auto">
+              <i className="fa-solid fa-magnifying-glass text-sm shrink-0"></i>
+              <input
+                type="text"
+                placeholder="Search experience..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="outline-none bg-transparent text-sm w-full sm:w-48"
+              />
+            </div>
+
+            <Link
+              href="/admin/experience/new"
+              className="bg-[var(--foreground)] text-[var(--background)] px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium text-center whitespace-nowrap"
+            >
+              + Add New Experience
+            </Link>
+          </div>
+        </div>
+
+        {loading ? (
+          <div className="flex-1 flex justify-center items-center">
+            <p className="text-sm text-gray-400">Loading experience...</p>
+          </div>
+        ) : (
+          <div data-lenis-prevent className="flex flex-col gap-3 overflow-y-auto overscroll-contain max-h-[65vh] pr-1">
+            {filtered.map((exp) => {
+              const isProcessing = processingId === exp.id;
+              return (
+                <div key={exp.id} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-[var(--foreground)] text-[var(--background)] flex justify-center items-center shrink-0">
+                    <i className={`${exp.cardIcon}`}></i>
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="font-bold">{exp.cardName}</h3>
+                      <span className="text-xs border border-[var(--foreground)]/30 px-2 py-0.5 rounded-full">{exp.cardInfo}</span>
+                    </div>
+                    <p className="text-xs text-gray-500">{exp.cardDate}</p>
+                  </div>
+
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-medium shrink-0
+                      ${exp.status === "Published" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}
+                  >
+                    {exp.status}
+                  </span>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <button onClick={() => handleEdit(exp.id)} disabled={isProcessing} className="text-blue-400 hover:text-blue-600 disabled:opacity-40">
+                      {isProcessing ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-pen"></i>}
+                    </button>
+                    <button onClick={() => handleDelete(exp.id)} disabled={isProcessing} className="text-red-400 hover:text-red-600 disabled:opacity-40">
+                      {isProcessing ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-trash"></i>}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+
+            {filtered.length === 0 && (
+              <p className="text-center text-gray-400 py-10">No experience entries found.</p>
+            )}
+          </div>
+        )}
+
+      </div>
+    </section>
+  );
+}

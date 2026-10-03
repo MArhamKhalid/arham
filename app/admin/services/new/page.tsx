@@ -1,0 +1,144 @@
+"use client";
+
+import { useState, useEffect, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import DotsBackground from "@/app/Components/background animations/Background";
+
+function AddEditServiceForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const editId = searchParams.get("edit");
+
+  const [cardIcon, setCardIcon] = useState("");
+  const [cardName, setCardName] = useState("");
+  const [cardDescription, setCardDescription] = useState("");
+  const [order, setOrder] = useState("0");
+  const [status, setStatus] = useState("Published");
+  const [loadingData, setLoadingData] = useState(!!editId);
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!editId) return;
+    const fetchService = async () => {
+      const res = await fetch(`/api/services/${editId}`);
+      const data = await res.json();
+      setCardIcon(data.cardIcon);
+      setCardName(data.cardName);
+      setCardDescription(data.cardDescription);
+      setOrder(String(data.order));
+      setStatus(data.status);
+      setLoadingData(false);
+    };
+    fetchService();
+  }, [editId]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+
+    const payload = { cardIcon, cardName, cardDescription, order, status };
+
+    if (editId) {
+      await fetch(`/api/services/${editId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } else {
+      await fetch("/api/services", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    }
+
+    setSubmitting(false);
+    router.push("/admin/services");
+  };
+
+  if (loadingData) {
+    return (
+      <div className="w-full h-dvh flex justify-center items-center bg-[var(--background)] text-[var(--text-color)]">
+        <p>Loading service...</p>
+      </div>
+    );
+  }
+
+  return (
+    <section className="w-full h-dvh px-3 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] bg-[var(--background)] flex justify-center items-start relative">
+      <DotsBackground />
+      <div className="w-full h-full z-10">
+        <div className="w-full h-max flex flex-col bg-transparent md:bg-[var(--second-bg)] lg:px-6 py-6 lg:py-10 rounded-2xl">
+
+          <Link href="/admin/services" className="text-sm text-gray-500 hover:underline mb-4 inline-block">
+            ← Back to Services
+          </Link>
+
+          <h1 className="text-2xl md:text-3xl font-bold mb-6 text-[var(--text-color)] md:text-[var(--second-text-color)]">
+            {editId ? "Edit Service" : "Add New Service"}
+          </h1>
+
+          <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-3 bg-[var(--second-bg)] md:bg-transparent px-4 py-4 md:py-6 rounded-xl">
+            <input
+              type="text"
+              placeholder="Font Awesome Icon Class (e.g. fa-solid fa-code)"
+              value={cardIcon}
+              onChange={(e) => setCardIcon(e.target.value)}
+              className="text-[var(--second-text-color)] border-[var(--foreground)] border p-2 outline-none rounded w-full"
+              required
+            />
+
+            <input
+              type="text"
+              placeholder="Service Name"
+              value={cardName}
+              onChange={(e) => setCardName(e.target.value)}
+              className="text-[var(--second-text-color)] border-[var(--foreground)] border p-2 outline-none rounded w-full"
+              required
+            />
+
+            <textarea
+              placeholder="Description"
+              value={cardDescription}
+              onChange={(e) => setCardDescription(e.target.value)}
+              className="text-[var(--second-text-color)] border-[var(--foreground)] border p-2 outline-none rounded w-full md:col-span-2"
+              rows={3}
+              required
+            />
+
+            <input
+              type="number"
+              placeholder="Order (0, 1, 2...)"
+              value={order}
+              onChange={(e) => setOrder(e.target.value)}
+              className="text-[var(--second-text-color)] border-[var(--foreground)] border p-2 outline-none rounded w-full"
+            />
+
+            <select
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+              className="text-[var(--second-text-color)] border-[var(--foreground)] border p-2 outline-none rounded w-full"
+            >
+              <option value="Published">Published</option>
+              <option value="Draft">Draft</option>
+            </select>
+
+            <button type="submit" disabled={submitting} className="bg-black text-white py-2 rounded w-full md:w-auto md:px-8 disabled:opacity-50">
+              {submitting ? "Saving..." : editId ? "Update Service" : "Save Service"}
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function AddService() {
+  return (
+    <Suspense fallback={<div className="w-full h-dvh flex justify-center items-center">Loading...</div>}>
+      <AddEditServiceForm />
+    </Suspense>
+  );
+}

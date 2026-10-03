@@ -17,6 +17,11 @@ const navLinks = [
         icon: "fa-solid fa-folder" 
     },
     { 
+        name: "Add New Project", 
+        href: "/admin/showcase/new", 
+        icon: "fa-solid fa-plus" 
+    },
+    { 
         name: "Settings", 
         href: "/admin/settings", 
         icon: "fa-solid fa-gear" 
@@ -86,15 +91,9 @@ export default function AdminHeader() {
           <div className="w-8 h-8 shrink-0 rounded-full  bg-[var(--second-bg)]">
             <img src="/assets/img/arham3-removebg-preview.png" alt="profile" className="w-full h-full shrink-0 object-top object-cover rounded-full" />
           </div>
-          <button
-            onClick={handleLogout}
-            className="w-max flex items-center gap-x-3 duration-200  px-3 cursor-pointer"
-          >
+          <button onClick={handleLogout} className="w-max flex items-center gap-x-3 duration-200  px-3 cursor-pointer">
             <i className="fa-solid fa-right-from-bracket text-lg shrink-0 w-5 text-center"></i>
-            <span
-              className={`text-sm font-medium whitespace-nowrap duration-200
-                ${isSidebarOpen ? "opacity-100" : "opacity-100"}`}
-            >
+            <span className={`text-sm font-medium whitespace-nowrap duration-200${isSidebarOpen ? "opacity-100" : "opacity-100"}`}>
               Logout
             </span>
           </button>
@@ -103,15 +102,15 @@ export default function AdminHeader() {
       </div>
 
       {/*//////////////////////////////////////////////////////////////////////// Top Header ///////////////////////////////////////////////////////////// */}
-      <header
-        className={`h-[70px] fixed top-0 right-0  text-[var(--text-color)] bg-[var(--background)]/80  flex justify-between items-center px-4 md:px-8 z-20 duration-300 ease-in-out border-b border-[var(--second-bg)]
-          ${isSidebarOpen ? "left-[220px]" : "left-0 md:left-[70px]"}`}
-      >
+      <span className="absolute inset-0 hidden md:flex text-sm lg:text-2xl font-medium font-BebasNeue tracking-widest w-full h-[70px] z-1 text-[var(--text-color)] text-center items-center justify-center">Admin panel</span>
+      <header className={`h-[70px] fixed top-0 right-0  text-[var(--text-color)] bg-[var(--background)]/80 md:bg-transparent flex justify-between items-center px-4 md:px-8 z-20 duration-300 ease-in-out border-b border-[var(--second-bg)]
+          ${isSidebarOpen ? "left-[220px]" : "left-0 md:left-[70px]"}`}>
+
         {/* Hamburger + Search */}
-        <div className="flex items-center gap-x-4 w-full max-w-md">
+        <div className="flex items-center gap-x-4 w-full max-w-md z-20">
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="text-xl cursor-pointer shrink-0"
+            className="text-xl cursor-pointer shrink-0 outline-none"
           >
             <i className="fa-solid fa-bars"></i>
           </button>
@@ -127,10 +126,16 @@ export default function AdminHeader() {
           </button>
 
           <div className="flex items-center gap-x-2">
-            <div className="w-9 h-9 rounded-full bg-[var(--second-bg)] flex justify-center items-center">
+            <div className="w-9 h-9 rounded-full bg-[var(--second-bg)] hidden lg:flex justify-center items-center">
               <img src="/assets/img/arham3-removebg-preview.png" alt="profile" className="w-full h-full shrink-0 object-top object-cover rounded-full" />
             </div>
-            <span className="hidden md:block text-sm font-medium">Admin</span>
+            {/* <span className="hidden md:block text-sm font-medium">Admin</span> */}
+            <button onClick={handleLogout} className="w-max flex items-center gap-x-3 duration-200  px-3 cursor-pointer">
+              <i className="fa-solid fa-right-from-bracket text-lg shrink-0 w-5 text-center"></i>
+              <span className={`hidden lg:block text-sm font-medium whitespace-nowrap duration-200${isSidebarOpen ? "opacity-100" : "opacity-100"}`}>
+                Logout
+              </span>
+            </button>
           </div>
         </div>
       </header>

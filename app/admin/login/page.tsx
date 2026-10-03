@@ -39,7 +39,7 @@ export default function LoginPage() {
 
   return (
     <>
-    <section className="w-full h-max 4xs:h-screen bg-[var(--background)] text-[var(--second-text-color)] flex justify-center items-center relative">
+    <section className="w-full h-dvh bg-[var(--background)] text-[var(--second-text-color)] flex justify-center items-center relative">
         <DotsBackground/>
         <div className="w-full max-w-3xl h-100 flex flex-col lg:flex-row justify-center px-4 md:px-30 lg:p-0 items-center z-10 ">
             {/* <div className="hidden lg:flex w-[50%] h-full bg-[var(--second-bg)] px-6 py-50 md:p-8  rounded-br-xl rounded-tr-xl">

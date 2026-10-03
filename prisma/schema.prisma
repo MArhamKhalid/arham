@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  projectName String
+  projectLink String?
+  imagePath   String
+  basename    String
+  category    String
+  status      String   @default("Published")
+  createdAt   DateTime @default(now())
+}
+
+model Service {
+  id              Int      @id @default(autoincrement())
+  cardIcon        String
+  cardName        String
+  cardDescription String   @db.Text
+  order           Int      @default(0)
+  status          String   @default("Published")
+  createdAt       DateTime @default(now())
+}
+
+model Experience {
+  id              Int      @id @default(autoincrement())
+  cardIcon        String
+  cardName        String
+  cardInfo        String
+  cardDate        String
+  cardDescription String   @db.Text
+  order           Int      @default(0)
+  status          String   @default("Published")
+  createdAt       DateTime @default(now())
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

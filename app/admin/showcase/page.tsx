@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import DotsBackground from "@/app/Components/background animations/Background";
 
 type Project = {
@@ -16,54 +17,87 @@ type Project = {
 };
 
 export default function ShowcaseAdmin() {
+  const router = useRouter();
   const [projects, setProjects] = useState<Project[]>([]);
   const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [processingId, setProcessingId] = useState<number | null>(null);
+  const isPageActive = useRef(null);
 
   useEffect(() => {
     fetchProjects();
   }, []);
 
   const fetchProjects = async () => {
+    setLoading(true);
     const res = await fetch("/api/projects");
     const data = await res.json();
     setProjects(data);
+    setLoading(false);
   };
 
   const handleDelete = async (id: number) => {
+    setProcessingId(id);
+    await new Promise((resolve) => setTimeout(resolve, 600));
     await fetch(`/api/projects/${id}`, { method: "DELETE" });
-    fetchProjects();
+    await fetchProjects();
+    setProcessingId(null);
+  };
+
+  const handleEdit = async (id: number) => {
+    setProcessingId(id);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    router.push(`/admin/showcase/new?edit=${id}`);
   };
 
   const filteredProjects = projects.filter((p) =>
     p.projectName.toLowerCase().includes(search.toLowerCase())
   );
 
-  const formatDate = (dateString: string) => {
+  const formatDateTime = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
+    const datePart = date.toLocaleDateString("en-US", {
       day: "2-digit",
       month: "short",
       year: "numeric",
     });
+    const timePart = date.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+    return { datePart, timePart };
   };
+useEffect(() => {
+    if (isPageActive) {
+        document.body.style.overflow = "hidden";
+    } 
+    else {
+        document.body.style.overflow = "";
+    }
+
+    return () => {
+        document.body.style.overflow = "";
+    };
+}, [isPageActive]);
 
   return (
-    <>
-    <section className="w-full h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20  2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] relative">
+    <section ref={isPageActive} className="w-full h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] relative">
       <DotsBackground />
-      <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-10 rounded-lg relative z-10">
+
+      <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-4 lg:py-10 rounded-lg relative z-10 flex flex-col">
 
         {/* Header row */}
-        <div className="flex flex-col gap-4 mb-6 sm:mb-8 lg:flex-row lg:justify-between lg:items-center bg-[var(--second-bg)] border-[var(--foreground)]">
+        <div className="flex flex-col gap-4 mb-0 sm:mb-8 pb-6 lg:flex-row lg:justify-between lg:items-center shrink-0">
           <div>
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Project Showcase</h1>
-            <p className="text-xs sm:text-sm  mt-1">
+            <p className="text-xs sm:text-sm mt-1">
               Manage your portfolio projects. Add, edit or remove projects from showcase.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <div className="flex items-center gap-2 border  border-[var(--foreground)] rounded-lg px-3 py-2 w-full sm:w-auto">
+            <div className="flex items-center gap-2 border border-[var(--foreground)] rounded-lg px-3 py-2 w-full sm:w-auto">
               <i className="fa-solid fa-magnifying-glass text-sm shrink-0"></i>
               <input
                 type="text"
@@ -83,123 +117,206 @@ export default function ShowcaseAdmin() {
           </div>
         </div>
 
-        {/* Desktop/Tablet Table - hidden on mobile */}
-        <div className="block w-full overflow-auto ">
-          <table className="w-max md:w-full md:min-w-[700px] border-collapse ">
-            <thead>
-              <tr className="text-center text-sm lg:text-base font-BebasNeue tracking-wider lg:tracking-widest font-medium border-b border-[var(--foreground)]">
-                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r border-l">Image</th>
-                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r">Project Title</th>
-                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r">Category</th>
-                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r">Status</th>
-                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r">Date Added</th>
-                <th className="py-3 pl-4 md:pl-0 pr-4 font-medium border-[var(--foreground)] border-r">Actions</th>
-              </tr>
-            </thead>
+        {/* Loading state */}
+        {loading ? (
+          <div className="flex-1 flex justify-center items-center">
+            <p className="text-sm text-gray-400">Loading projects...</p>
+          </div>
+        ) : (
+          <>
+            {/* Desktop/Tablet Table - Fixed max-height, mouse wheel se scroll karegi */}
+            <div
+              data-lenis-prevent
+              className="hidden md:block w-full max-h-[60vh] lg:max-h-[55vh] overflow-y-auto overflow-x-auto overscroll-contain rounded-lg border border-[var(--foreground)]/30"
+            >
+              <table className="w-full min-w-[750px] border-collapse">
+                <thead className="sticky top-0 bg-[var(--second-bg)] z-10">
+                  <tr className="text-center text-sm lg:text-base font-BebasNeue tracking-wider lg:tracking-widest font-medium border-b border-[var(--foreground)]">
+                    <th className="py-3 px-4 font-medium border-[var(--foreground)] border-r">Image</th>
+                    <th className="py-3 px-4 font-medium border-[var(--foreground)] border-r">Project Title</th>
+                    <th className="py-3 px-4 font-medium border-[var(--foreground)] border-r">Category</th>
+                    <th className="py-3 px-4 font-medium border-[var(--foreground)] border-r">Status</th>
+                    <th className="py-3 px-4 font-medium border-[var(--foreground)] border-r">Date Added</th>
+                    <th className="py-3 px-4 font-medium">Actions</th>
+                  </tr>
+                </thead>
 
-            <tbody>
-              {filteredProjects.map((project) => (
-                <tr key={project.id} className="border-b border-[var(--foreground)] text-sm">
-                  <td className="py-3 pr-4">
+                <tbody>
+                  {filteredProjects.map((project) => {
+                    const isProcessing = processingId === project.id;
+                    const { datePart, timePart } = formatDateTime(project.createdAt);
+
+                    return (
+                      <tr key={project.id} className="border-b border-[var(--foreground)]/30 text-sm text-center">
+                        <td className="py-4 px-4">
+                          <div className="flex justify-center">
+                            <img
+                              src={project.imagePath}
+                              alt={project.projectName}
+                              className="w-16 h-11 lg:w-20 lg:h-14 object-cover rounded-lg"
+                            />
+                          </div>
+                        </td>
+                        <td className="py-3 px-4 font-medium">{project.projectName}</td>
+                        <td className="py-3 px-4">
+                          <span className="bg-[var(--background)] px-3 py-1 rounded-full text-xs font-medium text-[var(--text-color)]">
+                            {project.basename}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4">
+                          <span
+                            className={`px-3 py-1 rounded-full text-xs font-medium
+                              ${project.status === "Published"
+                                ? "bg-green-100 text-green-700"
+                                : "bg-yellow-100 text-yellow-700"}`}
+                          >
+                            {project.status}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4 text-gray-500 whitespace-nowrap">
+                          <div className="flex flex-col leading-tight">
+                            <span>{datePart}</span>
+                            <span className="text-xs opacity-70">{timePart}</span>
+                          </div>
+                        </td>
+                        <td className="py-3 px-4">
+                          <div className="flex items-center justify-center gap-4">
+                            {project.projectLink && (
+                              <a
+                                href={project.projectLink}
+                                target="_blank"
+                                className="hover:text-[var(--foreground)]"
+                              >
+                                <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                              </a>
+                            )}
+
+                            <button
+                              onClick={() => handleEdit(project.id)}
+                              disabled={isProcessing}
+                              className="text-blue-400 hover:text-blue-600 disabled:opacity-40"
+                            >
+                              {isProcessing ? (
+                                <i className="fa-solid fa-spinner fa-spin"></i>
+                              ) : (
+                                <i className="fa-solid fa-pen"></i>
+                              )}
+                            </button>
+
+                            <button
+                              onClick={() => handleDelete(project.id)}
+                              disabled={isProcessing}
+                              className="text-red-400 hover:text-red-600 disabled:opacity-40"
+                            >
+                              {isProcessing ? (
+                                <i className="fa-solid fa-spinner fa-spin"></i>
+                              ) : (
+                                <i className="fa-solid fa-trash"></i>
+                              )}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+
+              {filteredProjects.length === 0 && (
+                <p className="text-center text-gray-400 py-10">No projects found.</p>
+              )}
+            </div>
+
+            {/* Mobile Card View - improved design */}
+            <div
+              data-lenis-prevent
+              className="flex flex-col gap-3 md:hidden overflow-y-auto overscroll-contain max-h-[70vh] pr-1"
+            >
+              {filteredProjects.map((project) => {
+                const isProcessing = processingId === project.id;
+                const { datePart, timePart } = formatDateTime(project.createdAt);
+
+                return (
+                  <div
+                    key={project.id}
+                    className="bg-[var(--background)] rounded-2xl p-3 flex gap-3 shadow-sm border border-[var(--foreground)]/10"
+                  >
                     <img
                       src={project.imagePath}
                       alt={project.projectName}
-                      className="w-16 h-11 lg:w-20 lg:h-14 object-cover rounded-lg"
+                      className="w-24 h-24 object-cover rounded-xl shrink-0"
                     />
-                  </td>
-                  <td className="py-3 pr-4 font-medium">{project.projectName}</td>
-                  <td className="py-3 pr-4">
-                    <span className="bg-[var(--background)] px-3 py-1 rounded-full text-xs font-medium">
-                      {project.basename}
-                    </span>
-                  </td>
-                  <td className="py-3 pr-4">
-                    <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium
-                        ${project.status === "Published"
-                          ? "bg-green-100 text-green-700"
-                          : "bg-yellow-100 text-yellow-700"}`}
-                    >
-                      {project.status}
-                    </span>
-                  </td>
-                  <td className="py-3 pr-4 text-gray-500 whitespace-nowrap">
-                    {formatDate(project.createdAt)}
-                  </td>
-                  <td className="py-3 pr-4">
-                    <div className="flex items-center gap-3">
-                      {project.projectLink && (
-                        <a href={project.projectLink} target="_blank" className="text-gray-400 hover:text-[var(--foreground)]">
-                          <i className="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                      )}
-                      <button onClick={() => handleDelete(project.id)} className="text-gray-400 hover:text-red-500">
-                        <i className="fa-solid fa-trash"></i>
-                      </button>
+
+                    <div className="flex-1 min-w-0 flex flex-col justify-between gap-2">
+                      <div>
+                        <div className="flex justify-between items-start gap-2">
+                          <h3 className="font-semibold text-base truncate text-[var(--text-color)]">{project.projectName}</h3>
+                          <span
+                            className={`shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-medium
+                              ${project.status === "Published"
+                                ? "bg-green-100 text-green-700"
+                                : "bg-yellow-100 text-yellow-700"}`}
+                          >
+                            {project.status}
+                          </span>
+                        </div>
+
+                        <span className="inline-block mt-1 bg-[var(--second-bg)] px-2.5 py-0.5 rounded-full text-xs font-medium">
+                          {project.basename}
+                        </span>
+                      </div>
+
+                      <div className="flex justify-between items-end">
+                        <div className="flex flex-col leading-tight text-[var(--text-color)]">
+                          <span className="text-xs ">{datePart}</span>
+                          <span className="text-[11px] ">{timePart}</span>
+                        </div>
+
+                        <div className="flex items-center gap-4">
+                          {project.projectLink && (
+                            <a href={project.projectLink} target="_blank" className="text-gray-400 hover:text-[var(--foreground)]">
+                              <i className="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                            </a>
+                          )}
+
+                          <button
+                            onClick={() => handleEdit(project.id)}
+                            disabled={isProcessing}
+                            className="text-blue-400 hover:text-blue-600 disabled:opacity-40"
+                          >
+                            {isProcessing ? (
+                              <i className="fa-solid fa-spinner fa-spin text-sm"></i>
+                            ) : (
+                              <i className="fa-solid fa-pen text-sm"></i>
+                            )}
+                          </button>
+
+                          <button
+                            onClick={() => handleDelete(project.id)}
+                            disabled={isProcessing}
+                            className="text-red-400 hover:text-red-600 disabled:opacity-40"
+                          >
+                            {isProcessing ? (
+                              <i className="fa-solid fa-spinner fa-spin text-sm"></i>
+                            ) : (
+                              <i className="fa-solid fa-trash text-sm"></i>
+                            )}
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-
-          {filteredProjects.length === 0 && (
-            <p className="text-center text-gray-400 py-10">No projects found.</p>
-          )}
-        </div>
-
-        {/* Mobile Card View - sirf chhoti screens pe */}
-        <div className="flex flex-col gap-3 md:hidden">
-          {filteredProjects.map((project) => (
-            <div key={project.id} className="bg-[var(--background)] rounded-xl p-3 flex gap-3">
-              <img
-                src={project.imagePath}
-                alt={project.projectName}
-                className="w-20 h-16 object-cover rounded-lg shrink-0"
-              />
-
-              <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-                <div className="flex justify-between items-start gap-2">
-                  <h3 className="font-medium text-sm truncate">{project.projectName}</h3>
-                  <div className="flex items-center gap-2 shrink-0">
-                    {project.projectLink && (
-                      <a href={project.projectLink} target="_blank" className="text-gray-400 hover:text-[var(--foreground)]">
-                        <i className="fa-solid fa-arrow-up-right-from-square text-sm"></i>
-                      </a>
-                    )}
-                    <button onClick={() => handleDelete(project.id)} className="text-gray-400 hover:text-red-500">
-                      <i className="fa-solid fa-trash text-sm"></i>
-                    </button>
                   </div>
-                </div>
+                );
+              })}
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="bg-[var(--background)] px-2.5 py-0.5 rounded-full text-xs font-medium">
-                    {project.basename}
-                  </span>
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-medium
-                      ${project.status === "Published"
-                        ? "bg-green-100 text-green-700"
-                        : "bg-yellow-100 text-yellow-700"}`}
-                  >
-                    {project.status}
-                  </span>
-                </div>
-
-                <p className="text-xs text-gray-500">{formatDate(project.createdAt)}</p>
-              </div>
+              {filteredProjects.length === 0 && (
+                <p className="text-center text-gray-400 py-10">No projects found.</p>
+              )}
             </div>
-          ))}
-
-          {filteredProjects.length === 0 && (
-            <p className="text-center text-gray-400 py-10 hidden">No projects found.</p>
-          )}
-        </div>
+          </>
+        )}
 
       </div>
-
     </section>
-    </>
   );
 }

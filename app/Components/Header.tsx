@@ -14,17 +14,6 @@ const navLinks = [
   {
     navName:"About",
     href: "/about",
-    // iconNav:"fa-solid fa-angle-down",
-    // subNavlinks: [
-    //   {
-    //     navName:"Skills",
-    //     href: "/skill",
-    //   },
-    //   {
-    //     navName:"Experience",
-    //     href: "/experience",
-    //   },
-    // ],
   },
   {
     navName:"Skills",
@@ -48,7 +37,8 @@ const navLinks = [
   },
 ]
 
-const Header = () => {const headermobileRef = useRef(null);
+const Header = () => {
+const headermobileRef = useRef(null);
 const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
 useLayoutEffect(() => {
