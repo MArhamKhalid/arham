@@ -12,14 +12,24 @@ const navLinks = [
         icon: "fa-brands fa-dashcube" 
     },
     { 
-        name: "Showcase", 
-        href: "/admin/showcase", 
-        icon: "fa-solid fa-folder" 
+        name: "Add New", 
+        href: "/admin/new", 
+        icon: "fa-solid fa-plus" 
     },
     { 
-        name: "Add New Project", 
-        href: "/admin/showcase/new", 
-        icon: "fa-solid fa-plus" 
+        name: "Showcase", 
+        href: "/admin/showcase", 
+        icon: "fa-solid fa-briefcase" 
+    },
+    { 
+        name: "Experience", 
+        href: "/admin/experience", 
+        icon: "fa-solid fa-timeline" 
+    },
+    { 
+        name: "Services", 
+        href: "/admin/services", 
+        icon: "fa-solid fa-screwdriver-wrench" 
     },
     { 
         name: "Settings", 

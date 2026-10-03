@@ -54,7 +54,7 @@ export default function ExperienceAdmin() {
   );
 
   return (
-    <section className="w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] relative">
+    <section className="w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px]  relative">
       <DotsBackground />
 
       <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-10 rounded-lg relative z-10 flex flex-col">
@@ -84,7 +84,7 @@ export default function ExperienceAdmin() {
 
             <Link
               href="/admin/experience/new"
-              className="bg-[var(--foreground)] text-[var(--background)] px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium text-center whitespace-nowrap"
+              className="bg-[var(--foreground)] text-[var(--text-color)] px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium text-center whitespace-nowrap"
             >
               + Add New Experience
             </Link>
@@ -100,19 +100,19 @@ export default function ExperienceAdmin() {
             {filtered.map((exp) => {
               const isProcessing = processingId === exp.id;
               return (
-                <div key={exp.id} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[var(--foreground)] text-[var(--background)] flex justify-center items-center shrink-0">
+                <div key={exp.id} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4  text-[var(--text-color)]">
+                  <div className="w-12 h-12 rounded-full bg-[var(--foreground)]  flex justify-center items-center shrink-0">
                     <i className={`${exp.cardIcon}`}></i>
                   </div>
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="font-bold">{exp.cardName}</h3>
-                      <span className="text-xs border border-[var(--foreground)]/30 px-2 py-0.5 rounded-full">{exp.cardInfo}</span>
+                      <span className="text-xs  bg-[var(--foreground)] px-2 py-0.5 rounded-full">{exp.cardInfo}</span>
                     </div>
-                    <p className="text-xs text-gray-500">{exp.cardDate}</p>
+                    <p className="text-xs text-[var(--text-color)] ">{exp.cardDate}</p>
                   </div>
-
+                  <div className="flex flex-col md:flex-row gap-4 items-center">
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-medium shrink-0
                       ${exp.status === "Published" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}
@@ -127,6 +127,8 @@ export default function ExperienceAdmin() {
                     <button onClick={() => handleDelete(exp.id)} disabled={isProcessing} className="text-red-400 hover:text-red-600 disabled:opacity-40">
                       {isProcessing ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-trash"></i>}
                     </button>
+                  </div>
+
                   </div>
                 </div>
               );

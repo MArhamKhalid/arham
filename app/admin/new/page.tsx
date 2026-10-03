@@ -29,7 +29,7 @@ export default function AddNewSelector() {
   const router = useRouter();
 
   return (
-    <section className="w-full h-dvh px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] bg-[var(--background)] flex justify-center items-center relative">
+    <section className="w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] flex justify-center items-center relative">
       <DotsBackground />
       <div className="w-full max-w-3xl z-10">
 

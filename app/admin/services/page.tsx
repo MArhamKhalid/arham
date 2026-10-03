@@ -82,7 +82,7 @@ export default function ServicesAdmin() {
 
             <Link
               href="/admin/services/new"
-              className="bg-[var(--foreground)] text-[var(--background)] px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium text-center whitespace-nowrap"
+              className="bg-[var(--foreground)] text-[var(--text-color)] px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium text-center whitespace-nowrap"
             >
               + Add New Service
             </Link>
@@ -98,30 +98,32 @@ export default function ServicesAdmin() {
             {filtered.map((service) => {
               const isProcessing = processingId === service.id;
               return (
-                <div key={service.id} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[var(--foreground)] text-[var(--background)] flex justify-center items-center shrink-0">
+                <div key={service.id} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4 text-[var(--text-color)]">
+                  <div className="w-12 h-12 rounded-full bg-[var(--foreground)]  flex justify-center items-center shrink-0">
                     <i className={`${service.cardIcon}`}></i>
                   </div>
 
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold">{service.cardName}</h3>
-                    <p className="text-sm text-gray-500 truncate">{service.cardDescription}</p>
+                    <p className="text-sm  truncate">{service.cardDescription}</p>
                   </div>
+                  <div className="flex flex-col md:flex-row gap-4 items-center"> 
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-medium shrink-0
+                        ${service.status === "Published" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}
+                    >
+                      {service.status}
+                    </span>
+                      
+                    <div className="flex items-center gap-3 shrink-0">
+                      <button onClick={() => handleEdit(service.id)} disabled={isProcessing} className="text-blue-400 hover:text-blue-600 disabled:opacity-40">
+                        {isProcessing ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-pen"></i>}
+                      </button>
+                      <button onClick={() => handleDelete(service.id)} disabled={isProcessing} className="text-red-400 hover:text-red-600 disabled:opacity-40">
+                        {isProcessing ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-trash"></i>}
+                      </button>
+                    </div>
 
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-medium shrink-0
-                      ${service.status === "Published" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}
-                  >
-                    {service.status}
-                  </span>
-
-                  <div className="flex items-center gap-3 shrink-0">
-                    <button onClick={() => handleEdit(service.id)} disabled={isProcessing} className="text-blue-400 hover:text-blue-600 disabled:opacity-40">
-                      {isProcessing ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-pen"></i>}
-                    </button>
-                    <button onClick={() => handleDelete(service.id)} disabled={isProcessing} className="text-red-400 hover:text-red-600 disabled:opacity-40">
-                      {isProcessing ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-trash"></i>}
-                    </button>
                   </div>
                 </div>
               );
