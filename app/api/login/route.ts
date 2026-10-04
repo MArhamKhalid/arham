@@ -1,20 +1,28 @@
+import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import bcrypt from "bcryptjs";
 
 export async function POST(req: Request) {
   const { password } = await req.json();
 
-  // Password sahi hai ya nahi, check karo
-  if (password === process.env.ADMIN_PASSWORD) {
-    const response = NextResponse.json({ success: true });
+  const settings = await prisma.siteSettings.findUnique({ where: { id: 1 } });
 
-    // Cookie set karo - 1 din ke liye valid
+  let isValid = false;
+
+  if (settings?.adminPasswordHash) {
+    isValid = await bcrypt.compare(password, settings.adminPasswordHash);
+  } else {
+    isValid = password === process.env.ADMIN_PASSWORD;
+  }
+
+  if (isValid) {
+    const response = NextResponse.json({ success: true });
     response.cookies.set("admin-auth", "true", {
-      httpOnly: true, // JavaScript se access nahi ho sakti (secure)
+      httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      maxAge: 60 * 60 * 24, // 1 din
+      maxAge: 60 * 60 * 24,
       path: "/",
     });
-
     return response;
   }
 

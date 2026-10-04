@@ -49,3 +49,16 @@ model Message {
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
 }
+model SiteSettings {
+  id                 Int      @id @default(1)
+  contactEmail       String?
+  resumeLink         String?
+  availableForWork   Boolean  @default(true)
+  maintenanceMode    Boolean  @default(false)
+  socialLinkedin     String?
+  socialGithub       String?
+  socialInstagram    String?
+  socialFacebook     String?
+  adminPasswordHash  String?
+  updatedAt          DateTime @updatedAt
+}

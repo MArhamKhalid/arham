@@ -78,6 +78,7 @@ export default function AdminHeader() {
                 <Link
                   key={i}
                   href={link.href}
+                  onClick={() => setIsSidebarOpen(false)}
                   className={`flex items-center gap-x-3 px-3 py-2.5 rounded-lg duration-200
                     ${isActive ? "bg-[var(--foreground)] text-[var(--text-color)]" : "hover:bg-[var(--foreground)] hover:text-[var(--text-color)]"}`}
                 >

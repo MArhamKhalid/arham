@@ -30,7 +30,7 @@ const Preloader = () => {
 
   return (
     <>
-      <div className="w-full h-dvh bg-[var(--second-bg)] fixed inset-0 allpreloader touch-none select-none">
+      <div className="w-full h-dvh bg-[var(--second-bg)] z-70 fixed inset-0 allpreloader touch-none select-none">
         <div className="w-full h-full flex justify-center items-center">
           <div className="w-[160px] h-[160px] 2xs:w-[200px] 2xs:h-[200px] lg:w-[300px] lg:h-[300px] rounded-full bg-[var(--background)] flex justify-center items-center relative z-10">
             <div className="w-[95%] h-[95%] flex px-4 py-4 relative">
