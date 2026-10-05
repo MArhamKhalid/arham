@@ -40,7 +40,7 @@ const items = [
 const About = () => {
   return (
     <>
-    <section className='w-full h-max 8xl:h-[85vh] px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 7xl:px-25 7xl:py-25 bg-[var(--second-bg)] '>
+    <section className='w-full h-max px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 7xl:px-25 7xl:py-25 bg-[var(--second-bg)] '>
       <div className='w-full h-full flex flex-col items-center gap-y-15'>
           <div className='w-full h-full flex flex-col 2xl:flex-row 2xl:justify-between items-start gap-y-18 2xl:gap-y-0 text-[var(--text-color)]'>
             <div className='w-full xl:w-[90%] 2xl:w-[28%] h-max lg:h-full flex flex-col justify-between items-start gap-y-10 2xl:gap-y-0'>

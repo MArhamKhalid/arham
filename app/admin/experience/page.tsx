@@ -128,7 +128,7 @@ export default function ExperienceAdmin() {
                       <h3 className="font-bold text-[var(--text-color)]">{exp.cardName}</h3>
                       <span className="text-xs tracking-wider bg-[var(--foreground)] px-2 py-0.5 rounded-full">{exp.cardInfo}</span>
                     </div>
-                    <p className="text-xs text-[var(--second-text-color)]">{exp.cardDate}</p>
+                    <p className="text-xs text-[var(--text-color)]">{exp.cardDate}</p>
                   </div>
                   <div className="flex flex-col md:flex-row gap-4 items-center">
                   <span
