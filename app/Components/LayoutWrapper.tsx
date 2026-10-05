@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { ThemeProvider } from "./ThemeContext";
 import SmoothScroll from "./SmoothScroll";
-import CustomCursor from "./CustomCursor";
+// import CustomCursor from "./CustomCursor";
 import Preloader from "./Preloader/Preloader";
 import BackToTop from "./BackToTop";
 import Header from "./Header";
@@ -41,7 +41,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   return (
     <SmoothScroll>
       <ThemeProvider>
-        {!isAdminRoute && <CustomCursor />}
+        {/* {!isAdminRoute && <CustomCursor />} */}
         {!isAdminRoute && <Preloader />}
         {!isAdminRoute && <BackToTop />}
         {!isAdminRoute && <Header />}

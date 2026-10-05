@@ -60,6 +60,19 @@ export default function AdminHeader() {
       : "/assets/img/logo_dark_theme.png";
 
   const currentTitle = pageTitles[pathname] || "Admin Panel";
+// Body scroll lock jab sidebar open ho
+useEffect(() => {
+    if (isSidebarOpen) {
+        document.body.style.overflow = "hidden";
+    } 
+    else {
+        document.body.style.overflow = "";
+    }
+
+    return () => {
+        document.body.style.overflow = "";
+    };
+}, [isSidebarOpen]);
 
   return (
     <>
