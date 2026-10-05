@@ -30,6 +30,8 @@ export default function ShowcaseAdmin() {
 
   const fetchProjects = async () => {
     setLoading(true);
+    // 3 seconds ka delay data fetch hone par
+    await new Promise((resolve) => setTimeout(resolve, 3000));
     const res = await fetch("/api/projects");
     const data = await res.json();
     setProjects(data);
@@ -68,8 +70,9 @@ export default function ShowcaseAdmin() {
     });
     return { datePart, timePart };
   };
-useEffect(() => {
-    if (isPageActive) {
+
+  useEffect(() => {
+    if (isPageActive.current) {
         document.body.style.overflow = "hidden";
     } 
     else {
@@ -117,10 +120,42 @@ useEffect(() => {
           </div>
         </div>
 
-        {/* Loading state */}
+        {/* Loading state with Skeleton Animation */}
         {loading ? (
-          <div className="flex-1 flex justify-center items-center">
-            <p className="text-sm text-gray-400">Loading projects...</p>
+          <div className="flex flex-col gap-3 animate-pulse">
+            {/* Desktop Skeleton Table */}
+            <div className="hidden md:block w-full rounded-lg border border-[var(--foreground)]/30 p-4">
+              <div className="h-8 bg-gray-500/20 rounded mb-4 w-full"></div>
+              {[1, 2, 3, 4].map((item) => (
+                <div key={item} className="flex items-center justify-between py-3 border-b border-[var(--foreground)]/10">
+                  <div className="w-16 h-11 bg-gray-500/20 rounded-lg"></div>
+                  <div className="h-4 bg-gray-500/20 rounded w-1/4"></div>
+                  <div className="h-6 w-20 bg-gray-500/20 rounded-full"></div>
+                  <div className="h-6 w-16 bg-gray-500/20 rounded-full"></div>
+                  <div className="h-8 w-16 bg-gray-500/20 rounded"></div>
+                </div>
+              ))}
+            </div>
+
+            {/* Mobile Skeleton Cards */}
+            <div className="flex flex-col gap-3 md:hidden">
+              {[1, 2, 3].map((item) => (
+                <div key={item} className="bg-[var(--background)] rounded-2xl p-3 flex gap-3 border border-[var(--foreground)]/10">
+                  <div className="w-24 h-24 bg-gray-500/20 rounded-xl shrink-0"></div>
+                  <div className="flex-1 flex flex-col justify-between gap-2">
+                    <div className="flex justify-between">
+                      <div className="h-4 bg-gray-500/20 rounded w-1/2"></div>
+                      <div className="h-4 w-12 bg-gray-500/20 rounded-full"></div>
+                    </div>
+                    <div className="h-4 w-16 bg-gray-500/20 rounded-full"></div>
+                    <div className="flex justify-between items-end">
+                      <div className="h-3 w-20 bg-gray-500/20 rounded"></div>
+                      <div className="h-5 w-16 bg-gray-500/20 rounded"></div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
           <>
@@ -268,8 +303,8 @@ useEffect(() => {
 
                       <div className="flex justify-between items-end">
                         <div className="flex flex-col leading-tight text-[var(--text-color)]">
-                          <span className="text-xs ">{datePart}</span>
-                          <span className="text-[11px] ">{timePart}</span>
+                          <span className="text-xs">{datePart}</span>
+                          <span className="text-[11px]">{timePart}</span>
                         </div>
 
                         <div className="flex items-center gap-4">
