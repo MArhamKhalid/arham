@@ -1,48 +1,50 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTheme } from "./ThemeContext";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 
 const navLinks = [
-    { 
-        name: "Dashboard",
-        href: "/admin", 
-        icon: "fa-brands fa-dashcube" 
-    },
-    { 
-        name: "Add New", 
-        href: "/admin/new", 
-        icon: "fa-solid fa-plus" 
-    },
-    { 
-        name: "Showcase", 
-        href: "/admin/showcase", 
-        icon: "fa-solid fa-briefcase" 
-    },
-    { 
-        name: "Experience", 
-        href: "/admin/experience", 
-        icon: "fa-solid fa-timeline" 
-    },
-    { 
-        name: "Services", 
-        href: "/admin/services", 
-        icon: "fa-solid fa-screwdriver-wrench" 
-    },
-    { 
-        name: "Settings", 
-        href: "/admin/settings", 
-        icon: "fa-solid fa-gear" 
-    },
+  { name: "Dashboard", href: "/admin", icon: "fa-solid fa-gauge" },
+  { name: "Add New", href: "/admin/new", icon: "fa-solid fa-plus" },
+  { name: "Showcase", href: "/admin/showcase", icon: "fa-solid fa-briefcase" },
+  { name: "Experience", href: "/admin/experience", icon: "fa-solid fa-timeline" },
+  { name: "Services", href: "/admin/services", icon: "fa-solid fa-screwdriver-wrench" },
+  { name: "Messages", href: "/admin/messages", icon: "fa-solid fa-envelope" },
+  { name: "Settings", href: "/admin/settings", icon: "fa-solid fa-gear" },
 ];
+
+const pageTitles: Record<string, string> = {
+  "/admin": "Dashboard",
+  "/admin/new": "Add New",
+  "/admin/showcase": "Showcase",
+  "/admin/experience": "Experience",
+  "/admin/services": "Services",
+  "/admin/messages": "Messages",
+  "/admin/settings": "Settings",
+};
 
 export default function AdminHeader() {
   const { theme, changeTheme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [unreadMessages, setUnreadMessages] = useState(0);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const fetchUnread = async () => {
+      try {
+        const res = await fetch("/api/messages");
+        const data = await res.json();
+        setUnreadMessages(data.filter((m: any) => !m.isRead).length);
+      } catch {
+        /* silent fail - not critical */
+      }
+    };
+    fetchUnread();
+  }, [pathname]);
 
   const handleLogout = async () => {
     await fetch("/api/logout", { method: "POST" });
@@ -57,20 +59,21 @@ export default function AdminHeader() {
       ? "/logos/logo-custom.svg"
       : "/assets/img/logo_dark_theme.png";
 
+  const currentTitle = pageTitles[pathname] || "Admin Panel";
+
   return (
     <>
-      {/* Sidebar - thin icon strip, hamesha visible */}
+      {/* Sidebar */}
       <div
-        className={`SideBar h-dvh fixed top-0 left-0 bg-[var(--second-bg)] text-[var(--second-text-color)] flex flex-col justify-between z-30 duration-300 ease-in-out overflow-hidden border-r border-[var(--background)]
-          ${isSidebarOpen ? "w-[220px]" : "w-0 md:w-[70px]"}`}
+        className={`h-dvh fixed top-0 left-0 bg-[var(--second-bg)] text-[var(--second-text-color)] flex flex-col justify-between z-30 duration-300 ease-in-out overflow-hidden
+          ${isSidebarOpen ? "w-[200px] xs:w-[230px]" : "w-0 md:w-[70px]"}`}
+          
       >
-        {/* Logo top pe */}
         <div>
-          <div className="w-full flex justify-center py-5">
-            <img src={logoSrc} alt="logo" className="w-10 h-10 shrink-0" />
+          <div className="w-full flex items-center justify-center py-6">
+            <img src={logoSrc} alt="logo" className="w-9 h-9 shrink-0" />
           </div>
 
-          {/* Nav Links */}
           <nav className="w-full flex flex-col gap-y-1 px-3">
             {navLinks.map((link, i) => {
               const isActive = pathname === link.href;
@@ -79,87 +82,139 @@ export default function AdminHeader() {
                   key={i}
                   href={link.href}
                   onClick={() => setIsSidebarOpen(false)}
-                  className={`flex items-center gap-x-3 px-3 py-2.5 rounded-lg duration-200
-                    ${isActive ? "bg-[var(--foreground)] text-[var(--text-color)]" : "hover:bg-[var(--foreground)] hover:text-[var(--text-color)]"}`}
+                  className={`relative flex items-center gap-x-3 px-3 py-2.5 rounded-xl duration-200 text-sm
+                    ${isActive
+                      ? "bg-[var(--foreground)] text-[var(--second-bg)] font-medium"
+                      : "hover:bg-[var(--background)] hover:text-[var(--text-color)]"}`}
                 >
-                  <i className={`${link.icon} text-lg shrink-0 w-5 text-center`}></i>
-                  <span
-                    className={`text-sm font-medium whitespace-nowrap duration-200
-                      ${isSidebarOpen ? "opacity-100" : "opacity-0"}`}
-                  >
+                  <i className={`${link.icon} text-base shrink-0 w-5 text-center`}></i>
+                  <span className={`whitespace-nowrap duration-200 ${isSidebarOpen ? "opacity-100" : "opacity-0"}`}>
                     {link.name}
                   </span>
+
+                  {link.href === "/admin/messages" && unreadMessages > 0 && (
+                    <span className={`absolute ${isSidebarOpen ? "right-3" : "right-1.5 top-1"} bg-red-500 text-white text-[10px] font-bold w-2 h-2 rounded-full flex items-center justify-center`}>
+                      {/* {unreadMessages > 9 ? "9+" : unreadMessages} */}
+                    </span>
+                  )}
                 </Link>
               );
             })}
           </nav>
         </div>
 
-        {/* Bottom: Logout */}
-        <div className="w-full pb-6 px-2 ">
-            
-        <div className="w-full h-max flex px-2.5 py-2.5 justify-between gap-2 items-center bg-[var(--background)] text-[var(--text-color)] rounded-lg">
-          <div className="w-8 h-8 shrink-0 rounded-full  bg-[var(--second-bg)]">
-            <img src="/assets/img/arham3-removebg-preview.png" alt="profile" className="w-full h-full shrink-0 object-top object-cover rounded-full" />
-          </div>
-          <button onClick={handleLogout} className="w-max flex items-center gap-x-3 duration-200  px-3 cursor-pointer">
-            <i className="fa-solid fa-right-from-bracket text-lg shrink-0 w-5 text-center"></i>
-            <span className={`text-sm font-medium whitespace-nowrap duration-200${isSidebarOpen ? "opacity-100" : "opacity-100"}`}>
-              Logout
-            </span>
-          </button>
-        </div>
-        </div>
-      </div>
-
-      {/*//////////////////////////////////////////////////////////////////////// Top Header ///////////////////////////////////////////////////////////// */}
-      <span className="absolute inset-0 hidden md:flex text-sm lg:text-2xl font-medium font-BebasNeue tracking-widest w-full h-[70px] z-1 text-[var(--text-color)] text-center items-center justify-center">Admin panel</span>
-      <header className={`h-[70px] fixed top-0 right-0  text-[var(--text-color)] bg-[var(--background)]/80 md:bg-transparent flex justify-between items-center px-4 md:px-8 z-20 duration-300 ease-in-out border-b border-[var(--second-bg)]
-          ${isSidebarOpen ? "left-[220px]" : "left-0 md:left-[70px]"}`}>
-
-        {/* Hamburger + Search */}
-        <div className="flex items-center gap-x-4 w-full max-w-md z-20">
-          <button
-            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="text-xl cursor-pointer shrink-0 outline-none"
-          >
-            <i className="fa-solid fa-bars"></i>
-          </button>
+        {/* Theme toggle */}
+        <div className="w-full flex justify-center md:hidden">
+        <button onClick={() => changeTheme(theme === "dark" ? "main" : "dark")}
+          className="w-9 h-9 flex justify-center items-center rounded-full bg-[var(--foreground)] text-[var(--second-bg)] cursor-pointer -rotate-20">
+          <i className={theme === "dark" ? "fa-solid fa-sun text-xl" : "fa-regular fa-moon text-xl "}></i>
+        </button>
         </div>
 
-        {/* Right: Theme toggle + Profile */}
-        <div className="flex items-center gap-x-3 md:gap-x-5 shrink-0">
-          <button
-            onClick={() => changeTheme(theme === "dark" ? "main" : "dark")}
-            className="w-9 h-9 flex justify-center items-center rounded-full border border-[var(--second-bg)] cursor-pointer -rotate-20"
-          >
-            <i className={theme === "dark" ? "fa-solid fa-sun" : "fa-regular fa-moon"}></i>
-          </button>
-
-          <div className="flex items-center gap-x-2">
-            <div className="w-9 h-9 rounded-full bg-[var(--second-bg)] hidden lg:flex justify-center items-center">
-              <img src="/assets/img/arham3-removebg-preview.png" alt="profile" className="w-full h-full shrink-0 object-top object-cover rounded-full" />
+        {/* Bottom: Profile + Logout */}
+        <div className="w-full pb-5 px-3">
+          <div className="w-full flex items-center gap-2.5 bg-[var(--background)] rounded-xl px-2 py-2.5 text-[var(--text-color)]">
+            <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 bg-[var(--second-bg)]">
+              <img src="/assets/img/arham3-removebg-preview.png" alt="profile" className="w-full h-full object-cover object-top" />
             </div>
-            {/* <span className="hidden md:block text-sm font-medium">Admin</span> */}
-            <button onClick={handleLogout} className="w-max flex items-center gap-x-3 duration-200  px-3 cursor-pointer">
-              <i className="fa-solid fa-right-from-bracket text-lg shrink-0 w-5 text-center"></i>
-              <span className={`hidden lg:block text-sm font-medium whitespace-nowrap duration-200${isSidebarOpen ? "opacity-100" : "opacity-100"}`}>
-                Logout
-              </span>
+            <span className={`text-sm font-medium truncate duration-200 ${isSidebarOpen ? "opacity-100" : "opacity-0 w-0"}`}>
+              Arham Khalid
+            </span>
+            <button
+              onClick={handleLogout}
+              className={`ml-auto hover:text-red-500 duration-200 shrink-0 ${isSidebarOpen ? "opacity-100" : "opacity-0 w-0"}`}
+            >
+              <i className="fa-solid fa-right-from-bracket"></i>
             </button>
           </div>
         </div>
-      </header>
-      
-        <div className="copyright w-full h-max bg-transparent flex justify-center text-center 4xs:px-6 text-sm 2xs:text-base mobile:text-lg md:text-xl lg:text-lg font-BebasNeue tracking-widest z-1 absolute bottom-6">
-        <span className="copyright-sub flex flex-col">
-            <span className="flex flex-col md:flex-row md:gap-x-1">
-              <span>This is the Portfolio website of </span>
-              <a href="https://github.com/arhamk12" target="_blank" className="font-bold tracking-widest">Arham Khalid</a>
-            </span> 
-            <span>&copy; All Copyrights reserved.</span>
-          </span>
+      </div>
+
+      {/* Top Header */}
+      <header
+        className={`h-[72px] fixed top-0 right-0 bg-[var(--background)]/90 backdrop-blur-sm flex items-center justify-between px-4 md:px-8 z-20 duration-300 ease-in-out border-b border-[var(--second-bg)]
+          ${isSidebarOpen ? "left-[195px] xs:left-[230px]" : "left-0 md:left-[70px]"}`}
+      >
+        <div className="flex items-center gap-x-4">
+          <button
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            className="text-lg text-[var(--text-color)] cursor-pointer shrink-0"
+          >
+            <i className="fa-solid fa-bars"></i>
+          </button>
+          <h1 className="text-base sm:text-lg font-semibold text-[var(--text-color)] hidden sm:block">
+            {currentTitle}
+          </h1>
         </div>
+
+        <div className="flex items-center gap-x-3 sm:gap-x-4">
+          {/* Theme toggle */}
+          <button
+            onClick={() => changeTheme(theme === "dark" ? "main" : "dark")}
+            className="w-9 h-9 hidden md:flex justify-center items-center rounded-full border border-[var(--second-bg)] text-[var(--text-color)] cursor-pointer -rotate-20"
+          >
+            <i className={theme === "dark" ? "fa-solid fa-sun text-sm" : "fa-regular fa-moon text-sm"}></i>
+          </button>
+
+          {/* Notification bell - unread messages */}
+          <Link
+            href="/admin/messages"
+            className="relative w-9 h-9 flex justify-center items-center rounded-full border border-[var(--second-bg)] text-[var(--text-color)]"
+          >
+            <i className="fa-regular fa-bell text-sm"></i>
+            {unreadMessages > 0 && (
+              <span className="absolute -top-1 -right-1 bg-red-500 w-3 h-3 rounded-full border-2 border-[var(--background)]" />
+            )}
+          </Link>
+
+          {/* Profile dropdown */}
+          <div className="relative">
+            <button
+              onClick={() => setProfileMenuOpen(!profileMenuOpen)}
+              className="flex items-center gap-2 cursor-pointer"
+            >
+              <div className=" w-9 h-9 rounded-full overflow-hidden bg-[var(--second-bg)]">
+                <img src="/assets/img/arham3-removebg-preview.png" alt="profile" className="w-full h-full object-cover object-top" />
+              </div>
+              <i className={`fa-solid fa-chevron-down text-xs text-[var(--text-color)] duration-200 ${profileMenuOpen ? "rotate-180" : ""} hidden sm:block`}></i>
+            </button>
+
+            {profileMenuOpen && (
+              <>
+                <div
+                  className="fixed inset-0 z-30"
+                  onClick={() => setProfileMenuOpen(false)}
+                />
+                <div className="absolute right-0 top-12 bg-[var(--second-bg)] text-[var(--second-text-color)] rounded-xl shadow-lg overflow-hidden w-44 z-40">
+                  <Link
+                    href="/admin/settings"
+                    onClick={() => setProfileMenuOpen(false)}
+                    className="flex items-center gap-2 px-4 py-3 text-sm hover:bg-[var(--background)] duration-150"
+                  >
+                    <i className="fa-solid fa-gear text-xs"></i> Settings
+                  </Link>
+                  <button
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-2 px-4 py-3 text-sm text-red-500 hover:bg-[var(--background)] duration-150"
+                  >
+                    <i className="fa-solid fa-right-from-bracket text-xs"></i> Logout
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <div className="copyright w-full h-max bg-transparent flex justify-center text-center 4xs:px-6 text-sm 2xs:text-base mobile:text-lg md:text-xl lg:text-lg font-BebasNeue tracking-widest z-1 absolute bottom-1 md:bottom-6">
+        <span className="copyright-sub flex flex-col">
+          <span className="flex flex-col md:flex-row md:gap-x-1">
+            <span>This is the Portfolio website of </span>
+            <a href="https://github.com/arhamk12" target="_blank" className="font-bold tracking-widest">Arham Khalid</a>
+          </span>
+          <span>&copy; All Copyrights reserved.</span>
+        </span>
+      </div>
     </>
   );
 }

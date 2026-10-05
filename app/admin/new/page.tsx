@@ -40,7 +40,7 @@ export default function AddNewSelector() {
         <h1 className="text-2xl md:text-3xl font-bold mb-2 text-[var(--text-color)]">
           What do you want to add?
         </h1>
-        <p className="text-sm text-gray-500 mb-8">
+        <p className="text-sm text-[var(--text-color)] mb-8">
           Choose a section to add new content to your portfolio.
         </p>
 

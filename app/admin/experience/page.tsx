@@ -29,6 +29,8 @@ export default function ExperienceAdmin() {
 
   const fetchExperience = async () => {
     setLoading(true);
+    // 3 seconds ka delay data fetch hone par
+    await new Promise((resolve) => setTimeout(resolve, 3000));
     const res = await fetch("/api/experience");
     const data = await res.json();
     setExperiences(data);
@@ -54,7 +56,7 @@ export default function ExperienceAdmin() {
   );
 
   return (
-    <section className="w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px]  relative">
+    <section className="w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] relative">
       <DotsBackground />
 
       <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-10 rounded-lg relative z-10 flex flex-col">
@@ -92,25 +94,41 @@ export default function ExperienceAdmin() {
         </div>
 
         {loading ? (
-          <div className="flex-1 flex justify-center items-center">
-            <p className="text-sm text-gray-400">Loading experience...</p>
+          /* Experience cards list ke liye Skeleton / Pulse Animation */
+          <div className="flex flex-col gap-3 animate-pulse">
+            {[1].map((item) => (
+              <div key={item} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-gray-500/20 shrink-0"></div>
+                <div className="flex-1 min-w-0 flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="h-4 bg-gray-500/20 rounded w-1/3"></div>
+                    <div className="h-4 bg-gray-500/20 rounded-full w-16"></div>
+                  </div>
+                  <div className="h-3 bg-gray-500/20 rounded w-1/4"></div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="h-6 w-16 bg-gray-500/20 rounded-full"></div>
+                  <div className="h-5 w-10 bg-gray-500/20 rounded"></div>
+                </div>
+              </div>
+            ))}
           </div>
         ) : (
           <div data-lenis-prevent className="flex flex-col gap-3 overflow-y-auto overscroll-contain max-h-[65vh] pr-1">
             {filtered.map((exp) => {
               const isProcessing = processingId === exp.id;
               return (
-                <div key={exp.id} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4  text-[var(--text-color)]">
-                  <div className="w-12 h-12 rounded-full bg-[var(--foreground)]  flex justify-center items-center shrink-0">
+                <div key={exp.id} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4 text-[var(--second-bg)]">
+                  <div className="w-12 h-12 rounded-full bg-[var(--foreground)] flex justify-center items-center shrink-0">
                     <i className={`${exp.cardIcon}`}></i>
                   </div>
 
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 ">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-bold">{exp.cardName}</h3>
-                      <span className="text-xs  bg-[var(--foreground)] px-2 py-0.5 rounded-full">{exp.cardInfo}</span>
+                      <h3 className="font-bold text-[var(--text-color)]">{exp.cardName}</h3>
+                      <span className="text-xs tracking-wider bg-[var(--foreground)] px-2 py-0.5 rounded-full">{exp.cardInfo}</span>
                     </div>
-                    <p className="text-xs text-[var(--text-color)] ">{exp.cardDate}</p>
+                    <p className="text-xs text-[var(--second-text-color)]">{exp.cardDate}</p>
                   </div>
                   <div className="flex flex-col md:flex-row gap-4 items-center">
                   <span

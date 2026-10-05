@@ -2,116 +2,149 @@
 import DotsBackground from "../Components/background animations/Background";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+
+const statCards = [
+  { key: "totalProjects", label: "Showcase Projects", icon: "fa-solid fa-folder", color: "bg-blue-100 text-blue-600" },
+  { key: "totalServices", label: "Services Offered", icon: "fa-solid fa-screwdriver-wrench", color: "bg-green-100 text-green-600" },
+  { key: "totalExperience", label: "Experience Entries", icon: "fa-solid fa-briefcase", color: "bg-orange-100 text-orange-600" },
+  { key: "totalMessages", label: "Total Messages", icon: "fa-solid fa-envelope", color: "bg-purple-100 text-purple-600" },
+];
+
+const manageLinks = [
+  { name: "Showcase", href: "/admin/showcase", icon: "fa-solid fa-folder-open", description: "Manage portfolio projects" },
+  { name: "Services", href: "/admin/services", icon: "fa-solid fa-screwdriver-wrench", description: "Manage offered services" },
+  { name: "Experience", href: "/admin/experience", icon: "fa-solid fa-briefcase", description: "Manage work experience" },
+  { name: "Messages", href: "/admin/messages", icon: "fa-solid fa-envelope", description: "View contact messages" },
+];
 
 export default function Dashboard() {
-  const [totalProjects, setTotalProjects] = useState(0);
-  const [totalServices, setTotalServices] = useState(0);
-  const [totalExperience, setTotalExperience] = useState(0);
-  const [totalMessages, setTotalMessages] = useState(0);
-  const router = useRouter();
+  const [stats, setStats] = useState({
+    totalProjects: 0,
+    totalServices: 0,
+    totalExperience: 0,
+    totalMessages: 0,
+    unreadMessages: 0,
+  });
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchStats();
   }, []);
 
   const fetchStats = async () => {
-    const [projectsRes, servicesRes, experienceRes, messagesRes] = await Promise.all([
-      fetch("/api/projects"),
-      fetch("/api/services"),
-      fetch("/api/experience"),
-      fetch("/api/messages"),
-    ]);
+    setLoading(true);
+    try {
+      // 5 seconds ka delay yahan lagaya hai
+      await new Promise((resolve) => setTimeout(resolve, 3000));
 
-    const projects = await projectsRes.json();
-    const services = await servicesRes.json();
-    const experience = await experienceRes.json();
-    const messages = await messagesRes.json();
+      const [projectsRes, servicesRes, experienceRes, messagesRes] = await Promise.all([
+        fetch("/api/projects"),
+        fetch("/api/services"),
+        fetch("/api/experience"),
+        fetch("/api/messages"),
+      ]);
 
-    setTotalProjects(projects.length);
-    setTotalServices(services.length);
-    setTotalExperience(experience.length);
-    setTotalMessages(messages.length);
-  };
+      const projects = await projectsRes.json();
+      const services = await servicesRes.json();
+      const experience = await experienceRes.json();
+      const messages = await messagesRes.json();
 
-  const handleLogout = async () => {
-    await fetch("/api/logout", { method: "POST" });
-    router.push("/admin/login");
+      setStats({
+        totalProjects: projects.length,
+        totalServices: services.length,
+        totalExperience: experience.length,
+        totalMessages: messages.length,
+        unreadMessages: messages.filter((m: any) => !m.isRead).length,
+      });
+    } catch (error) {
+      console.error("Failed to load dashboard stats", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <section className="w-full h-max md:h-screen px-4 pb-30 pt-30 3xs:pt-35 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[110px] md:pb-[110px] lg:pt-[90px] lg:pb-[90px] bg-[var(--background)] flex justify-center items-center relative">
+    <section className="w-full h-max md:min-h-dvh px-4 pb-16 2xs:pb-26 pt-24 sm:px-6 sm:pt-28 md:pl-[90px] md:pt-[100px] md:pb-16 bg-[var(--background)] relative">
       <DotsBackground />
 
-      <div className="w-full h-full px-4 py-8 lg:p-8 flex flex-col items-start md:justify-center lg:items-center z-10 bg-[var(--second-bg)] text-[var(--second-text-color)] rounded-xl">
+      <div className="w-full max-w-6xl mx-auto relative z-10">
 
-        <div className="w-full flex justify-between items-start mb-6">
-          <div>
-            <h1 className="text-3xl 2xs:text-4xl md:text-5xl lg:text-6xl font-bold mb-2 font-BebasNeue tracking-wider">
-              Dashboard
-            </h1>
-            <p>Welcome back, manage your portfolio content here.</p>
-          </div>
+        {/* Header */}
+        <div className="mb-8 text-[var(--text-color)]">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-1">
+            Dashboard
+          </h1>
+          <p className="text-sm">
+            Track your portfolio content and activity at a glance.
+          </p>
         </div>
 
-        <div className="w-full max-w-6xl mx-auto">
-
-          {/* Stats Row */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 text-[var(--text-color)]">
-            <div className="bg-[var(--background)] p-6 rounded-xl">
-              <p className="text-sm mb-1">Showcase Projects</p>
-              <p className="text-3xl font-bold">{totalProjects}</p>
-            </div>
-            <div className="bg-[var(--background)] p-6 rounded-xl">
-              <p className="text-sm mb-1">Services</p>
-              <p className="text-3xl font-bold">{totalServices}</p>
-            </div>
-            <div className="bg-[var(--background)] p-6 rounded-xl">
-              <p className="text-sm mb-1">Experience</p>
-              <p className="text-3xl font-bold">{totalExperience}</p>
-            </div>
-            <div className="bg-[var(--background)] p-6 rounded-xl">
-              <p className="text-sm mb-1">Messages</p>
-              <p className="text-3xl font-bold">{totalMessages}</p>
-            </div>
-          </div>
-
-          {/* Manage Section */}
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-lg font-semibold">Manage</h2>
-            <Link
-              href="/admin/new"
-              className="bg-[var(--foreground)] text-[var(--background)] px-4 py-2 rounded-lg text-sm font-medium hover:scale-105 duration-200"
+        {/* Stat Cards - Parent card stable rahega, sirf data area animate hoga */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          {statCards.map((card) => (
+            <div
+              key={card.key}
+              className="bg-[var(--second-bg)] text-[var(--second-text-color)] rounded-2xl p-5 flex flex-col gap-4 hover:scale-[1.02] duration-300 ease-out"
             >
-              + Add New
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 2xs:grid-cols-2 lg:grid-cols-4 gap-4 text-[var(--text-color)]">
-            <Link href="/admin/showcase" className="bg-[var(--background)] p-6 rounded-xl hover:scale-105 duration-300 ease-out flex flex-col gap-2">
-              <span className="text-xl font-bold">📁 Showcase</span>
-              <span className="text-sm">Manage portfolio projects</span>
-            </Link>
-
-            <Link href="/admin/services" className="bg-[var(--background)] p-6 rounded-xl hover:scale-105 duration-300 ease-out flex flex-col gap-2">
-              <span className="text-xl font-bold">🛠️ Services</span>
-              <span className="text-sm">Manage offered services</span>
-            </Link>
-
-            <Link href="/admin/experience" className="bg-[var(--background)] p-6 rounded-xl hover:scale-105 duration-300 ease-out flex flex-col gap-2">
-              <span className="text-xl font-bold">💼 Experience</span>
-              <span className="text-sm">Manage work experience</span>
-            </Link>
-
-            <div className="bg-[var(--background)] p-6 rounded-xl opacity-50 flex flex-col gap-2 cursor-not-allowed">
-              <span className="text-xl font-bold">✉️ Messages</span>
-              <span className="text-sm">View contact messages (coming soon)</span>
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center ${card.color}`}>
+                <i className={`${card.icon} text-sm`}></i>
+              </div>
+              <div>
+                {loading ? (
+                  <div className="w-12 h-7.5 bg-gray-500/20 rounded animate-pulse mb-1"></div>
+                ) : (
+                  <p className="text-2xl sm:text-3xl font-bold leading-none mb-1">
+                    {(stats as any)[card.key]}
+                  </p>
+                )}
+                <p className="text-xs sm:text-sm text-gray-500">{card.label}</p>
+              </div>
             </div>
-          </div>
-
+          ))}
         </div>
-      </div>
 
+        {/* Manage Section */}
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="text-lg sm:text-xl font-semibold text-[var(--text-color)]">
+            Manage Content
+          </h2>
+          <Link
+            href="/admin/new"
+            className="bg-[var(--foreground)] text-[var(--background)] px-4 py-2 rounded-lg text-sm font-medium hover:scale-105 duration-200 flex items-center gap-2"
+          >
+            <i className="fa-solid fa-plus text-xs"></i>
+            Add New
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {manageLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="relative bg-[var(--second-bg)] text-[var(--second-text-color)] p-5 rounded-2xl hover:scale-[1.02] duration-300 ease-out flex flex-col gap-3"
+            >
+              {link.href === "/admin/messages" && !loading && stats.unreadMessages > 0 && (
+                <span className="absolute top-4 right-4 bg-red-500 text-white text-xs font-medium px-2 py-0.5 rounded-full">
+                  {stats.unreadMessages}
+                </span>
+              )}
+              {link.href === "/admin/messages" && loading && (
+                <span className="absolute top-4 right-4 w-6 h-4 bg-gray-500/20 rounded-full animate-pulse"></span>
+              )}
+              
+              <div className="w-10 h-10 rounded-full bg-[var(--background)] text-[var(--text-color)] flex items-center justify-center">
+                <i className={`${link.icon} text-sm`}></i>
+              </div>
+              <div>
+                <h3 className="font-semibold text-base mb-0.5">{link.name}</h3>
+                <p className="text-xs text-gray-500">{link.description}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+      </div>
     </section>
   );
 }

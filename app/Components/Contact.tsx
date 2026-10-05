@@ -42,6 +42,11 @@ const handleSubmit = async (e: React.FormEvent) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
     });
+    await fetch("/api/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    });
 
     if (!res.ok) throw new Error("Failed to send");
 

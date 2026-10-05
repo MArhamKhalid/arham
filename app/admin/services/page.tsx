@@ -27,6 +27,8 @@ export default function ServicesAdmin() {
 
   const fetchServices = async () => {
     setLoading(true);
+    // 3 seconds ka delay data fetch hone par
+    await new Promise((resolve) => setTimeout(resolve, 3000));
     const res = await fetch("/api/services");
     const data = await res.json();
     setServices(data);
@@ -90,8 +92,21 @@ export default function ServicesAdmin() {
         </div>
 
         {loading ? (
-          <div className="flex-1 flex justify-center items-center">
-            <p className="text-sm text-gray-400">Loading services...</p>
+          /* Cards ki list ke liye Skeleton / Pulse Animation */
+          <div className="flex flex-col gap-3 animate-pulse">
+            {[1, 2, 3].map((item) => (
+              <div key={item} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-gray-500/20 shrink-0"></div>
+                <div className="flex-1 min-w-0 flex flex-col gap-2">
+                  <div className="h-4 bg-gray-500/20 rounded w-1/3"></div>
+                  <div className="h-3 bg-gray-500/20 rounded w-2/3"></div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="h-6 w-16 bg-gray-500/20 rounded-full"></div>
+                  <div className="h-5 w-10 bg-gray-500/20 rounded"></div>
+                </div>
+              </div>
+            ))}
           </div>
         ) : (
           <div data-lenis-prevent className="flex flex-col gap-3 overflow-y-auto overscroll-contain max-h-[65vh] pr-1">
@@ -99,13 +114,13 @@ export default function ServicesAdmin() {
               const isProcessing = processingId === service.id;
               return (
                 <div key={service.id} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4 text-[var(--text-color)]">
-                  <div className="w-12 h-12 rounded-full bg-[var(--foreground)]  flex justify-center items-center shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[var(--foreground)] flex justify-center items-center shrink-0">
                     <i className={`${service.cardIcon}`}></i>
                   </div>
 
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold">{service.cardName}</h3>
-                    <p className="text-sm  truncate">{service.cardDescription}</p>
+                    <p className="text-sm truncate">{service.cardDescription}</p>
                   </div>
                   <div className="flex flex-col md:flex-row gap-4 items-center"> 
                     <span
