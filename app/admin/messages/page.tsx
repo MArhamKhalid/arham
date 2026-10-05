@@ -32,7 +32,13 @@ export default function MessagesAdmin() {
     const data = await res.json();
     setMessages(data);
     setLoading(false);
+    await fetch("/api/messages", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(FormData),
+});
   };
+  
 
   // Message khol kar dekhna - read mark hoga automatically
   const handleOpen = async (id: number) => {
