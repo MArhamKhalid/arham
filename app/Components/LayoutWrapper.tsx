@@ -3,6 +3,8 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { ThemeProvider } from "./ThemeContext";
+import MaintenanceGate from "./utils/MaintenanceGate";
+import AvailabilityBadge from "./utils/AvailabilityBadge";
 import SmoothScroll from "./SmoothScroll";
 // import CustomCursor from "./CustomCursor";
 import Preloader from "./Preloader/Preloader";
@@ -41,21 +43,24 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   return (
     <SmoothScroll>
       <ThemeProvider>
-        {/* {!isAdminRoute && <CustomCursor />} */}
-        {!isAdminRoute && <Preloader />}
-        {!isAdminRoute && <BackToTop />}
-        {!isAdminRoute && <Header />}
+        <MaintenanceGate>
+          {/* {!isAdminRoute && <CustomCursor />} */}
+          {!isAdminRoute && <Preloader />}
+          {!isAdminRoute && <BackToTop />}
+          {!isAdminRoute && <Header />}
+          {!isAdminRoute && <AvailabilityBadge />}
 
-        {showAdminHeader ? (
-          <div className="relative w-full">
-            <AdminHeader />
-            {children}
-          </div>
-        ) : (
-          children
-        )}
+          {showAdminHeader ? (
+            <div className="relative w-full">
+              <AdminHeader />
+              {children}
+            </div>
+          ) : (
+            children
+          )}
 
-        {!isAdminRoute && <Footer />}
+          {!isAdminRoute && <Footer />}
+        </MaintenanceGate>
       </ThemeProvider>
     </SmoothScroll>
   );

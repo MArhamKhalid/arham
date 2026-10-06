@@ -63,18 +63,35 @@ export default function SettingsPage() {
   };
 
   const handleSaveSettings = async () => {
-    if (!settings) return;
-    setSaving(true);
+  if (!settings) return;
+  setSaving(true);
 
-    await fetch("/api/settings", {
+  try {
+    const res = await fetch("/api/settings", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(settings),
+      cache: "no-store",
     });
 
-    setSaving(false);
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      console.error("Save failed:", errData);
+      setSaveMessage("Failed to save. Check console for error.");
+      setSaving(false);
+      return;
+    }
+
+    const updated = await res.json();
+    setSettings(updated); // server se jo wapas aaya wahi state mein rakho (confirm persisted)
     setSaveMessage("Settings saved successfully!");
-  };
+  } catch (err) {
+    console.error(err);
+    setSaveMessage("Something went wrong while saving.");
+  }
+
+  setSaving(false);
+};
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();

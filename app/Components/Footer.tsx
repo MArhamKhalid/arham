@@ -4,9 +4,11 @@ import { useTheme } from "./ThemeContext";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from 'gsap';
+import ContactSocialLinks from './utils/ContactSocialLinks';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+
 
 const Socialicons = [
   { iconPath: "fa-brands fa-facebook-f", 
@@ -122,7 +124,8 @@ useEffect(() => {
             />
             <p className="max-w-full  2xl:max-w-[300px] mt-4 font-Rationale">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ipsa sit obcaecati libero quam et veritatis commodi.</p>
           </div>
-          <div className="max-w-max h-[34px] flex items-center gap-x-7">
+          <ContactSocialLinks style='mt-0' AnchorStyle='px-3 2xs:px-5' NameText='hidden'/>
+          {/* <div className="max-w-max h-[34px] flex items-center gap-x-7">
             {Socialicons.map((Socialicon, i) => (
                 <a
                 href={Socialicon.Sociallink}
@@ -133,7 +136,8 @@ useEffect(() => {
                 <i className={`${Socialicon.iconPath} text-lg text-[var(--foreground)] group-hover:text-[var(--background)] rounded-full`}></i>
               </a>
             ))}
-          </div>
+          </div> */}
+
         </div>
 
         <div className="newsletter w-full lg:max-w-full 2xl:w-max flex flex-col gap-y-4 lg:gap-y-0 lg:items-center px-6">

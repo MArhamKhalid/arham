@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import DotsBackground from './background animations/Background';
 import Link from "next/link";
 import gsap from 'gsap';
+import ContactSocialLinks from './utils/ContactSocialLinks';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -59,13 +60,14 @@ const Hero = () => {
                 </p>
             </div>
 
-            <div className="max-w-max md:h-max lg:h-[44px] flex items-center gap-x-4 lg:gap-x-10 2xl:gap-x-7 3xl:gap-x-8 4xl:gap-x-9 5xl:gap-x-10 7xl:gap-x-12 8xl:gap-x-8">
+            {/* <div className="max-w-max md:h-max lg:h-[44px] flex items-center gap-x-4 lg:gap-x-10 2xl:gap-x-7 3xl:gap-x-8 4xl:gap-x-9 5xl:gap-x-10 7xl:gap-x-12 8xl:gap-x-8">
                 {Socialicons.map((Socialicon, i) => (
                 <a href={Socialicon.Sociallink} target="_blank" className='group w-[35px] h-[35px] 4xs:w-[40px] 4xs:h-[40px] md:w-[50px] md:h-[50px] lg:w-12 lg:h-12 2xl:w-8 2xl:h-8 3xl:w-9 3xl:h-9 4xl:w-10 4xl:h-10 5xl:w-12 5xl:h-12 7xl:w-14 7xl:h-14 8xl:w-[40px] 8xl:h-[40px] flex justify-center items-center border-2 border-[var(--foreground)] rounded-full hover:bg-[var(--foreground)] hover:-translate-y-[10px] duration-300 ease-in-out' key={i}>
                     <i className={`${Socialicon.iconPath} text-sm 4xs:text-base md:text-xl lg:text-lg 2xl:text-base 4xl:text-lg 5xl:text-xl 7xl:text-2xl 8xl:text-xl text-[var(--foreground)] group-hover:text-[var(--background)] rounded-full`}></i>
                 </a>
                 ))}
-            </div>
+            </div> */}
+            <ContactSocialLinks style='mt-0' AnchorStyle='' NameText='hidden'/>
 
             <div className="btn-group max-w-[250px] 4xs:max-w-[300px] md:max-w-[410px] 2xl:max-w-[300px] 3xl:max-w-[330px] 4xl:max-w-[360px] 5xl:max-w-[390px] 6xl:max-w-[400px] 7xl:max-w-[410px] 8xl:max-w-[450px] h-max flex flex-row justify-between 2xl:justify-start 2xl:gap-x-8 3xl:gap-x-7 4xl:gap-x-6 5xl:gap-x-4 6xl:gap-x-2 7xl:gap-x-0 7xl:justify-between">
                 {btnItems.map((btnItem, i) => (
