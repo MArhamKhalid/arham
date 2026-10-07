@@ -134,6 +134,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useTheme } from "../ThemeContext";
+import DotsBackground from '../background animations/Background';
 import gsap from 'gsap';
 
 const Preloader = () => {
@@ -236,6 +237,7 @@ const Preloader = () => {
       ref={preloaderRef}
       className="w-full h-dvh bg-[var(--second-bg)] z-50 fixed inset-0 overflow-hidden"
     >
+        <DotsBackground/>
       <div className='w-full h-full flex justify-center items-center relative'>
         <div className='w-[160px] h-[160px] 2xs:w-[200px] 2xs:h-[200px] lg:w-[300px] lg:h-[300px] rounded-full bg-[var(--background)] flex justify-center items-center shadow-2xl'>
           <div className='w-[95%] h-[95%] flex px-4 py-4 relative'>
