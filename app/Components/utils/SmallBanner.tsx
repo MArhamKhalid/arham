@@ -54,9 +54,9 @@ const SmallBanner = () => {
           <div className="flex items-center gap-x-4 pt-2">
             <span className="text-xs md:text-sm font-Rationale text-[var(--text-color)]/70 uppercase tracking-wider">Connect:</span>
 
-            <ContactSocialLinks style='' AnchorStyle=' grid grid-cols-2 4xs:flex 4xs:flex-wrap 4xs:gap-4 px-2 py-2 border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 hover:bg-[var(--foreground)] hover:text-[var(--background)] transition-all duration-30 rounded-xl' IconStyle='text-[var(--second-bg)]/60' NameText='hidden'/>
+            <ContactSocialLinks style='' AnchorStyle=' grid grid-cols-2 4xs:flex 4xs:flex-wrap 4xs:gap-4 px-2 py-2 border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 hover:bg-[var(--foreground)] hover:text-[var(--background)] transition-all duration-30 rounded-xl' IconStyle='text-[var(--foreground )]/60' NameText='hidden'/>
 
-              <a href="mailto:contact@example.com" className="hidden w-9 h-9 rounded-xl border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 sm:flex items-center justify-center hover:bg-[var(--foreground)] transition-all hover:-translate-y-2 hover:scale-103 duration-300">
+              <a href="mailto:contact@example.com" className="hidden w-9 h-9 rounded-xl text-[var(--foreground)] border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 sm:flex items-center justify-center hover:bg-[var(--foreground)] transition-all hover:-translate-y-2 hover:scale-103 duration-300">
                 <i className="fa-solid fa-envelope text-sm"></i>
               </a>
           </div>

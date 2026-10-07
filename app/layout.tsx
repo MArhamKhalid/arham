@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         /> */}
       </head>
-      <body  className=" min-h-full flex flex-col  outline-none ">
+      <body  className=" min-h-full flex flex-col ">
         <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>

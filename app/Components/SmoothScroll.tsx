@@ -46,8 +46,6 @@ const SmoothScroll = ({ children }: { children: ReactNode }) => {
       duration: 1.2,
       smoothWheel: true,
     });
-
-    // Window par safely assign karne ke liye any casting use ki hai
     (window as any).lenis = lenis;
 
     function raf(time: number) {

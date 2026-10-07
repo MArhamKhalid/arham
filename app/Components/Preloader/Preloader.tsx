@@ -218,14 +218,14 @@ const Preloader = () => {
       document.documentElement.style.overflow = "hidden";
       lenisInstance?.stop?.();
     } else {
-      document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "auto";
+      document.documentElement.style.overflow = "auto";
       lenisInstance?.start?.();
     }
 
     return () => {
       document.body.style.overflow = "";
-      document.documentElement.style.overflow = "";
+      document.documentElement.style.overflow = "auto";
       (window as any).lenis?.start?.();
     };
   }, [isLoading]);
@@ -241,7 +241,7 @@ const Preloader = () => {
       <div className='w-full h-full flex justify-center items-center relative'>
         <div className='w-[160px] h-[160px] 2xs:w-[200px] 2xs:h-[200px] lg:w-[300px] lg:h-[300px] rounded-full bg-[var(--background)] flex justify-center items-center shadow-2xl'>
           <div className='w-[95%] h-[95%] flex px-4 py-4 relative'>
-            <div id="preloader" className='w-full h-full bg-amber-400 rounded-full flex items-center justify-center overflow-hidden'>
+            <div id="preloader" className='w-full h-full  rounded-full flex items-center justify-center overflow-hidden'>
               <img 
                 src="/assets/img/logo_light_theme.png" 
                 alt="Logo" 

@@ -47,8 +47,6 @@
 }
 
 @theme inline {
-  /* --color-background: var(--background);
-  --color-foreground: var(--foreground); */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-second: var(--second);
@@ -85,24 +83,9 @@ body {
   width: 100%;
   background: var(--background);
   color: var(--text-color);
-  /* transition: background-color 0.5s ease, color 0.4s ease; */
   border: var(--foreground);
-  /* cursor: none; */
-  /* scroll: none; */
-  /* overflow: hidden ; */
-  
+  scroll-behavior: smooth;
 }
-/* @media (hover: hover) and (pointer: fine) {
-  body:not(.admin-page) * {
-    cursor: none !important;
-  }
-} */
-/* .cursor-custom.cursor-hover-state {
-  width: 3rem;
-  height: 3rem;
-  background-color: var(--foreground);
-  opacity: 0.8;
-} */
 .CusorName{
     animation: CusorName 1s linear infinite; 
 }
@@ -181,19 +164,6 @@ body {
       transform:  scale(1) rotate(360deg);
   }
 }
-/* .allpreloader{
-  animation: allpreloader 0.5s ;
-  animation-delay: 2s;
-  animation-fill-mode: both;
-}
-@keyframes allpreloader {
-  from{
-    transform: translateY(0%);
-  }
-  to{
-    transform: translateY(-100%);
-  }
-} */
 .text-animation span{
     position: relative;
   width: max-content;
@@ -235,10 +205,6 @@ body {
     100%{
         content: "Web Developer";
     }
-    /* 81%,
-    100%{
-        content: "Software Designer";
-    } */
 }
 @keyframes typing{
     10%,
