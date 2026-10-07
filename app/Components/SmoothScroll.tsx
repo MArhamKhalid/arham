@@ -34,16 +34,11 @@
 // };
 
 // export default SmoothScroll;
+
 "use client";
 
 import { ReactNode, useEffect } from "react";
 import Lenis from "lenis";
-
-declare global {
-  interface Window {
-    lenis?: Lenis;
-  }
-}
 
 const SmoothScroll = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
@@ -52,7 +47,8 @@ const SmoothScroll = ({ children }: { children: ReactNode }) => {
       smoothWheel: true,
     });
 
-    window.lenis = lenis;
+    // Window par safely assign karne ke liye any casting use ki hai
+    (window as any).lenis = lenis;
 
     function raf(time: number) {
       lenis.raf(time);
@@ -62,7 +58,7 @@ const SmoothScroll = ({ children }: { children: ReactNode }) => {
 
     return () => {
       lenis.destroy();
-      window.lenis = undefined;
+      (window as any).lenis = undefined;
     };
   }, []);
 

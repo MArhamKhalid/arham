@@ -129,6 +129,7 @@
 // };
 
 // export default Preloader;
+
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
@@ -208,28 +209,23 @@ const Preloader = () => {
     }
   }, [loaderCount]);
 
-  // Scroll lock & Lenis control safely
+  // Scroll lock & Lenis control safely using any cast
   useEffect(() => {
+    const lenisInstance = (window as any).lenis;
     if (isLoading) {
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
-      if (window.lenis) {
-        window.lenis.stop();
-      }
+      lenisInstance?.stop?.();
     } else {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
-      if (window.lenis) {
-        window.lenis.start();
-      }
+      lenisInstance?.start?.();
     }
 
     return () => {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
-      if (window.lenis) {
-        window.lenis.start();
-      }
+      (window as any).lenis?.start?.();
     };
   }, [isLoading]);
 
