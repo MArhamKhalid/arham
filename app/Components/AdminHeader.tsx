@@ -97,7 +97,7 @@ export default function AdminHeader() {
       {/* Sidebar */}
       <div
         className={`h-dvh fixed top-0 left-0 bg-[var(--second-bg)] text-[var(--second-text-color)] flex flex-col justify-between z-30 duration-300 ease-in-out overflow-hidden
-          ${isSidebarOpen ? "w-[200px] xs:w-[230px]" : "w-0 md:w-[70px]"}`}
+          ${isSidebarOpen ? "w-[200px] 2xs:w-[215px] xs:w-[230px]" : "w-0 md:w-[70px]"}`}
       >
         <div>
           <div className="w-full flex items-center justify-center py-6">
@@ -161,7 +161,7 @@ export default function AdminHeader() {
       {/* Top Header */}
       <header
         className={`h-[72px] fixed top-0 right-0 bg-[var(--background)]/90 backdrop-blur-sm flex items-center justify-between px-4 md:px-8 z-20 duration-300 ease-in-out border-b border-[var(--second-bg)]
-          ${isSidebarOpen ? "left-[195px] xs:left-[230px]" : "left-0 md:left-[70px]"}`}
+          ${isSidebarOpen ? "left-[195px] 2xs:left-[215px] xs:left-[230px]" : "left-0 md:left-[70px]"}`}
       >
         <div className="flex items-center gap-x-4">
           <button

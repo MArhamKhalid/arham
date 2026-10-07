@@ -182,7 +182,7 @@ export default function SettingsPage() {
         </div>
 
         <div data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain flex flex-col gap-8 pr-1 pb-6">
-          <div className="flex flex-col lg:flex-row w-full gap-x-10">
+          <div className="flex flex-col lg:flex-row w-full gap-y-8 gap-x-10">
             {/* Section: Profile Image */}
             <div className="bg-[var(--background)] rounded-xl p-5 md:p-6 text-[var(--text-color)] w-full lg:w-[20%] ">
               <h2 className="text-lg font-bold mb-1">Profile Image</h2>

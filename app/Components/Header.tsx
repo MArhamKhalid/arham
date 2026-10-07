@@ -149,7 +149,7 @@ useEffect(() => {
           })}
         </div>
         
-          <div className=" relative mb-5 sm:mb-10 border-2 border-[var(--foreground)] rounded-3xl md:rounded-[30px] h-max w-max flex justify-between items-center p-2 md:py-3 bg-[var(--background)] z-10 text-[var(--text-color)]">
+          <div className=" relative mb-5 sm:mb-10 border-2 border-[var(--foreground)] rounded-3xl md:rounded-[30px] w-[45px] h-[45px] flex justify-center items-center bg-[var(--background)] z-10 text-[var(--text-color)]">
     
             <button onClick={() => changeTheme(theme === "dark" ? "main" : "dark")} className="cursor-pointer -rotate-25 text-xl md:text-3xl ">
               <i className = { theme === "dark" ? "fa-solid fa-sun" : "fa-regular fa-moon" }></i>
