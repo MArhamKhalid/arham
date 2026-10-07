@@ -43,7 +43,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
       <ThemeProvider>
         <MaintenanceGate>
             {/* Preloader ab MaintenanceGate ke andar hai - isliye maintenance check hone tak wait karega */}
-            {/* <Preloader /> */}
+            <Preloader />
             {!isAdminRoute && <BackToTop />}
             {!isAdminRoute && <Header />}
             {!isAdminRoute && <AvailabilityBadge />}
