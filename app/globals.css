@@ -88,7 +88,7 @@ body {
   /* transition: background-color 0.5s ease, color 0.4s ease; */
   border: var(--foreground);
   /* cursor: none; */
-  scroll-behavior: smooth;
+  /* scroll: none; */
   /* overflow: hidden ; */
   
 }
@@ -141,15 +141,20 @@ body {
     }
 }
 ::-webkit-scrollbar{
-    width: 8px;
+    width: 4px;
+    display: none;
+
 }
 ::-webkit-scrollbar-thumb{
     background-color: var(--second-text-color);
     border-radius: 10px;
+    display: none;
+
 }
 ::-webkit-scrollbar-track{
     background-color: var(--text-color);
     width: 50px;
+    display: none;
 }
  #preloader{
     background: var(--second-bg) ;
