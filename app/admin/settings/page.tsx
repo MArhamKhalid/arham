@@ -171,7 +171,7 @@ export default function SettingsPage() {
 
       <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-10 rounded-lg relative z-10 flex flex-col">
 
-        <div className="shrink-0 mb-8">
+        <div className="shrink-0 mb-4 md:mb-8">
           <Link href="/admin" className="text-sm text-gray-500 hover:underline mb-2 inline-block">
             ← Back to Dashboard
           </Link>

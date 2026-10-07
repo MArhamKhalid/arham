@@ -84,7 +84,7 @@ body {
   background: var(--background);
   color: var(--text-color);
   border: var(--foreground);
-  scroll-behavior: smooth;
+  /* scroll-behavior: smooth; */
 }
 .CusorName{
     animation: CusorName 1s linear infinite; 
