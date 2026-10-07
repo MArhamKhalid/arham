@@ -53,6 +53,8 @@ model SiteSettings {
   id                 Int      @id @default(1)
   contactEmail       String?
   resumeLink         String?
+  profileImage       String?
+  heroDescription    String?  @db.Text
   availableForWork   Boolean  @default(true)
   maintenanceMode    Boolean  @default(false)
   socialLinkedin     String?

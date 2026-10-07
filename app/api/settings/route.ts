@@ -20,6 +20,8 @@ export async function PUT(req: Request) {
   const {
     contactEmail,
     resumeLink,
+    profileImage,
+    heroDescription,
     availableForWork,
     maintenanceMode,
     socialLinkedin,
@@ -33,6 +35,8 @@ export async function PUT(req: Request) {
     update: {
       contactEmail,
       resumeLink,
+      profileImage,
+      heroDescription,
       availableForWork,
       maintenanceMode,
       socialLinkedin,
@@ -44,6 +48,8 @@ export async function PUT(req: Request) {
       id: 1,
       contactEmail,
       resumeLink,
+      profileImage,
+      heroDescription,
       availableForWork,
       maintenanceMode,
       socialLinkedin,

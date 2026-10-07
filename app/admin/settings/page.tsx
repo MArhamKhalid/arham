@@ -7,6 +7,8 @@ import DotsBackground from "@/app/Components/background animations/Background";
 type Settings = {
   contactEmail: string | null;
   resumeLink: string | null;
+  profileImage: string | null;
+  heroDescription: string | null;
   availableForWork: boolean;
   maintenanceMode: boolean;
   socialLinkedin: string | null;
@@ -21,6 +23,9 @@ export default function SettingsPage() {
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
 
+  const [profileImageFile, setProfileImageFile] = useState<File | null>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
+
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -34,7 +39,7 @@ export default function SettingsPage() {
 
   const fetchSettings = async () => {
     setLoading(true);
-    const res = await fetch("/api/settings");
+    const res = await fetch("/api/settings", { cache: "no-store" });
     const data = await res.json();
     setSettings(data);
     setLoading(false);
@@ -62,36 +67,64 @@ export default function SettingsPage() {
     setSettings({ ...settings, [field]: value });
   };
 
-  const handleSaveSettings = async () => {
-  if (!settings) return;
-  setSaving(true);
+  // Profile image select hote hi turant upload kar do (Vercel Blob pe)
+  const handleProfileImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !settings) return;
 
-  try {
-    const res = await fetch("/api/settings", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(settings),
-      cache: "no-store",
-    });
+    setProfileImageFile(file);
+    setUploadingImage(true);
 
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      console.error("Save failed:", errData);
-      setSaveMessage("Failed to save. Check console for error.");
-      setSaving(false);
-      return;
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const uploadRes = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const uploadData = await uploadRes.json();
+
+      // Turant settings state mein naya URL set karo (preview ke liye)
+      setSettings({ ...settings, profileImage: uploadData.url });
+    } catch (err) {
+      console.error("Image upload failed:", err);
     }
 
-    const updated = await res.json();
-    setSettings(updated); // server se jo wapas aaya wahi state mein rakho (confirm persisted)
-    setSaveMessage("Settings saved successfully!");
-  } catch (err) {
-    console.error(err);
-    setSaveMessage("Something went wrong while saving.");
-  }
+    setUploadingImage(false);
+  };
 
-  setSaving(false);
-};
+  const handleSaveSettings = async () => {
+    if (!settings) return;
+    setSaving(true);
+
+    try {
+      const res = await fetch("/api/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(settings),
+        cache: "no-store",
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        console.error("Save failed:", errData);
+        setSaveMessage("Failed to save. Check console for error.");
+        setSaving(false);
+        return;
+      }
+
+      const updated = await res.json();
+      setSettings(updated);
+      setSaveMessage("Settings saved successfully!");
+    } catch (err) {
+      console.error(err);
+      setSaveMessage("Something went wrong while saving.");
+    }
+
+    setSaving(false);
+  };
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -149,50 +182,110 @@ export default function SettingsPage() {
         </div>
 
         <div data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain flex flex-col gap-8 pr-1 pb-6">
+          <div className="flex flex-col lg:flex-row w-full gap-x-10">
+            {/* Section: Profile Image */}
+            <div className="bg-[var(--background)] rounded-xl p-5 md:p-6 text-[var(--text-color)] w-full lg:w-[20%] ">
+              <h2 className="text-lg font-bold mb-1">Profile Image</h2>
+              <p className="text-xs mb-5">
+                Used across your portfolio (Hero section, Admin sidebar, etc).
+              </p>
 
-          {/* Section: Site Status */}
+              <div className="flex lg:flex-col items-center gap-5">
+                <div className="w-20 h-20 rounded-full overflow-hidden bg-[var(--second-bg)] shrink-0 relative">
+                  {settings.profileImage ? (
+                    <img
+                      src={settings.profileImage}
+                      alt="Profile"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-gray-400">
+                      <i className="fa-solid fa-user text-2xl"></i>
+                    </div>
+                  )}
+
+                  {uploadingImage && (
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                      <i className="fa-solid fa-spinner fa-spin text-white"></i>
+                    </div>
+                  )}
+                </div>
+
+                <label className="cursor-pointer bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-[var(--foreground)] hover:text-[var(--background)] duration-200">
+                  {uploadingImage ? "Uploading..." : "Change Image"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleProfileImageChange}
+                    disabled={uploadingImage}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            </div>
+
+            {/* Section: Site Status */}
+            <div className="bg-[var(--background)] rounded-xl p-5 md:p-6 text-[var(--text-color)] w-full">
+              <h2 className="text-lg font-bold mb-1">Site Status</h2>
+              <p className="text-xs  mb-5">Control availability and maintenance mode.</p>
+
+              <div className="flex flex-col gap-4 text-[var(--second-text-color)]">
+                <div className="flex items-center justify-between bg-[var(--second-bg)] p-4 rounded-lg ">
+                  <div>
+                    <p className="font-medium text-sm">Available for Work</p>
+                    <p className="text-xs text-gray-500">Show visitors you're open to new opportunities</p>
+                  </div>
+                  <button
+                    onClick={() => handleChange("availableForWork", !settings.availableForWork)}
+                    className={`w-12 h-6 rounded-full relative duration-300 shrink-0 ${
+                      settings.availableForWork ? "bg-green-500" : "bg-gray-400"
+                    }`}
+                  >
+                    <span
+                      className={`absolute top-0.5 w-5 h-5 bg-white rounded-full duration-300 ${
+                        settings.availableForWork ? "left-6" : "left-0.5"
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between bg-[var(--second-bg)] p-4 rounded-lg text-[var(--second-text-color)]">
+                  <div>
+                    <p className="font-medium text-sm">Maintenance Mode</p>
+                    <p className="text-xs text-gray-500">Temporarily show a maintenance message to visitors</p>
+                  </div>
+                  <button
+                    onClick={() => handleChange("maintenanceMode", !settings.maintenanceMode)}
+                    className={`w-12 h-6 rounded-full relative duration-300 shrink-0 ${
+                      settings.maintenanceMode ? "bg-red-500" : "bg-gray-400"
+                    }`}
+                  >
+                    <span
+                      className={`absolute top-0.5 w-5 h-5 bg-white rounded-full duration-300 ${
+                        settings.maintenanceMode ? "left-6" : "left-0.5"
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="bg-[var(--background)] rounded-xl p-5 md:p-6 text-[var(--text-color)]">
-            <h2 className="text-lg font-bold mb-1">Site Status</h2>
-            <p className="text-xs  mb-5">Control availability and maintenance mode.</p>
+            <h2 className="text-lg font-bold mb-1">Hero Section Description</h2>
+            <p className="text-xs mb-5">
+              This paragraph is stored here for now — it is not yet connected to the Hero section display.
+            </p>
 
-            <div className="flex flex-col gap-4 text-[var(--second-text-color)]">
-              <div className="flex items-center justify-between bg-[var(--second-bg)] p-4 rounded-lg ">
-                <div>
-                  <p className="font-medium text-sm">Available for Work</p>
-                  <p className="text-xs text-gray-500">Show visitors you're open to new opportunities</p>
-                </div>
-                <button
-                  onClick={() => handleChange("availableForWork", !settings.availableForWork)}
-                  className={`w-12 h-6 rounded-full relative duration-300 shrink-0 ${
-                    settings.availableForWork ? "bg-green-500" : "bg-gray-400"
-                  }`}
-                >
-                  <span
-                    className={`absolute top-0.5 w-5 h-5 bg-white rounded-full duration-300 ${
-                      settings.availableForWork ? "left-6" : "left-0.5"
-                    }`}
-                  />
-                </button>
-              </div>
-
-              <div className="flex items-center justify-between bg-[var(--second-bg)] p-4 rounded-lg text-[var(--second-text-color)]">
-                <div>
-                  <p className="font-medium text-sm">Maintenance Mode</p>
-                  <p className="text-xs text-gray-500">Temporarily show a maintenance message to visitors</p>
-                </div>
-                <button
-                  onClick={() => handleChange("maintenanceMode", !settings.maintenanceMode)}
-                  className={`w-12 h-6 rounded-full relative duration-300 shrink-0 ${
-                    settings.maintenanceMode ? "bg-red-500" : "bg-gray-400"
-                  }`}
-                >
-                  <span
-                    className={`absolute top-0.5 w-5 h-5 bg-white rounded-full duration-300 ${
-                      settings.maintenanceMode ? "left-6" : "left-0.5"
-                    }`}
-                  />
-                </button>
-              </div>
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-medium">Description</label>
+              <textarea
+                value={settings.heroDescription || ""}
+                onChange={(e) => handleChange("heroDescription", e.target.value)}
+                placeholder="I build digital experiences that don't just look good..."
+                rows={4}
+                className="border border-[var(--foreground)]/30 bg-[var(--second-bg)] text-[var(--second-text-color)] p-2.5 rounded-lg outline-none focus:border-[var(--foreground)] duration-200 resize-none"
+              />
             </div>
           </div>
 
@@ -290,7 +383,7 @@ export default function SettingsPage() {
           <div className="flex items-center gap-4">
             <button
               onClick={handleSaveSettings}
-              disabled={saving}
+              disabled={saving || uploadingImage}
               className="bg-[var(--foreground)] text-[var(--text-color)] px-6 py-2.5 rounded-lg text-sm font-medium disabled:opacity-50 hover:scale-105 duration-200"
             >
               {saving ? "Saving..." : "Save Changes"}

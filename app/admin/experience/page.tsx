@@ -61,7 +61,7 @@ export default function ExperienceAdmin() {
 
       <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-10 rounded-lg relative z-10 flex flex-col">
 
-        <div className="flex flex-col gap-4 mb-6 sm:mb-8 pb-6 lg:flex-row lg:justify-between lg:items-center shrink-0">
+        <div className="flex flex-col gap-4 md:mb-6 sm:mb-8 pb-6 lg:flex-row lg:justify-between lg:items-center shrink-0">
           <div>
             <Link href="/admin" className="text-sm text-gray-500 hover:underline mb-2 inline-block">
               ← Back to Dashboard
@@ -72,7 +72,7 @@ export default function ExperienceAdmin() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="flex flex-row sm:flex-row items-stretch sm:items-center gap-3">
             <div className="flex items-center gap-2 border border-[var(--foreground)] rounded-lg px-3 py-2 w-full sm:w-auto">
               <i className="fa-solid fa-magnifying-glass text-sm shrink-0"></i>
               <input
@@ -123,9 +123,9 @@ export default function ExperienceAdmin() {
                     <i className={`${exp.cardIcon}`}></i>
                   </div>
 
-                  <div className="flex-1 min-w-0 ">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-bold text-[var(--text-color)]">{exp.cardName}</h3>
+                  <div className="flex-1 min-w-0 flex flex-col gap-y-1 md:gap-y-0">
+                    <div className="flex items-center gap-0.5 md:gap-2 flex-wrap">
+                      <h3 className="md:font-bold text-sm md:text-base lg:text-lg text-[var(--text-color)]">{exp.cardName}</h3>
                       <span className="text-xs tracking-wider bg-[var(--foreground)] px-2 py-0.5 rounded-full">{exp.cardInfo}</span>
                     </div>
                     <p className="text-xs text-[var(--text-color)]">{exp.cardDate}</p>

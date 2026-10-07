@@ -25,6 +25,8 @@ const pageTitles: Record<string, string> = {
   "/admin/settings": "Settings",
 };
 
+const DEFAULT_IMAGE = "/assets/img/arham3-removebg-preview.png";
+
 export default function AdminHeader() {
   const { theme, changeTheme } = useTheme();
   const router = useRouter();
@@ -32,6 +34,7 @@ export default function AdminHeader() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [profileImage, setProfileImage] = useState(DEFAULT_IMAGE);
 
   useEffect(() => {
     const fetchUnread = async () => {
@@ -46,6 +49,22 @@ export default function AdminHeader() {
     fetchUnread();
   }, [pathname]);
 
+  // Profile image bhi settings se fetch karo - jab bhi pathname badle (jaise Settings se wapis aane pe) refresh ho jaye
+  useEffect(() => {
+    const fetchProfileImage = async () => {
+      try {
+        const res = await fetch("/api/settings", { cache: "no-store" });
+        const data = await res.json();
+        if (data.profileImage) {
+          setProfileImage(data.profileImage);
+        }
+      } catch {
+        /* fallback to default */
+      }
+    };
+    fetchProfileImage();
+  }, [pathname]);
+
   const handleLogout = async () => {
     await fetch("/api/logout", { method: "POST" });
     router.push("/admin/login");
@@ -57,22 +76,21 @@ export default function AdminHeader() {
       ? "/assets/img/logo_light_theme.png"
       : theme === "custom"
       ? "/logos/logo-custom.svg"
-      : "/assets/img/logo_dark_theme.png";
+      : "/assets/img/logo_light_theme.png";
 
   const currentTitle = pageTitles[pathname] || "Admin Panel";
-// Body scroll lock jab sidebar open ho
-useEffect(() => {
+
+  useEffect(() => {
     if (isSidebarOpen) {
-        document.body.style.overflow = "hidden";
-    } 
-    else {
-        document.body.style.overflow = "";
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
     }
 
     return () => {
-        document.body.style.overflow = "";
+      document.body.style.overflow = "";
     };
-}, [isSidebarOpen]);
+  }, [isSidebarOpen]);
 
   return (
     <>
@@ -80,7 +98,6 @@ useEffect(() => {
       <div
         className={`h-dvh fixed top-0 left-0 bg-[var(--second-bg)] text-[var(--second-text-color)] flex flex-col justify-between z-30 duration-300 ease-in-out overflow-hidden
           ${isSidebarOpen ? "w-[200px] xs:w-[230px]" : "w-0 md:w-[70px]"}`}
-          
       >
         <div>
           <div className="w-full flex items-center justify-center py-6">
@@ -107,7 +124,6 @@ useEffect(() => {
 
                   {link.href === "/admin/messages" && unreadMessages > 0 && (
                     <span className={`absolute ${isSidebarOpen ? "right-3" : "right-1.5 top-1"} bg-red-500 text-white text-[10px] font-bold w-2 h-2 rounded-full flex items-center justify-center`}>
-                      {/* {unreadMessages > 9 ? "9+" : unreadMessages} */}
                     </span>
                   )}
                 </Link>
@@ -116,7 +132,6 @@ useEffect(() => {
           </nav>
         </div>
 
-        {/* Theme toggle */}
         <div className="w-full flex justify-center md:hidden">
         <button onClick={() => changeTheme(theme === "dark" ? "main" : "dark")}
           className="w-9 h-9 flex justify-center items-center rounded-full bg-[var(--foreground)] text-[var(--second-bg)] cursor-pointer -rotate-20">
@@ -128,7 +143,7 @@ useEffect(() => {
         <div className="w-full pb-5 px-3">
           <div className="w-full flex items-center gap-2.5 bg-[var(--background)] rounded-xl px-2 py-2.5 text-[var(--text-color)]">
             <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 bg-[var(--second-bg)]">
-              <img src="/assets/img/arham3-removebg-preview.png" alt="profile" className="w-full h-full object-cover object-top" />
+              <img src={profileImage} alt="profile" className="w-full h-full object-cover object-top" />
             </div>
             <span className={`text-sm font-medium truncate duration-200 ${isSidebarOpen ? "opacity-100" : "opacity-0 w-0"}`}>
               Arham Khalid
@@ -161,7 +176,6 @@ useEffect(() => {
         </div>
 
         <div className="flex items-center gap-x-3 sm:gap-x-4">
-          {/* Theme toggle */}
           <button
             onClick={() => changeTheme(theme === "dark" ? "main" : "dark")}
             className="w-9 h-9 hidden md:flex justify-center items-center rounded-full border border-[var(--second-bg)] text-[var(--text-color)] cursor-pointer -rotate-20"
@@ -169,7 +183,6 @@ useEffect(() => {
             <i className={theme === "dark" ? "fa-solid fa-sun text-sm" : "fa-regular fa-moon text-sm"}></i>
           </button>
 
-          {/* Notification bell - unread messages */}
           <Link
             href="/admin/messages"
             className="relative w-9 h-9 flex justify-center items-center rounded-full border border-[var(--second-bg)] text-[var(--text-color)]"
@@ -180,14 +193,13 @@ useEffect(() => {
             )}
           </Link>
 
-          {/* Profile dropdown */}
           <div className="relative">
             <button
               onClick={() => setProfileMenuOpen(!profileMenuOpen)}
               className="flex items-center gap-2 cursor-pointer"
             >
               <div className=" w-9 h-9 rounded-full overflow-hidden bg-[var(--second-bg)]">
-                <img src="/assets/img/arham3-removebg-preview.png" alt="profile" className="w-full h-full object-cover object-top" />
+                <img src={profileImage} alt="profile" className="w-full h-full object-cover object-top" />
               </div>
               <i className={`fa-solid fa-chevron-down text-xs text-[var(--text-color)] cursor-pointer duration-200 ${profileMenuOpen ? "rotate-180 cursor-pointer" : "cursor-pointer"} hidden sm:block`}></i>
             </button>

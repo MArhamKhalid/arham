@@ -100,7 +100,7 @@ export default function ShowcaseAdmin() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="flex flex-row sm:flex-row items-stretch sm:items-center gap-3">
             <div className="flex items-center gap-2 border border-[var(--foreground)] rounded-lg px-3 py-2 w-full sm:w-auto">
               <i className="fa-solid fa-magnifying-glass text-sm shrink-0"></i>
               <input
@@ -110,6 +110,7 @@ export default function ShowcaseAdmin() {
                 onChange={(e) => setSearch(e.target.value)}
                 className="outline-none bg-transparent text-sm w-full sm:w-48"
               />
+              
             </div>
 
             <Link
