@@ -3,15 +3,14 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { ThemeProvider } from "./ThemeContext";
-import MaintenanceGate from "./utils/MaintenanceGate";
-import AvailabilityBadge from "./utils/AvailabilityBadge";
 import SmoothScroll from "./SmoothScroll";
-// import CustomCursor from "./CustomCursor";
 import Preloader from "./Preloader/Preloader";
 import BackToTop from "./BackToTop";
 import Header from "./Header";
 import Footer from "./Footer";
 import AdminHeader from "./AdminHeader";
+import AvailabilityBadge from "./utils/AvailabilityBadge";
+import MaintenanceGate from "./utils/MaintenanceGate";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -28,7 +27,6 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
     }
   }, [isAdminRoute]);
 
-  // Zaroori: bfcache se restore hone par admin pages ko refresh karo (reload() ki bajaye)
   useEffect(() => {
     const handlePageShow = (event: PageTransitionEvent) => {
       if (event.persisted && isAdminRoute) {
@@ -44,7 +42,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
     <SmoothScroll>
       <ThemeProvider>
         <MaintenanceGate>
-          {/* {!isAdminRoute && <CustomCursor />} */}
+          {/* Preloader ab MaintenanceGate ke andar hai - isliye maintenance check hone tak wait karega */}
           {!isAdminRoute && <Preloader />}
           {!isAdminRoute && <BackToTop />}
           {!isAdminRoute && <Header />}

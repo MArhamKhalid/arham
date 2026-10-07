@@ -40,7 +40,7 @@ const Form = () => {
       };
   return (
     <>
-          <div className="2xl:col-span-7 border border-[var(--foreground)]/20 bg-[var(--foreground)]/5 p-8 md:p-12 rounded-3xl backdrop-blur-sm">
+          <div className="2xl:col-span-7 border border-[var(--foreground)]/20 bg-[var(--foreground)]/5 p-8 md:p-12 rounded-3xl backdrop-blur-sm text-left">
             <form onSubmit={handleSubmit} className="flex flex-col gap-y-6 w-full">
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

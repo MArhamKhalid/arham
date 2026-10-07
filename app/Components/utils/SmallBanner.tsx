@@ -1,0 +1,69 @@
+import React from 'react'
+import ContactSocialLinks from './ContactSocialLinks'
+
+const SmallBanner = () => {
+  return (
+        <div className="group w-full 2xl:w-[45%] flex flex-col items-start text-left gap-y-6 bg-[var(--second-bg)]/10 p-6  rounded-3xl border border-[var(--foreground)]/15 shadow-2xl backdrop-blur-md">
+          
+          <span className="px-4 py-1.5 rounded-full text-xs md:text-sm font-medium border border-[var(--foreground)]/30 bg-[var(--background)]/40 backdrop-blur-md text-[var(--foreground)] tracking-wider uppercase font-Rationale shadow-sm group-hover:bg-[var(--foreground)] group-hover:text-[var(--second-bg)] cursor-pointer ease-in-out duration-200">
+            Get in Touch
+          </span>
+
+          {/* Heading */}
+          <h1 className={`text-4xl 4xs:text-5xl 2xs:text-6xl xs:text-7xl md:text-8xl 2xl:text-7xl lg:text-[100px] font-extrabold uppercase font-BebasNeue tracking-wide leading-none `}>
+            Lets Build Something
+          </h1>
+
+          {/* Subheading */}
+          <p className={`text-sm 4xs:text-base 3xs:text-lg 2xs:text-xl xs:text-2xl lg:text-3xl font-Rationale font-normal opacity-85 leading-relaxed max-w-xl`}>
+            Any Idea?
+          </p>
+
+          {/* Accent Line */}
+          <div className="w-20 h-1 bg-[var(--foreground)] rounded-full my-2"></div>
+
+          {/* Naya Content: Quick Info Cards / Details */}
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+            
+            {/* Location Card */}
+            <div className="flex items-center gap-x-3.5 p-4 rounded-2xl bg-[var(--second-bg)]/50 border border-[var(--foreground)]/10 backdrop-blur-sm">
+              <div className="w-10 h-10 rounded-xl bg-[var(--foreground)] text-[var(--background)] flex items-center justify-center shrink-0">
+                <i className="fa-solid fa-location-dot text-base"></i>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs text-[var(--second-text-color)]/70 uppercase font-Rationale">Location</span>
+                <span className="text-sm font-semibold font-BebasNeue tracking-wide text-[var(--second-text-color)]">Karachi, Pakistan</span>
+              </div>
+            </div>
+
+            {/* Availability Status Card */}
+            <div className="flex items-center gap-x-3.5 p-4 rounded-2xl bg-[var(--second-bg)]/50 border border-[var(--foreground)]/10 backdrop-blur-sm">
+              <div className="w-10 h-10 rounded-xl bg-[var(--foreground)] text-[var(--background)] flex items-center justify-center shrink-0 relative">
+                <span className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full animate-pulse "></span>
+                <i className="fa-solid fa-briefcase text-base"></i>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs text-[var(--second-text-color)]/70 uppercase font-Rationale">Status</span>
+                <span className="text-sm font-semibold font-BebasNeue tracking-wide text-[var(--second-text-color)]">Open for Projects</span>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Quick Social / Direct Contact Links Strip */}
+          <div className="flex items-center gap-x-4 pt-2">
+            <span className="text-xs md:text-sm font-Rationale text-[var(--text-color)]/70 uppercase tracking-wider">Connect:</span>
+
+            <ContactSocialLinks style='' AnchorStyle=' grid grid-cols-2 4xs:flex 4xs:flex-wrap 4xs:gap-4 px-2 py-2 border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 hover:bg-[var(--foreground)] hover:text-[var(--background)] transition-all duration-30 rounded-xl' IconStyle='text-[var(--second-bg)]/60' NameText='hidden'/>
+
+              <a href="mailto:contact@example.com" className="hidden w-9 h-9 rounded-xl border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 sm:flex items-center justify-center hover:bg-[var(--foreground)] transition-all hover:-translate-y-2 hover:scale-103 duration-300">
+                <i className="fa-solid fa-envelope text-sm"></i>
+              </a>
+          </div>
+
+        </div>
+  )
+}
+
+export default SmallBanner
+

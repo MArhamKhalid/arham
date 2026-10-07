@@ -89,6 +89,8 @@ body {
   border: var(--foreground);
   /* cursor: none; */
   scroll-behavior: smooth;
+  /* overflow: hidden ; */
+  
 }
 /* @media (hover: hover) and (pointer: fine) {
   body:not(.admin-page) * {
@@ -152,7 +154,7 @@ body {
  #preloader{
     background: var(--second-bg) ;
     border-radius: 100%;
-    animation: loader 2.6s linear infinite;
+    animation: loader 2s linear infinite;
 }
 @keyframes loader {
   0%{
@@ -174,9 +176,9 @@ body {
       transform:  scale(1) rotate(360deg);
   }
 }
-.allpreloader{
+/* .allpreloader{
   animation: allpreloader 0.5s ;
-  animation-delay: 2.5s;
+  animation-delay: 2s;
   animation-fill-mode: both;
 }
 @keyframes allpreloader {
@@ -186,7 +188,7 @@ body {
   to{
     transform: translateY(-100%);
   }
-}
+} */
 .text-animation span{
     position: relative;
   width: max-content;

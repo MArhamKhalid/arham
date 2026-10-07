@@ -1,7 +1,6 @@
 import Banner from "../Components/banner/Banner";
 import Skills2 from "./Skills2";
 import Skills from "../Components/Skills";
-import SecondBanner from "../Components/secondbanner/SecondBanner";
 
 export default function SkillsPage() {
   return (

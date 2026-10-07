@@ -89,7 +89,7 @@ const Showcase = () => {
                             <button
                                 key={l}
                                 onClick={() => handleCategoryChange(item.itemName)}
-                                className={`w-max px-6 h-full text-lg flex items-center rounded-3xl font-bold font-Rationale tracking-wide border border-[var(--background)]
+                                className={`w-max px-5 py-2 lg:px-6 h-full lg:text-lg flex items-center rounded-3xl font-bold font-Rationale tracking-wide border border-[var(--background)]
                                 ${isActive ? "bg-[var(--background)] text-[var(--text-color)]" : "text-[var(--second-text-color)] hover:bg-[var(--background)] hover:text-[var(--text-color)] duration-150 ease-in"}`}
                             >
                                 {item.itemName}

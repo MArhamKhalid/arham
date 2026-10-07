@@ -29,8 +29,14 @@ export default function MaintenanceGate({ children }: { children: React.ReactNod
     checkMaintenance();
   }, [isAdminRoute]);
 
-  // Admin routes pe kabhi block nahi karna, aur jab tak check ho raha, kuch mat dikhao
-  if (isAdminRoute || !checked) return <>{children}</>;
+  // Admin routes pe kabhi block nahi karna
+  if (isAdminRoute) return <>{children}</>;
+
+  // Jab tak maintenance check nahi hua, kuch bhi mat dikhao (na Preloader, na content)
+  // Taake Preloader sirf TABHI render ho jab pata chal chuka ho ke maintenance mode off hai
+  if (!checked) {
+    return <div className="w-full h-dvh bg-[var(--background)]" />;
+  }
 
   if (maintenanceMode) {
     return (

@@ -16,7 +16,7 @@ const ContactBanner = () => {
                 Feel free to reach out for collaborations, project inquiries, or just a friendly chat.
               </p>
             </div>
-            <ContactSocialLinks style='mt-8 grid grid-cols-2 justify-items-center 2xs:flex 2xs:flex-wrap 2xs:gap-4' AnchorStyle='' NameText='hidden 2xs:block'/>
+            <ContactSocialLinks style='mt-8 grid grid-cols-2 justify-items-center 2xs:flex 2xs:flex-wrap 2xs:gap-4' AnchorStyle='px-3 2xs:px-5 py-3' IconStyle='' NameText='hidden 2xs:block'/>
 
           </div>
       

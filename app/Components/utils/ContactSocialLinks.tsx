@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 type ContactSocialLinksProps = {
   style: string;
   AnchorStyle: string;
+  IconStyle: string;
   NameText: string;
 };
 
@@ -15,7 +16,7 @@ type Settings = {
   socialFacebook: string | null;
 };
 
-const ContactSocialLinks = ({ style, AnchorStyle, NameText }: ContactSocialLinksProps) => {
+const ContactSocialLinks = ({ style, AnchorStyle, IconStyle, NameText }: ContactSocialLinksProps) => {
   const [settings, setSettings] = useState<Settings | null>(null);
 
   useEffect(() => {
@@ -59,9 +60,10 @@ const ContactSocialLinks = ({ style, AnchorStyle, NameText }: ContactSocialLinks
           href={Socialicon.Sociallink}
           target="_blank"
           rel="noopener noreferrer"
-          className={`group flex items-center gap-x-3 ${AnchorStyle} px-3 2xs:px-5 py-3 border border-[var(--foreground)]/30 rounded-full hover:border-[var(--foreground)] hover:bg-[var(--foreground)] transition-all hover:-translate-y-2 hover:scale-103 duration-300`}
+          className={`group flex items-center gap-x-3 ${AnchorStyle} border border-[var(--foreground)]/30 rounded-full hover:border-[var(--foreground)] hover:bg-[var(--foreground)] transition-all hover:-translate-y-2 hover:scale-103 duration-300`}
         >
-          <i className={`${Socialicon.iconPath} text-lg text-[var(--foreground)] group-hover:text-[var(--second-bg)] transition-colors`}></i>
+          <i className={`${Socialicon.iconPath} text-lg text-[var(--foreground)] group-hover:text-[var(--second-bg)] transition-colors ${IconStyle}`}></i>
+          
           <span className={`text-sm font-medium font-Rationale text-[var(--foreground)] group-hover:text-[var(--second-bg)] ${NameText}`}>
             {Socialicon.iconName}
           </span>

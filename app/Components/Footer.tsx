@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import { useTheme } from "./ThemeContext";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,178 +9,168 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-
-const Socialicons = [
-  { iconPath: "fa-brands fa-facebook-f", 
-    Sociallink: "https://www.linkedin.com/in/arhamkhalid2003/" 
-  },
-  { iconPath: "fa-brands fa-instagram", 
-    Sociallink: "#" 
-  },
-  { iconPath: "fa-brands fa-linkedin-in", 
-    Sociallink: "#" 
-  },
-  { iconPath: "fa-brands fa-github", 
-    Sociallink: "https://github.com/arhamk12" 
-  },
-];
-
 const footerLinks = [
-  {
-    footerName:"Home",
-    href: "/",
-  },
-  {
-    footerName:"Showcase",
-    href: "/showcase",
-  },
-  {
-    footerName:"About",
-    href: "/about",
-  },
-  {
-    footerName:"Services",
-    href: "/services",
-  },
-  {
-    footerName:"Skills",
-    href: "/skill",
-  },
-  {
-    footerName:"Contact",
-    href: "/contact",
-  },
-  {
-    footerName:"Experience",
-    href: "/experience",
-  },
-]
+  { footerName: "Home", href: "/" },
+  { footerName: "Showcase", href: "/showcase" },
+  { footerName: "About", href: "/about" },
+  { footerName: "Services", href: "/services" },
+  { footerName: "Skills", href: "/skill" },
+  { footerName: "Contact", href: "/contact" },
+  { footerName: "Experience", href: "/experience" },
+];
 
 const Footer = () => {
   const { theme } = useTheme();
   const pathname = usePathname();
-const sectionRef = useRef(null)
-useEffect(() => {
-  const ctx = gsap.context(() => {
-    gsap.set(
-      ".footerName",{
-        yPercent: 150,
-    })
+  const sectionRef = useRef(null);
 
-    const tl = gsap.timeline({
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.set(".footerName", {
+        yPercent: 120,
+      });
+
+      const tl = gsap.timeline({
         scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top center",
-        end: "bottom bottom",
-        // markers: true,
-        toggleActions: "play none none none",
-      },
-    })
-    tl.to(
-      ".footerName", {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          end: "bottom bottom",
+          toggleActions: "play none none none",
+        },
+      });
+
+      tl.to(".footerName", {
         yPercent: 0,
-        duration: 1,
-        ease: "power2.out", 
-    });
+        duration: 1.2,
+        ease: "power3.out",
+      });
+    }, sectionRef);
 
-  }, sectionRef)
-
-  return () => ctx.revert();
-
-}, []);
-
-
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <>
-    <footer ref={sectionRef} className="footer w-full h-max flex flex-col items-center relative bg-[var(--second-bg)] text-[var(--second-text-color)]">
-      <div className="hidden  justify-center absolute inset-0 opacity-8">
-        <img src={
-                theme === "dark"
-                  ? "/assets/img/logo_light_theme.png"
-                  : theme === "custom"
-                  ? "/logos/logo-custom.svg"
-                  : "/assets/img/logo_light_theme.png"
-              } alt="footer logo" className="footer-logo logos" />
+    <footer ref={sectionRef} className="footer w-full bg-[var(--second-bg)] text-[var(--second-text-color)] relative overflow-hidden border-t border-[var(--foreground)]/10">
+      
+      {/* Background Watermark Logo */}
+      <div className="absolute inset-0 flex justify-center items-center pointer-events-none opacity-5">
+        <img
+          src={
+            theme === "dark"
+              ? "/assets/img/logo_light_theme.png"
+              : theme === "custom"
+              ? "/logos/logo-custom.svg"
+              : "/assets/img/logo_light_theme.png"
+          }
+          alt="footer watermark"
+          className="w-[400px] md:w-[600px] object-contain"
+        />
       </div>
-      <div className="flex justify-center items-end absolute w-full bottom-22 2xs:bottom-25 lg:bottom-15 5xl:bottom-0 left-0 overflow-hidden">
-        <h3 className="footerName text-[35px] 2xs:text-[40px] lg:text-9xl xl:text-[145px] 8xl:text-[210px] leading-none uppercase font-BebasNeue font-bold bg-linear-to-t from-[var(--second-bg)] 5xl:from-[27%] to-[var(--foreground)] bg-clip-text text-transparent whitespace-nowrap">
-          Muhammad Arham Khalid
-        </h3>
-      </div>
-      <div className="footer-section flex flex-col 2xl:flex-row 2xl:justify-between w-full gap-y-10 2xl:gap-y-0 px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:pb-40 2xl:px-10 2xl:pb-40 5xl:px-25 5xl:py-25 8xl:pt-25 8xl:pb-35 relative z-1">
-        <div className="flex flex-col gap-y-4 w-full items-center 2xl:items-start 2xl:w-max">
-          <div className="footer-img w-[80%] md:w-[100%]">
-            <img
-              src={
-                theme === "dark"
-                  ? "/assets/img/logo_light_theme.png"
-                  : theme === "custom"
-                  ? "/logos/logo-custom.svg"
-                  : "/assets/img/logo_light_theme.png"
-              }
-              alt="portfolio-logo"
-              className="footer-logo logos w-12"
-            />
-            <p className="max-w-full  2xl:max-w-[300px] mt-4 font-Rationale">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ipsa sit obcaecati libero quam et veritatis commodi.</p>
+
+      {/* Main Footer Container */}
+      <div className="max-w-[1700px] mx-auto px-4 py-16 mobile:px-10 md:px-14 lg:px-16 2xl:px-20 5xl:px-25 flex flex-col justify-between relative z-10 gap-y-6 lg:gap-y-16 8xl:gap-y-10">
+        
+        {/* Top Section: Brand Info, Newsletter & Links */}
+        <div className="grid grid-cols-1 2xl:grid-cols-12 gap-12 2xl:gap-8 items-start justify-between">
+          
+          {/* Brand & Socials (Span 4) */}
+          <div className="flex flex-col gap-y-6 2xl:col-span-4">
+            <div className="flex items-center gap-x-3">
+              <img
+                src={
+                  theme === "dark"
+                    ? "/assets/img/logo_light_theme.png"
+                    : theme === "custom"
+                    ? "/logos/logo-custom.svg"
+                    : "/assets/img/logo_light_theme.png"
+                }
+                alt="portfolio-logo"
+                className="w-12 h-12 object-contain"
+              />
+              <span className="font-BebasNeue text-2xl tracking-wider text-[var(--foreground)]">Arham Khalid</span>
+            </div>
+            <p className="text-sm md:text-base font-Rationale text-[var(--second-text-color)]/80 max-w-sm leading-relaxed">
+              Crafting digital experiences with precision, passion, and modern web technologies. Let's build something exceptional together.
+            </p>
+            <div className="pt-2">
+              <ContactSocialLinks style='mt-0' AnchorStyle=' px-3 2xs:px-5 py-3' NameText='hidden' />
+            </div>
           </div>
-          <ContactSocialLinks style='mt-0' AnchorStyle='px-3 2xs:px-5' NameText='hidden'/>
-          {/* <div className="max-w-max h-[34px] flex items-center gap-x-7">
-            {Socialicons.map((Socialicon, i) => (
-                <a
-                href={Socialicon.Sociallink}
-                target="_blank"
-                className="group w-10 h-10 flex justify-center items-center border-2 border-[var(--foreground)] rounded-full hover:bg-[var(--foreground)] hover:-translate-y-[10px] duration-300 ease-in-out"
-                key={i}
-              >
-                <i className={`${Socialicon.iconPath} text-lg text-[var(--foreground)] group-hover:text-[var(--background)] rounded-full`}></i>
-              </a>
-            ))}
-          </div> */}
+
+          {/* Newsletter Box (Span 4) */}
+          <div className="flex flex-col gap-y-4 2xl:col-span-4 bg-[var(--background)]/5 p-6 md:p-8 rounded-2xl border border-[var(--foreground)]/10 backdrop-blur-sm">
+            <h3 className="text-xl md:text-2xl font-bold font-BebasNeue tracking-wide text-[var(--foreground)]">Stay Updated</h3>
+            <p className="text-xs md:text-sm font-Rationale text-[var(--second-text-color)]/70">
+              Subscribe to my newsletter for the latest insights, projects, and tech updates.
+            </p>
+            <form onSubmit={(e) => e.preventDefault()} className="flex flex-col 3xs:flex-row gap-3 mt-2">
+              <input
+                name="email"
+                type="email"
+                placeholder="Enter your email"
+                className="bg-[var(--second-bg)] border border-[var(--foreground)]/20 focus:border-[var(--foreground)] outline-none px-4 py-3 rounded-xl text-sm w-full font-Rationale text-[var(--second-text-color)] transition-colors"
+                required
+              />
+              <button type="submit" className="cursor-pointer px-6 py-3 rounded-xl bg-[var(--foreground)] text-[var(--background)] font-bold text-sm tracking-wide hover:shadow-[0_0_20px_var(--foreground)] transition-all duration-300 whitespace-nowrap">
+                Subscribe
+              </button>
+            </form>
+          </div>
+
+          {/* Quick Links & Support (Span 4) */}
+          <div className="grid grid-cols-2 gap-8 2xl:col-span-4 justify-items-center">
+            {/* Quick Links */}
+            <div className="flex flex-col">
+              <h3 className="font-semibold text-lg md:text-xl border-b-2 border-[var(--foreground)] w-max pb-1 mb-4 font-BebasNeue tracking-wider text-[var(--foreground)]">Quick Links</h3>
+              <ul className="flex flex-col gap-y-2.5 font-Rationale text-sm md:text-base w-max">
+                {footerLinks.map((link, f) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <Link
+                      key={f}
+                      href={link.href}
+                      className={`w-max transition-colors hover:text-[var(--foreground)] ${isActive ? "text-[var(--foreground)] font-semibold underline underline-offset-4" : "text-[var(--second-text-color)]/80"}`}
+                    >
+                      {link.footerName}
+                    </Link>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {/* Support */}
+            <div className="flex flex-col">
+              <h3 className="font-semibold text-lg md:text-xl border-b-2 border-[var(--foreground)] w-max pb-1 mb-4 font-BebasNeue tracking-wider text-[var(--foreground)]">Support</h3>
+              <ul className="flex flex-col gap-y-2.5 font-Rationale text-sm md:text-base">
+                <a className="w-max text-[var(--second-text-color)]/80 hover:text-[var(--foreground)] transition-colors" href="#">Support</a>
+                <a className="w-max text-[var(--second-text-color)]/80 hover:text-[var(--foreground)] transition-colors" href="#">Terms & Condition</a>
+                <a className="w-max text-[var(--second-text-color)]/80 hover:text-[var(--foreground)] transition-colors" href="#">FAQ</a>
+              </ul>
+            </div>
+          </div>
 
         </div>
 
-        <div className="newsletter w-full lg:max-w-full 2xl:w-max flex flex-col gap-y-4 lg:gap-y-0 lg:items-center px-6">
-          <h2 className="w-full text-center text-2xl font-bold">Newsletter</h2>
-          <div className="newsletter-form w-full lg:w-[40%] 2xl:w-full h-max 2xl:h-[60px] flex flex-col gap-y-4 lg:gap-y-0 lg:flex-row justify-center items-center lg:border-b border-[var(--foreground)] mt-4">
-            <input name="email" placeholder="Email" className="outline-none h-full flex items-end py-2 border-b lg:py-0 lg:border-none" type="email" required />
-            <button className="newsletter-btn cursor-pointer lg:text-base px-4 py-2 rounded-xl flex items-center  bg-[var(--foreground)] text-[var(--second-text-color)] font-bold">Subscribe</button>
+        {/* Giant Kinetic Footer Name Typography */}
+        <div className="w-full overflow-hidden pt-8 pb-4">
+          <h3 className="footerName text-[32px] 2xs:text-[40px] sm:text-[65px] md:text-[90px] lg:text-[120px] xl:text-[145px] 8xl:text-[180px] leading-none uppercase font-BebasNeue font-bold bg-gradient-to-t from-[var(--second-bg)] via-[var(--foreground)]/60 to-[var(--foreground)] bg-clip-text text-transparent text-center whitespace-nowrap select-none">
+            Muhammad Arham Khalid
+          </h3>
+        </div>
+
+        {/* Copyright Bar */}
+        <div className="border-t border-[var(--foreground)]/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs md:text-sm font-BebasNeue tracking-widest text-[var(--second-text-color)]/70">
+          <div className="flex items-center gap-x-1 text-center">
+            <span>Portfolio website of</span>
+            <a href="https://github.com/arhamk12" target="_blank" className="font-bold text-[var(--foreground)] hover:underline">Arham Khalid</a>
+          </div>
+          <div>
+            <span>&copy; {new Date().getFullYear()} All Rights Reserved.</span>
           </div>
         </div>
 
-        <div className="footer-list grid grid-cols-2 lg:grid-cols-2 max-w-full lg:max-w-full 2xl:w-[300px] justify-items-center md:justify-items-center gap-y-10 2xl:gap-y-0 gap-x-12 mt-10 2xl:mt-0">
-          <div className="flex flex-col w-max">
-            <h3 className="font-semibold text-xl md:text-2xl lg:text-xl border-b-3 border-[var(--foreground)] w-max mb-3 font-BebasNeue tracking-wider">Quick Links</h3>
-            <ul className="grid 4xs:grid-cols-1 md:grid-cols-2 2xl:grid-cols-1 5xl:grid-cols-1 gap-2 8xl:gap-y-1 md:text-xl lg:text-base font-bold 8xl:text-lg">
-              {footerLinks.map((footerLink , f) => {
-                const isActive = pathname === footerLink.href;
-                return (
-                  <Link key={f} className={`w-max font-Rationale ${isActive ? "text-[var(--foreground)] border-b" : ""}`} href={footerLink.href}>{footerLink.footerName}</Link>
-                );
-              })}
-            </ul>
-          </div>
-          <div className="flex flex-col w-max">
-            <h3 className="font-semibold text-xl md:text-2xl lg:text-xl border-b-3 border-[var(--foreground)] w-max mb-3 font-BebasNeue tracking-wider">Support</h3>
-            <ul className="w-max flex flex-col gap-y-2 md:text-xl lg:text-base 8xl:text-lg font-bold  8xl:gap-y-1">
-              <a className=" w-max font-Rationale" href="#">Support</a>
-              <a className=" w-max font-Rationale" href="#">Terms & Condition</a>
-              <a className=" w-max font-Rationale" href="#">FAQ</a>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div className="copyright w-full flex justify-center text-center 4xs:px-6 pb-6 text-sm 2xs:text-base mobile:text-lg md:text-xl lg:text-lg font-BebasNeue tracking-widest z-1">
-        <span className="copyright-sub flex flex-col">
-          <span className="flex flex-col md:flex-row md:gap-x-1">
-            <span>This is the Portfolio website of </span>
-            <a href="https://github.com/arhamk12" target="_blank" className="font-bold tracking-widest">Arham Khalid</a>
-          </span> 
-          <span>&copy; All Copyrights reserved.</span>
-        </span>
       </div>
     </footer>
-    </>
   );
 };
 

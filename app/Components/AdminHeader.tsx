@@ -189,7 +189,7 @@ useEffect(() => {
               <div className=" w-9 h-9 rounded-full overflow-hidden bg-[var(--second-bg)]">
                 <img src="/assets/img/arham3-removebg-preview.png" alt="profile" className="w-full h-full object-cover object-top" />
               </div>
-              <i className={`fa-solid fa-chevron-down text-xs text-[var(--text-color)] duration-200 ${profileMenuOpen ? "rotate-180" : ""} hidden sm:block`}></i>
+              <i className={`fa-solid fa-chevron-down text-xs text-[var(--text-color)] cursor-pointer duration-200 ${profileMenuOpen ? "rotate-180 cursor-pointer" : "cursor-pointer"} hidden sm:block`}></i>
             </button>
 
             {profileMenuOpen && (
@@ -198,17 +198,17 @@ useEffect(() => {
                   className="fixed inset-0 z-30"
                   onClick={() => setProfileMenuOpen(false)}
                 />
-                <div className="absolute right-0 top-12 bg-[var(--second-bg)] text-[var(--second-text-color)] rounded-xl shadow-lg overflow-hidden w-44 z-40">
+                <div className="absolute right-0 top-12 bg-[var(--second-bg)] text-[var(--second-text-color)] rounded-xl shadow-lg overflow-hidden w-44 z-40 p-1">
                   <Link
                     href="/admin/settings"
                     onClick={() => setProfileMenuOpen(false)}
-                    className="flex items-center gap-2 px-4 py-3 text-sm hover:bg-[var(--background)] duration-150"
+                    className="flex items-center gap-2 px-4 py-3 text-sm rounded-lg hover:bg-[var(--background)] hover:text-[var(--second-bg)] duration-150"
                   >
                     <i className="fa-solid fa-gear text-xs"></i> Settings
                   </Link>
                   <button
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-2 px-4 py-3 text-sm text-red-500 hover:bg-[var(--background)] duration-150"
+                    className="w-full flex items-center gap-2 px-4 py-3 text-sm rounded-lg text-red-500 hover:bg-[var(--background)] hover:cursor-pointer duration-150"
                   >
                     <i className="fa-solid fa-right-from-bracket text-xs"></i> Logout
                   </button>

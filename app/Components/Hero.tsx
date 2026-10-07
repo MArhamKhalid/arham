@@ -67,7 +67,7 @@ const Hero = () => {
                 </a>
                 ))}
             </div> */}
-            <ContactSocialLinks style='mt-0' AnchorStyle='' NameText='hidden'/>
+            <ContactSocialLinks style='mt-0' AnchorStyle=' px-3 2xs:px-5 py-3' IconStyle='' NameText='hidden'/>
 
             <div className="btn-group max-w-[250px] 4xs:max-w-[300px] md:max-w-[410px] 2xl:max-w-[300px] 3xl:max-w-[330px] 4xl:max-w-[360px] 5xl:max-w-[390px] 6xl:max-w-[400px] 7xl:max-w-[410px] 8xl:max-w-[450px] h-max flex flex-row justify-between 2xl:justify-start 2xl:gap-x-8 3xl:gap-x-7 4xl:gap-x-6 5xl:gap-x-4 6xl:gap-x-2 7xl:gap-x-0 7xl:justify-between">
                 {btnItems.map((btnItem, i) => (

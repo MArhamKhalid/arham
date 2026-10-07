@@ -57,10 +57,19 @@ const Skills = () => {
     <>
     <section className="relative Skills w-full h-max 8xl:h-dvh bg-[var(--background)] text-[var(--text-color)] flex flex-col justify-between items-center px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 gap-y-10 8xl:gap-y-0" id="Skills">
         <DotsBackground/>
-      <span className='h-max flex flex-col justify-center items-center z-10'>
+        <div className='h-max flex flex-col justify-center items-center z-10 text-center gap-y-2'>
+          <span className="text-sm md:text-base uppercase tracking-widest text-[var(--foreground)] font-medium font-Rationale">
+            Expertise
+          </span>
+          <h2 className="heading text-5xl 4xs:text-6xl 2xs:text-7xl mobile:text-8xl lg:text-8xl 2xl:text-[100px] 5xl:text-9xl font-bold font-BebasNeue tracking-wide">
+            My Skills
+          </h2>
+          <span className='w-16 h-1 bg-[var(--foreground)] rounded-full mt-2'></span>
+        </div>
+      {/* <span className='h-max flex flex-col justify-center items-center z-10'>
         <h2 className="heading text-5xl 4xs:text-6xl 2xs:text-7xl mobile:text-8xl lg:text-8xl 2xl:text-[100px] 5xl:text-9xl font-bold font-BebasNeue tracking-wide ">Skills</h2>
-        {/* <p className=" text-3xl ">Skills</p> */}
-      </span>
+        {/* <p className=" text-3xl ">Skills</p> 
+      </span> */}
       <h2 className='hidden  capitalize text-6xl absolute font-bold left-0 top-[45%] -rotate-90 border-b-5 border-[var(--foreground)]'>What i Do</h2>
       <div className="w-full h-max 8xl:w-[85%] 8xl:h-[75%] grid grid-cols-1 4xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 justify-items-center content-evenly py-10 2xs:px-0 lg:px-10 xl:px-6 2xl:px-10 xl:bg-[var(--second-bg)] rounded-xl gap-y-10 8xl:gap-y-0 z-10">
         {skillCards.map((skillCard, i) => (
