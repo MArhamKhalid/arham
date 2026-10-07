@@ -42,22 +42,22 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
     <SmoothScroll>
       <ThemeProvider>
         <MaintenanceGate>
-          {/* Preloader ab MaintenanceGate ke andar hai - isliye maintenance check hone tak wait karega */}
-          {!isAdminRoute && <Preloader />}
-          {!isAdminRoute && <BackToTop />}
-          {!isAdminRoute && <Header />}
-          {!isAdminRoute && <AvailabilityBadge />}
+            {/* Preloader ab MaintenanceGate ke andar hai - isliye maintenance check hone tak wait karega */}
+            <Preloader />
+            {!isAdminRoute && <BackToTop />}
+            {!isAdminRoute && <Header />}
+            {!isAdminRoute && <AvailabilityBadge />}
 
-          {showAdminHeader ? (
-            <div className="relative w-full">
-              <AdminHeader />
-              {children}
-            </div>
-          ) : (
-            children
-          )}
+            {showAdminHeader ? (
+              <div className="relative w-full">
+                <AdminHeader />
+                {children}
+              </div>
+            ) : (
+              children
+            )}
 
-          {!isAdminRoute && <Footer />}
+            {!isAdminRoute && <Footer />}
         </MaintenanceGate>
       </ThemeProvider>
     </SmoothScroll>
