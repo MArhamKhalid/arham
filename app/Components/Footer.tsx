@@ -93,7 +93,7 @@ const Footer = () => {
               Crafting digital experiences with precision, passion, and modern web technologies. Let's build something exceptional together.
             </p>
             <div className="pt-2">
-              <ContactSocialLinks style='mt-0' AnchorStyle=' px-3 2xs:px-5 py-3' NameText='hidden' />
+              <ContactSocialLinks style='mt-0' AnchorStyle=' px-3 2xs:px-5 py-3' IconStyle='' NameText='hidden' />
             </div>
           </div>
 
