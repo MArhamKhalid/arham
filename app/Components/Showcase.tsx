@@ -179,9 +179,9 @@ const Showcase = () => {
 
   return (
     <>
-    <section className='relative w-full h-max 8xl:h-[105vh] px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 bg-[var(--background)] text-[var(--second-text-color)] '>
+    <section className='relative w-full h-max 10xl:h-[105vh] px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 bg-[var(--background)] text-[var(--second-text-color)] '>
         <DotsBackground/>
-        <div className='w-full h-full flex flex-col items-center gap-y-15 5xl:gap-y-0 5xl:justify-between relative z-10'>
+        <div className='max-w-7xl mx-auto h-full flex flex-col items-center gap-y-15 5xl:gap-y-10 5xl:justify-between relative z-10'>
             <div className='w-full h-max flex flex-col gap-y-6 '>
                 <div className='w-full h-max flex flex-col xl:flex-row gap-y-6 xl:gap-y-0 xl:justify-between xl:items-center'>
                     <div className='w-full 2xl:max-w-[600px] text-[var(--text-color)] flex flex-col gap-y-2 lg:gap-y-4 2xl:gap-y-2 5xl:gap-y-4'>                
@@ -195,13 +195,13 @@ const Showcase = () => {
                     </div>
                 </div>
             </div>
-            <div className='w-full h-max flex flex-col gap-y-10 5xl:gap-y-0 2xl:h-[70%] xl:justify-between items-center'>
-                <div className='w-full h-[42px] hidden md:flex justify-start gap-x-6'>
+            <div className='w-full h-max flex flex-col gap-y-10  2xl:h-[70%] xl:justify-between items-center'>
+                <div className='w-max h-[38px] lg:w-full lg:h-[42px] hidden md:flex justify-start gap-x-6 overflow-hidden '>
                     {items.map((item , l) => {
                         const isActive = activeCategory === item.itemName;
                         return (
                             <button key={l} onClick={() => handleCategoryChange(item.itemName)}
-                                 className={`w-max px-6 h-full text-lg flex items-center rounded-3xl font-Rationale font-medium tracking-wide border border-[var(--foreground)]
+                                 className={`w-max px-3 lg:px-6 h-full md:text-base lg:text-lg flex items-center rounded-3xl font-Rationale font-medium tracking-wide border border-[var(--foreground)]
                                 ${isActive ? "bg-[var(--foreground)] text-[var(--background)] " : " text-[var(--text-color)] hover:bg-[var(--foreground)] hover:text-[var(--background)] duration-150 ease-in "} `}>
                                 {item.itemName}
                             </button>
@@ -211,14 +211,14 @@ const Showcase = () => {
                 <div className='w-full overflow-hidden'>
                     <div
                         ref={cardsContainerRef}
-                        className='w-full h-max flex flex-col justify-center items-center gap-y-6 md:gap-y-14 lg:flex-row lg:flex-wrap lg:gap-x-6 2xl:gap-x-5 5xl:gap-x-10 8xl:justify-start 8xl:gap-x-26'
+                        className='w-full h-max flex flex-col justify-center items-center gap-y-6 md:gap-y-14 lg:flex-row  lg:gap-x-6 2xl:gap-x-5 5xl:gap-x-10 8xl:justify-between 8xl:gap-x-6'
                     >
                         {paginatedCards.map((showCard, i) => (
                             
                             <a    key={`${page}-${i}`}
                                 href={showCard.projectLink}
                                 target="_blank"
-                                className='w-full h-[230px] 4xs:h-[270px] 2xs:h-[300px] md:h-[450px] lmd:w-[40vw] lmd:h-[38vh] lg:w-[45vw] lg:h-[50vh] 2xl:w-[30vw] 2xl:h-[320px] 5xl:w-[28vw] 5xl:h-[42vh] 8xl:w-[26vw] 8xl:h-[40vh] gap-y-4 md:gap-y-6 xl:gap-y-0 border border-[var(--second-bg)] text-[var(--text-color)] bg-[var(--background)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-90 duration-300 ease-out'
+                                className='w-full h-[230px] 4xs:h-[270px] 2xs:h-[300px] md:h-[450px] lmd:w-[40vw] lmd:h-[38vh] lg:w-[45vw] lg:h-[50vh] 2xl:w-[30vw] 2xl:h-[320px] 5xl:w-[28vw] 5xl:h-[42vh] 8xl:w-full 8xl:h-[35vh] gap-y-4 md:gap-y-6 xl:gap-y-0 border border-[var(--second-bg)] text-[var(--text-color)] bg-[var(--background)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-90 duration-300 ease-out'
                             >
                                 <div className="w-full h-[75%] rounded-2xl">
                                     <img src={showCard.imagePath} alt={showCard.projectName} className='w-full h-full rounded-lg bg-cover'/>
@@ -245,7 +245,7 @@ const Showcase = () => {
                     <button
                         onClick={handlePrev}
                         disabled={page === 0}
-                        className='w-[40px] lg:w-[70px] h-full rounded-full border border-[var(--foreground)] text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200 '
+                        className='w-[40px] lg:w-[70px] h-full rounded-full bg-[var(--foreground)] lg:bg-transparent text-[var(--background)] border border-[var(--foreground)] lg:text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200 '
                     >
                         <i className="text-lg lg:text-2xl fa-solid fa-arrow-left"></i>
                     </button>
@@ -257,7 +257,7 @@ const Showcase = () => {
                     <button
                         onClick={handleNext}
                         disabled={page >= totalPages - 1}
-                        className='w-[40px] lg:w-[70px] h-full rounded-full border border-[var(--foreground)] text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200'
+                        className='w-[40px] lg:w-[70px] h-full rounded-full bg-[var(--foreground)] lg:bg-transparent text-[var(--background)] border border-[var(--foreground)] lg:text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200'
                     >
                         <i className="text-lg lg:text-2xl fa-solid fa-arrow-right"></i>
                     </button>

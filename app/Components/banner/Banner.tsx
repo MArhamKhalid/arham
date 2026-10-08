@@ -48,7 +48,7 @@ const Banner = ({
   const pageName = pathname === "/" ? "Home" : pathname.replace("/", "").toUpperCase();
 
   return (
-    <section className={`banner w-full h-max relative overflow-hidden pt-30 pb-15 3xs:pt-40 2xs:pt-40 sm:pt-55 md:pt-65 md:pb-20  lmd:pt-70 lg:p-0 8xl:pt-50 8xl:pb-30 xl:px-20 2xl:px-24 5xl:px-32 flex flex-col justify-center items-center text-center ${bannerStyle} bg-[var(--background)] text-[var(--text-color)] border-b border-[var(--foreground)]/10`}>
+    <section className={`banner w-full h-max relative overflow-hidden pt-30 pb-15 3xs:pt-40 2xs:pt-40 sm:pt-55 md:pt-65 md:pb-20  lmd:pt-70 lg:pt-50 8xl:pt-50 8xl:pb-30 xl:px-20 2xl:px-24 5xl:px-32 flex flex-col justify-center items-center text-center ${bannerStyle} bg-[var(--background)] text-[var(--text-color)] border-b border-[var(--foreground)]/10`}>
       <DotsBackground />
       <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center gap-y-3 md:gap-y-6">
         

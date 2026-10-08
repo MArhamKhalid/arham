@@ -68,7 +68,7 @@ const Footer = () => {
       </div>
 
       {/* Main Footer Container */}
-      <div className="max-w-[1700px] mx-auto px-4 py-16 mobile:px-10 md:px-14 lg:px-16 2xl:px-20 5xl:px-25 flex flex-col justify-between relative z-10 gap-y-6 lg:gap-y-16 8xl:gap-y-10">
+      <div className="max-w-[1700px] mx-auto px-4 py-16 mobile:px-10 md:px-14 lg:px-16 2xl:px-20 5xl:px-25 flex flex-col justify-between relative z-10 gap-y-6 lg:gap-y-16 5xl:gap-y-6 8xl:gap-y-10">
         
         {/* Top Section: Brand Info, Newsletter & Links */}
         <div className="grid grid-cols-1 2xl:grid-cols-12 gap-12 2xl:gap-8 items-start justify-between">
@@ -98,7 +98,7 @@ const Footer = () => {
           </div>
 
           {/* Newsletter Box (Span 4) */}
-          <div className="flex flex-col gap-y-4 2xl:col-span-4 bg-[var(--background)]/5 p-6 md:p-8 rounded-2xl border border-[var(--foreground)]/10 backdrop-blur-sm">
+          <div className="flex flex-col gap-y-4 2xl:col-span-4 bg-[var(--foreground)]/10 p-6 md:p-8 rounded-2xl border border-[var(--foreground)]/10 backdrop-blur-sm">
             <h3 className="text-xl md:text-2xl font-bold font-BebasNeue tracking-wide text-[var(--foreground)]">Stay Updated</h3>
             <p className="text-xs md:text-sm font-Rationale text-[var(--second-text-color)]/70">
               Subscribe to my newsletter for the latest insights, projects, and tech updates.
@@ -152,8 +152,8 @@ const Footer = () => {
         </div>
 
         {/* Giant Kinetic Footer Name Typography */}
-        <div className="w-full overflow-hidden pt-8 pb-4">
-          <h3 className="footerName text-[32px] 2xs:text-[40px] sm:text-[65px] md:text-[90px] lg:text-[120px] xl:text-[145px] 8xl:text-[180px] leading-none uppercase font-BebasNeue font-bold bg-gradient-to-t from-[var(--second-bg)] via-[var(--foreground)]/60 to-[var(--foreground)] bg-clip-text text-transparent text-center whitespace-nowrap select-none">
+        <div className="w-full overflow-hidden ">
+          <h3 className="footerName text-[32px] 2xs:text-[40px] sm:text-[65px] md:text-[90px] xl:text-[140px] 5xl:text-[165px] 8xl:text-[180px] leading-none uppercase font-BebasNeue font-bold bg-gradient-to-t from-[var(--second-bg)] via-[var(--foreground)]/60 to-[var(--foreground)] bg-clip-text text-transparent text-center whitespace-nowrap select-none">
             Muhammad Arham Khalid
           </h3>
         </div>

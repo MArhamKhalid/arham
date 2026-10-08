@@ -65,9 +65,9 @@ const Contact = () => {
   // };
 
   return (
-    <section className="contact w-full h-max lg:h-dvh flex flex-col justify-center items-center px-6 py-16 md:px-14 lg:px-20 text-[var(--text-color)] bg-[var(--background)] relative" id="contact">
+    <section className="contact w-full h-max  flex flex-col justify-center items-center px-6 py-16 md:px-14 lg:px-20 lg:py-25 text-[var(--text-color)] bg-[var(--background)] relative" id="contact">
       <DotsBackground/>
-      <div className="w-full max-w-7xl mx-auto flex flex-col gap-y-12 z-1">
+      <div className="w-full max-w-7xl mx-auto flex flex-col gap-y-6 z-1">
         
         {/* Section Heading */}
         <div className="flex flex-col items-start">

@@ -17,7 +17,7 @@ const InnerPage = () => {
       <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col 2xl:flex-row justify-between items-center gap-12 2xl:gap-16">
         
         {/* Left Side */}
-        <div className="group w-full 2xl:w-[45%] flex flex-col items-start text-left gap-y-3 md:gap-y-6 bg-[var(--second-bg)]/10 p-6 rounded-3xl border border-[var(--foreground)]/15 shadow-2xl md:backdrop-blur-md">
+        <div className="group w-full 2xl:w-[45%] flex flex-col items-start text-left gap-y-3 md:gap-y-6  bg-[var(--second-bg)]/10 p-6 rounded-3xl border border-[var(--foreground)]/15 shadow-2xl md:backdrop-blur-md">
           
           <span className="px-4 py-1.5 rounded-full text-xs md:text-sm font-medium border border-[var(--foreground)]/30 bg-[var(--background)]/40 md:backdrop-blur-md text-[var(--foreground)] tracking-wider uppercase font-Rationale shadow-sm group-hover:bg-[var(--foreground)] group-hover:text-[var(--second-bg)] cursor-pointer transition-all duration-200">
             Get in Touch
@@ -37,7 +37,7 @@ const InnerPage = () => {
           <div className="w-20 h-1 bg-[var(--foreground)] rounded-full my-2"></div>
 
           {/* Quick Info Cards */}
-          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 6xl:mt-22.5">
             
             {/* Location Card */}
             <div className="flex items-center gap-x-3.5 p-4 rounded-2xl bg-[var(--second-bg)]/50 border border-[var(--foreground)]/10 md:backdrop-blur-sm">
@@ -76,7 +76,7 @@ const InnerPage = () => {
               NameText='hidden'
             />
 
-            <a href="mailto:contact@example.com" className="hidden w-9 h-9 rounded-xl text-[var(--foreground)] border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 2xs:flex items-center justify-center hover:bg-[var(--foreground)] transition-all hover:-translate-y-2 hover:scale-[1.03] duration-300">
+            <a href="mailto:contact@example.com" className="hidden w-9 h-9 rounded-xl text-[var(--foreground)] border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 xs:flex items-center justify-center hover:bg-[var(--foreground)] transition-all hover:-translate-y-2 hover:scale-[1.03] duration-300">
               <i className="fa-solid fa-envelope text-sm"></i>
             </a>
           </div>
@@ -84,7 +84,7 @@ const InnerPage = () => {
         </div>
 
         {/* Right Side Form Wrapper */}
-        <div className="w-full 2xl:w-[50%] bg-[var(--second-bg)]/10 p-2 rounded-3xl border border-[var(--foreground)]/15 shadow-2xl md:backdrop-blur-md">
+        <div className="w-full 2xl:w-[50%] bg-[var(--second-bg)]/10 rounded-3xl border border-[var(--foreground)]/15 shadow-2xl md:backdrop-blur-md">
           <Form />
         </div>
 

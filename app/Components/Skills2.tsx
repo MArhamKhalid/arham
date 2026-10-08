@@ -71,30 +71,30 @@ const Skills = () => {
         {/* <p className=" text-3xl ">Skills</p> 
       </span> */}
       <h2 className='hidden  capitalize text-6xl absolute font-bold left-0 top-[45%] -rotate-90 border-b-5 border-[var(--foreground)]'>What i Do</h2>
-      <div className="w-full h-max 8xl:w-[85%] 8xl:h-[75%] grid grid-cols-1 4xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 justify-items-center content-evenly py-10 2xs:px-0 lg:px-10 xl:px-6 2xl:px-10 xl:bg-[var(--second-bg)] rounded-xl gap-y-10 8xl:gap-y-0 z-10">
+      <div className="w-full h-max 8xl:w-[85%] 8xl:h-[75%] grid grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 justify-items-center content-evenly 2xs:py-5 2xs:px-2 lg:px-10 xl:px-6 2xl:px-10 bg-[var(--foreground)]/20 rounded-xl gap-y-10 8xl:gap-y-0 z-10">
         {skillCards.map((skillCard, i) => (
-        <div className='group w-[200px] h-[200px] 4xs:w-[120px] 4xs:h-[130px] 2xs:w-[140px] 2xs:h-[150px] xs:w-[160px] xs:h-[180px] xl:h-[160px] 8xl:w-[18vh] 8xl:h-[18vh] border-[1px] border-[var(--background)] bg-[var(--second-bg)] xl:bg-transparent px-2 py-6 rounded-xl xl:hover:scale-110 2xl:hover:scale-120 duration-300 ease-out' key={i}>
-            <div className='flex flex-col 4xs:justify-between xl:justify-evenly items-center h-full gap-y-2'>
+        <div className='group w-[75px] h-[75px] 2xs:w-[90px] 2xs:h-[90px] xs:w-[100px] xs:h-[100px] md:w-[150px] md:h-[160px] xl:h-[160px] 8xl:w-[18vh] 8xl:h-[18vh] border-[1px] border-[var(--foreground)]/40 bg-[var(--second-bg)]/30 xl:bg-transparent p-1 md:px-2 md:py-6 rounded-full md:rounded-xl xl:hover:scale-110 2xl:hover:scale-120 duration-300 ease-out' key={i}>
+            <div className='flex flex-col justify-center md:justify-between xl:justify-evenly items-center h-full gap-y-2'>
                 <div className='w-[75%] h-auto flex items-center '>
                     <img src={skillCard.imagePath} alt={skillCard.imagePath} className={` w-full ${
                     i === 0
-                    ? "px-4"
+                    ? "px-2 md:px-4"
                     : i === 1
-                    ? "px-4"
+                    ? "px-2 md:px-4"
                     : i === 2
-                    ? "px-3"
+                    ? "px-2 md:px-3"
                     : i === 3
                     ? "px"
                     : i === 4
-                    ? "px-3"
+                    ? "md:px-3"
                     : i === 5
                     ? "xl:px-2"
                     : i === 7
-                    ? "px-4.5"
-                    : "px-3"
+                    ? "px-1 md:px-4.5"
+                    : "md:px-3"
                     }`}/>
                 </div>
-                <span className='text-lg 4xs:text-xl 2xs:text-2xl xs:text-3xl sm:text-2xl md:text-2xl xl:text-lg 2xl:text-xl 5xl:text-2xl text-[var(--second-text-color)] h-auto xl:opacity-0 xl:translate-y-5 xl:group-hover:opacity-100 xl:group-hover:translate-y-0 duration-300 ease-in-out font-Rationale'>{skillCard.imageName}</span>
+                <span className='hidden md:block text-lg 4xs:text-xl 2xs:text-2xl xs:text-3xl sm:text-2xl md:text-2xl xl:text-lg 2xl:text-xl 5xl:text-2xl text-[var(--second-text-color)] h-auto xl:opacity-0 xl:translate-y-5 xl:group-hover:opacity-100 xl:group-hover:translate-y-0 duration-300 ease-in-out font-Rationale'>{skillCard.imageName}</span>
             </div>
         </div>
         ))}

@@ -1,7 +1,14 @@
 "use client";
 
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Grid, Pagination, Autoplay } from 'swiper/modules';
+
+// Import Swiper styles including Grid & Pagination
+import 'swiper/css';
+import 'swiper/css/grid';
+import 'swiper/css/pagination';
 
 type ServiceCard = {
   id: number;
@@ -12,53 +19,165 @@ type ServiceCard = {
 
 const Services = () => {
   const [servicecards, setServicecards] = useState<ServiceCard[]>([]);
+  const [projectCount, setProjectCount] = useState(0); // ← naya
 
   useEffect(() => {
     fetchServices();
+    fetchProjectCount();
   }, []);
 
   const fetchServices = async () => {
-    const res = await fetch("/api/services");
-    const data = await res.json();
-    const published = data.filter((s: any) => s.status === "Published");
-    setServicecards(published);
+    try {
+      const res = await fetch("/api/services");
+      const data = await res.json();
+      const published = data.filter((s: any) => s.status === "Published");
+      setServicecards(published);
+    } catch (error) {
+      console.error("Failed to fetch services", error);
+    }
   };
+
+const fetchProjectCount = async () => {
+  try {
+    const res = await fetch("/api/projects");
+    const data = await res.json();
+    const published = data.filter((p: any) => p.status === "Published");
+    setProjectCount(published.length);
+  } catch (error) {
+    console.error("Failed to fetch project count", error);
+  }
+};
 
   return (
     <>
-    <section className='w-full h-max 8xl:h-[79vh] px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 7xl:py-25 bg-[var(--second-bg)] text-[var(--second-text-color)]'>
-      <div className='w-full h-full flex flex-col items-center'>
-          <div className='w-full h-full flex flex-col 2xl:flex-row 2xl:justify-between gap-y-10 2xl:gap-y-0 items-start text-[var(--text-color)]'>
-            <div className='w-full xl:w-[90%] 2xl:w-[32%] h-max xl:h-full 2xl:h-[510px] 8xl:h-full flex flex-col xl:justify-between items-start gap-y-8'>
-              <div className='w-full flex flex-col gap-y-2 lg:gap-y-4 2xl:gap-y-2 5xl:gap-y-4'>
-                <span className="heading text-lg 4xs:text-xl md:text-2xl lg:text-3xl xl:text-2xl capitalize text-[var(--foreground)] font-medium">WHAT I OFFER</span>
-                <h2 className="heading text-4xl 4xs:text-5xl 3xs:text-6xl xs:text-7xl mobile:text-6xl md:text-8xl lg:text-9xl xl:text-7xl 2xl:text-[90px] 5xl:text-7xl 8xl:text-8xl font-bold text-[var(--second-text-color)] capitalize text-left font-BebasNeue tracking-wide">Services</h2>
-                <p className="heading text-sm 4xs:text-base mobile:text-lg md:text-xl lg:text-2xl xl:text-xl 2xl:text-base 5xl:text-xl text-[var(--background)] max-w-full mobile:max-w-[450px] md:max-w-[650px] lg:max-w-full 2xl:max-w-[530px] 2xl:leading-[20px] 5xl:leading-[28px] font-Rationale text-[var(--second-text-color)]">I provide modern web solutions with clean code, beautiful design and a focus on performance. Whether it's a website, UI/UX or custom project, I'm here to help bring your ideas to life.</p>
-                <span className='w-[80px] h-[4px] bg-[var(--background)] mt-2 font-Rationale 2xl:leading-[20px] 5xl:leading-[28px]'></span>
-              </div>
-              <Link href="/services" className='btn text-sm 4xs:text-base md:text-lg lg:text-lg 2xl:text-base 8xl:text-lg h-[35px] 4xs:h-[40px] 2xs:h-[45px] md:h-[50px] lg:h-[50px] 2xl:h-[38px] 5xl:h-[50px] px-8 4xs:px-6 md:px-15 2xl:px-6 8xl:px-15 rounded-xl 2xl:rounded-lg 8xl:rounded-xl flex justify-center items-center hover:scale-110 duration-200 ease-in bg-[var(--foreground)] hover:shadow-[0_0_30px_var(--foreground)]'>Services</Link>
+      <section className='w-full h-max py-16 px-4 mobile:px-10 md:px-14 lg:px-12 xl:px-20 2xl:px-24 bg-[var(--second-bg)] text-[var(--second-text-color)] overflow-hidden'>
+        <div className='w-full max-w-7xl 2xl:h-[540px] mx-auto flex flex-col 2xl:flex-row justify-between items-center 2xl:items-start gap-12 2xl:gap-16'>
+          
+          {/* Left Side: Title, Description & Highlights */}
+          <div className='w-full 2xl:w-[35%] lg:h-full flex flex-col justify-between items-start gap-y-6'>
+            <div className='w-full flex flex-col gap-y-3'>
+              <span className="text-lg md:text-xl capitalize text-[var(--foreground)] font-medium font-Rationale">
+                WHAT I OFFER
+              </span>
+              <h2 className="text-6xl md:text-8xl font-bold text-[var(--second-text-color)] uppercase font-BebasNeue tracking-wide leading-none">
+                Services
+              </h2>
+              <p className="text-sm sm:text-base md:text-lg text-[var(--second-text-color)]/85 font-Rationale leading-relaxed max-w-xl">
+                I provide modern web solutions with clean code, beautiful design and a focus on performance. Whether it's a website, UI/UX or custom project, I'm here to help bring your ideas to life.
+              </p>
+              <div className='w-20 h-1 bg-[var(--foreground)] rounded-full mt-2'></div>
             </div>
-            <div className='w-full h-max 2xl:w-[65%] 2xl:h-full rounded-xl flex justify-between text-[var(--second-text-color)]'>
-              <div className='w-full h-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-6 justify-items-center 2xl:gap-y-5 2xl:p-1 5xl:p-0'>
-                {servicecards.map((servicecard) => (
-                <span className='w-full h-max md:h-[320px] md:w-[300px] lg:h-[300px] lg:w-[280px] 2xl:h-[240px] 2xl:w-[240px] 6xl:h-[100%] 6xl:w-[95%] 7xl:h-[26vh] 7xl:w-[240px] 8xl:h-[100%] 8xl:w-[18vw] border border-[var(--background)] rounded-lg flex flex-col gap-y-4 7xl:gap-y-0 md:justify-between px-4 py-6 md:px-5 2xl:px-3 2xl:py-3 5xl:px-4 5xl:py-6 lg:hover:scale-110 2xl:hover:scale-105 duration-300 ease-out' key={servicecard.id}>
-                    <div className='w-[65px] h-[65px] 2xl:w-[45px] 2xl:h-[45px] 5xl:w-[65px] 5xl:h-[65px] bg-[var(--foreground)] flex justify-center items-center rounded-full'>
-                        <i className={`${servicecard.cardIcon} text-2xl 2xl:text-xl 5xl:text-2xl`}></i>
-                    </div>
-                    <div className='w-full h-max flex flex-col justify-start gap-y-1 md:gap-y-2 5xl:gap-y-4 8xl:gap-y-3'>
-                      <h2 className='w-max md:w-full 2xl:w-max text-lg 4xs:text-xl 2xs:text-2xl mobile:text-4xl lg:text-2xl text-[var(--background)] md:text-wrap font-BebasNeue'>{servicecard.cardName}</h2>
-                      <h4 className='capitalize text-sm 3xs:text-base mobile:text-lg lg:text-base 2xl:text-sm 5xl:text-base leading-[22px] 8xl:leading-[16px] font-Rationale'>{servicecard.cardDescription}</h4>
-                      <i className="fa-solid fa-arrow-right text-base 4xs:text-lg 3xs:text-2xl 2xl:text-xl 5xl:text-2xl mt-3 md:mt-0"></i>
-                    </div>
-                </span>
-                ))}
-              </div>
-            </div>
-          </div>
-      </div>
-    </section>
-    </>
-  )
-}
 
-export default Services
+            {/* Added Modern Highlights / Stats to fill the middle space */}
+            <div className='w-full grid grid-cols-2 gap-4 py-4 border-y border-[var(--background)]/10'>
+              <div className='flex flex-col'>
+                <span className='text-2xl sm:text-3xl font-bold font-BebasNeue text-[var(--foreground)]'>{projectCount}+</span>
+                <span className='text-xs sm:text-sm font-Rationale text-[var(--second-text-color)]/70'>Projects Completed</span>
+              </div>
+              <div className='flex flex-col'>
+                <span className='text-2xl sm:text-3xl font-bold font-BebasNeue text-[var(--foreground)]'>90%</span>
+                <span className='text-xs sm:text-sm font-Rationale text-[var(--second-text-color)]/70'>Client Satisfaction</span>
+              </div>
+            </div>
+
+            <Link 
+              href="/services" 
+              className='text-sm sm:text-base h-12 px-8 rounded-xl flex justify-center items-center hover:scale-105 transition-all duration-200 ease-in-out bg-[var(--foreground)] text-[var(--background)] font-semibold hover:shadow-[0_0_30px_var(--foreground)]'
+            >
+              All Services
+            </Link>
+          </div>
+
+          {/* Right Side: Grid Slider */}
+          <div className='w-full 2xl:w-[62%] 3xl:h-full relative'>
+            <Swiper
+              modules={[Grid, Pagination, Autoplay]}
+              spaceBetween={20}
+              slidesPerView={1}
+              grid={{
+                rows: 1,
+                fill: 'row',
+              }}
+              pagination={{
+                clickable: true,
+                el: '.custom-swiper-pagination',
+              }}
+              autoplay={{
+                delay: 4000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+              breakpoints={{
+                // Tablet (md): 2 columns, 1 row
+                768: {
+                  slidesPerView: 2,
+                  grid: {
+                    rows: 1,
+                    fill: 'row',
+                  },
+                },
+                1152: {
+                  slidesPerView: 3,
+                  grid: {
+                    rows: 1,
+                    fill: 'row',
+                  },
+                },
+                1280: {
+                  slidesPerView: 1,
+                  grid: {
+                    rows: 2,
+                    fill: 'row',
+                  },
+                },
+                1360: {
+                  slidesPerView: 2,
+                  grid: {
+                    rows: 2,
+                    fill: 'row',
+                  },
+                },
+                // Large screens (lg and above): 2 columns, 2 rows (4 cards total per view)
+              }}
+              className="w-full pb-6"
+            >
+              {servicecards.map((servicecard) => (
+                <SwiperSlide key={servicecard.id} className="h-auto mt-2 lg:mt-0">
+                  <div className='w-full h-full min-h-[260px] flex flex-col justify-between p-6 border border-[var(--foreground)]/50 rounded-2xl bg-[var(--background)]/5 hover:border-[var(--foreground)]/50 transition-all duration-300 group'>
+                    
+                    {/* Top Icon */}
+                    <div className='w-12 h-12 bg-[var(--foreground)] text-[var(--background)] flex justify-center items-center rounded-xl group-hover:scale-110 transition-transform duration-300'>
+                      <i className={`${servicecard.cardIcon} text-xl`}></i>
+                    </div>
+
+                    {/* Content */}
+                    <div className='w-full flex flex-col gap-y-2 mt-4'>
+                      <h3 className='text-2xl font-BebasNeue text-[var(--foreground)] tracking-wide'>
+                        {servicecard.cardName}
+                      </h3>
+                      <p className='text-sm font-Rationale text-[var(--second-text-color)]/80 line-clamp-2 leading-relaxed'>
+                        {servicecard.cardDescription}
+                      </p>
+                    </div>
+
+                    {/* Bottom Arrow */}
+                    <div className='pt-3 flex items-center text-[var(--foreground)]'>
+                      <i className="fa-solid fa-arrow-right text-lg group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </div>
+
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+
+            {/* Custom Pagination container */}
+            <div className="custom-swiper-pagination relative flex justify-center items-center gap-2 mt-6 z-10"></div>
+          </div>
+
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default Services;

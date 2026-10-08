@@ -104,7 +104,7 @@ const Showcase = () => {
                             key={showCard.id}
                             href={showCard.projectLink || "#"}
                             target="_blank"
-                            className='w-full aspect-[4/5] sm:aspect-[16/11] gap-y-4 md:gap-y-6 border border-[var(--background)] text-[var(--second-text-color)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-95 duration-300 ease-out'
+                            className='w-full  sm:aspect-[16/11] gap-y-4 md:gap-y-6 border border-[var(--background)] text-[var(--second-text-color)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-95 duration-300 ease-out'
                         >
                             <div className="w-full h-[75%] rounded-2xl overflow-hidden">
                                 <img src={showCard.imagePath} alt={showCard.projectName} className='w-full h-full rounded-lg'/>

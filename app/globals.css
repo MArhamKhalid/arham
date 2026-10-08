@@ -249,3 +249,19 @@ body {
         transform: scale(1);
     }
 }
+
+        .custom-swiper-pagination .swiper-pagination-bullet {
+          width: 10px;
+          height: 10px;
+          background: var(--second-text-color);
+          opacity: 0.3;
+          border-radius: 50%;
+          transition: all 0.3s ease;
+          cursor: pointer;
+        }
+        .custom-swiper-pagination .swiper-pagination-bullet-active {
+          opacity: 1;
+          background: var(--foreground);
+          width: 24px;
+          border-radius: 6px;
+        }
