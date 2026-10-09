@@ -194,7 +194,7 @@ export default function HeroSection({
       </div>
 
       {/* Main Centered Column Layout */}
-      <div className="flex flex-col items-center text-center gap-12 lg:gap-16 relative z-10 max-w-4xl 8xl:max-w-7xl mx-auto">
+      <div className="flex flex-col items-center text-center gap-12 lg:gap-16 relative z-10 max-w-4xl 8xl:max-w-[1600px] mx-auto">
         {/* Top Section: Heading, Intro & Counters */}
         <div className="w-full flex flex-col items-center text-center gap-y-6 md:gap-y-8">
           <h1 className="text-3xl 4xs:text-4xl 2xs:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-[90px] font-bold font-NeveraRegular uppercase tracking-wide leading-[0.95] text-[var(--second-text-color)]">
@@ -288,7 +288,7 @@ export default function HeroSection({
         </div>
 
         {/* Bottom Section: Circle Sync Visual & Genre DNA (Placed Below & Centered) */}
-        <div className="w-full max-w-xl flex flex-col 8xl:max-w-[1600px] 8xl:flex-row items-center gap-y-10 6xl:gap-x-10 pt-4">
+        <div className="w-full max-w-xl flex flex-col 6xl:max-w-6xl 6xl:flex-row items-center gap-y-10 6xl:gap-x-18 pt-4">
           <div
             ref={circleContainerRef}
             className="w-full aspect-square max-w-[270px] 4xs:max-w-[310px] sm:max-w-[350px] md:max-w-[380px] mx-auto relative flex items-center justify-center p-6 border border-[var(--foreground)]/20 rounded-full bg-[var(--second-bg)]/50 backdrop-blur-md cursor-pointer transition-colors duration-300 hover:border-[var(--foreground)]/40 group"

@@ -39,7 +39,7 @@ export default function GameModal({ selectedGame, closeModal, modalRef }: ModalP
           <span className="text-[10px] 4xs:text-xs text-[var(--foreground)] uppercase tracking-widest font-bold">
             Steam App ID: #{selectedGame.appid}
           </span>
-          <h3 className="text-xl 4xs:text-2xl md:text-3xl font-bold font-NeveraRegular">
+          <h3 className="text-xl 4xs:text-2xl md:text-3xl font-bold font-NeveraRegular text-[var(--text-color)]">
             {selectedGame.name}
           </h3>
         </div>

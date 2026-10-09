@@ -70,7 +70,7 @@ const withExtras = (games: SteamGame[]) => {
 /** Snapshot taken from the public profile, used only if Steam can't be reached. */
 const SNAPSHOT: SteamData = {
   persona: "POOl",
-  avatar: "https://avatars.fastly.steamstatic.com/ec015843a7640f1ff0abcf3ed5ceed14b6f472a7_full.jpg",
+  avatar: "https://shared.akamai.steamstatic.com/community_assets/images/items/3099120/f0d9a3c4f80bc9eff2818098510dca0b7ec2a4bb.gif",
   status: "offline",
   memberSince: "December 4, 2019",
   memberYear: 2019,
