@@ -32,8 +32,8 @@ export const site = {
 export const playedGames: { appid: number; name: string; hours?: number }[] = [];
 
 export const steamProfile = {
-  vanity: "iamthepool",
-  url: "https://steamcommunity.com/id/iamthepool/",
+  vanity: "IamTommyVercetti",
+  url: "https://steamcommunity.com/id/IamTommyVercetti/",
 } as const;
 
 export const nav = [
