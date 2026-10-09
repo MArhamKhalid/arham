@@ -68,7 +68,7 @@ const Footer = () => {
       </div>
 
       {/* Main Footer Container */}
-      <div className="max-w-[1700px] mx-auto px-4 py-16 mobile:px-10 md:px-14 lg:px-16 2xl:px-20 5xl:px-25 flex flex-col justify-between relative z-10 gap-y-6 lg:gap-y-16 5xl:gap-y-6 8xl:gap-y-10">
+      <div className="max-w-[1700px] 9xl:max-w-[1600px] 9xl:px-0 mx-auto px-4 py-16 mobile:px-10 md:px-14 lg:px-16 2xl:px-20 5xl:px-25 flex flex-col justify-between relative z-10 gap-y-6 lg:gap-y-16 5xl:gap-y-6 8xl:gap-y-10">
         
         {/* Top Section: Brand Info, Newsletter & Links */}
         <div className="grid grid-cols-1 2xl:grid-cols-12 gap-12 2xl:gap-8 items-start justify-between">

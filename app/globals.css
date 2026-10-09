@@ -18,20 +18,38 @@
     --breakpoint-6xl: 1600px;
     --breakpoint-7xl: 1750px;
     --breakpoint-8xl: 1920px;
+    --breakpoint-9xl: 2048px;
+    --breakpoint-2K: 2560px;
+    --breakpoint-11xl: 2880px;
+    --breakpoint-12xl: 3200px;
+    --breakpoint-4k: 3840px;
 }
 
 :root {
-  --background: #F8F5EF;
-  /* --second-bg: #292313; */
-  --second-bg: #e1d7c4;
-  --foreground: #5A8FC9;
-  --second-text-color: #333332;
-  --text-color: #2B2620;
-  --banner-bg: #F8F5EF;
-  --banner-second-bg: #292313;
-  --banner-third-bg: #946928;
-  --banner-forth-bg: #DED6C7;
-  --font-NeveraRegular: 'NeveraRegular',
+  /* --background: #F4F7FC;
+  --second-bg: #E5EAF5;
+  --foreground: #635BEE;
+  --second-text-color: #17233F;
+  --text-color: #29364D;
+  --banner-bg: #EEF2FF;
+  --banner-second-bg: #17233F;
+  --banner-third-bg: #635BEE;
+  --banner-forth-bg: #DDE4F3; */
+  
+  /* Main backgrounds */
+  --background: #F5F8F4;
+  --second-bg: #E7F0E6;
+
+  /* Accent and text */
+  --foreground: #5eb87f;
+  --second-text-color: #172B22;
+  --text-color: #34483B;
+
+  /* Banner colors */
+  --banner-bg: #EFF6ED;
+  --banner-second-bg: #DCEBDD;
+  --banner-third-bg: #16804A;
+  --banner-forth-bg: #B9E4C9;
 }
 @font-face {
     font-family: 'NeveraRegular';
@@ -46,6 +64,15 @@
     src: url('/assets/fonts/Rationale-Regular.ttf') format('truetype');
 }
 
+/* @media (prefers-color-scheme: dark) {
+  :root {
+    --background: #969287;
+    --second: rgb(248, 248, 248);
+    --foreground:  #946928;
+    --second-text-color: #292313;
+    --text-color: #DED6C7;
+  }
+} */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -58,15 +85,6 @@
   --font-NeveraRegular: 'NeveraRegular';
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #969287;
-    --second: rgb(248, 248, 248);
-    --foreground:  #946928;
-    --second-text-color: #292313;
-    --text-color: #DED6C7;
-  }
-} */
  [data-theme="dark"] {
     --background: #292313;
     --second-bg: #E8DFC8;

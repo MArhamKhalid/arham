@@ -32,6 +32,10 @@ const navLinks = [
     href: "/services",
   },
   {
+    navName:"Gaming",
+    href: "/gaming",
+  },
+  {
     navName:"Contact",
     href: "/contact",
   },
@@ -158,13 +162,13 @@ useEffect(() => {
       </div>
 
       {/* /////////////////////////////////////////// DESKTOP //////////////////////////////////////////////////// */}
-      <header className="header absolute h-max top-2 z-20 mt-3 md:mt-5 w-full lg:mt-0 flex justify-center -translate-y-50">
+      <header className="header absolute h-max top-2 z-20 mt-3 md:mt-5 w-full  lg:mt-0 flex justify-center -translate-y-50">
         
-        <nav className="navbar w-[96%] lg:w-full h-[60px] 2xs:h-[80px] md:h-[100px] lg:h-[120px] 2xl:h-[100px] 4xl:h-[120px] rounded-[50px] shadow-[0_0_10px_var(--foreground)] bg-[var(--background)]/85 md:rounded-[60px] lg:rounded-0 lg:shadow-none lg:bg-transparent flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-14 lg:mt-0 lg:px-10 xl:px-15 2xl:px-10 5xl:px-25 8xl:px-32">
-          <div className="w-max h-[50px] 4xs:h-[60px] 3xs:h-[65px] mobile:h-[90px] lg:w-[120px] 2xl:h-[90px] 5xl:h-[120px]">
+        <nav className="navbar w-[96%] lg:w-full 9xl:max-w-[1600px] h-[60px] 2xs:h-[80px] md:h-[100px] lg:h-[120px] 2xl:h-[100px] 4xl:h-[120px] 9xl:h-[140px] rounded-[50px] shadow-[0_0_10px_var(--foreground)] bg-[var(--background)]/85 md:rounded-[60px] lg:rounded-0 lg:shadow-none lg:bg-transparent flex justify-between items-center px-6 py-4 mobile:px-12 mobile:mt-2 md:px-14 lg:mt-0 lg:px-10 xl:px-15 2xl:px-10 5xl:px-25 8xl:px-32 9xl:px-0">
+          <div className="w-max h-[50px] 4xs:h-[60px] 3xs:h-[65px] mobile:h-[90px] lg:w-[120px] 2xl:h-[90px] 5xl:h-[120px]  ">
             <Link href="/" className="logo flex justify-start items-center w-full h-full">
               <img
-                className="logos object-contain w-full h-full py-2  lg:px-4 main"
+                className="logos object-contain w-full h-full py-2 9xl:p-0 lg:px-4 main"
                 src={
                   theme === "dark"
                     ? "/assets/img/logo_dark_theme.png"
@@ -176,14 +180,14 @@ useEffect(() => {
           </div>
           <button onClick={openSidebar} className="w-max text-xl 2xs:text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-bars-staggered rotate-180"></i></button>
           <div className="hidden lg:flex justify-end w-max h-max relative ">
-            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 2xl:gap-x-10 4xl:gap-x-12 5xl:gap-x-15 flex justify-between items-center px-8.5 py-6 2xl:py-3.5 3xl:py-4.5 4xl:py-5 5xl:py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)] lg:bg-[var(--background)]" >
+            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 2xl:gap-x-10 4xl:gap-x-12 5xl:gap-x-15 9xl:gap-x-18 flex justify-between items-center px-8.5 py-6 2xl:py-3.5 3xl:py-4.5 4xl:py-5 5xl:py-6 9xl:py-8 rounded-[50px] shadow-[0_0_30px_var(--foreground)] lg:bg-[var(--background)]" >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
                   <Link
                     href={navLink.href}
                     key={i}
-                    className={` outline-none font-medium lg:text-sm xl:text-base 2xl:text-base 5xl:text-base font-NeveraRegular relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
+                    className={` outline-none font-medium lg:text-sm xl:text-base 2xl:text-base 5xl:text-base 9xl:text-lg font-NeveraRegular relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
                       ${isActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "} ${
                         i === 2 
                         ? "hidden" 

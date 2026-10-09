@@ -146,12 +146,12 @@ const Showcase = () => {
 
   return (
     <>
-    <section className='relative w-full h-max 10xl:h-[105vh] px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 bg-[var(--background)] text-[var(--second-text-color)] '>
-        <DotsBackground/>
-        <div className='w-full h-full flex flex-col items-center gap-y-15 5xl:gap-y-10 5xl:justify-between relative z-10'>
-            <div className='w-full h-max flex flex-col gap-y-6 '>
+    <section className='relative w-full h-max 10xl:h-[105vh] px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 bg-[var(--background)] text-[var(--second-text-color)] flex justify-center'>
+      <DotsBackground/>
+      <div className='w-full 9xl:max-w-[1600px] h-full flex flex-col items-center gap-y-15 5xl:gap-y-10 5xl:justify-between relative z-10'>
+        <div className='w-full h-max flex flex-col gap-y-6 '>
                 <div className='w-full h-max flex flex-col xl:flex-row gap-y-6 xl:gap-y-0 xl:justify-between xl:items-center'>
-                    <div className='w-full 2xl:max-w-[600px] text-[var(--text-color)] flex flex-col gap-y-2 lg:gap-y-3 2xl:gap-y-2 5xl:gap-y-3'>               
+                    <div className='w-full 2xl:max-w-[600px] text-[var(--text-color)] flex flex-col gap-y-2 lg:gap-y-3 2xl:gap-y-2 5xl:gap-y-0'>               
                         <span className="text-xs 4xs:text-sm md:text-base capitalize text-[var(--foreground)] font-medium font-Rationale">my portfolio</span>
                         
                         <h2 className="heading text-3xl 4xs:text-4xl 2xs:text-5xl mobile:text-6xl md:text-7xl lg:text-7xl  2xl:text-[63px] 4xl:text-[70px] 5xl:text-[65px] 6xl:text-[63px] 8xl:text-[87px] font-bold text-[var(--text-color)] font-NeveraRegular tracking-wide leading-tight">
@@ -199,7 +199,7 @@ const Showcase = () => {
                     ) : (
                     <div
                         ref={cardsContainerRef}
-                        className='w-full h-max flex flex-col justify-center items-center gap-y-6 md:gap-y-14 lg:flex-row lg:gap-x-6 2xl:gap-x-5 5xl:gap-x-10 8xl:justify-between 8xl:gap-x-6'
+                        className='w-full h-max flex flex-col justify-center items-center gap-y-6 md:gap-y-14 lg:flex-row lg:gap-x-6 2xl:gap-x-5 5xl:gap-x-10 8xl:justify-between 8xl:gap-x-6 lg:p-6'
                     >
                         {paginatedCards.map((showCard) => {
                             const hasLink = !!showCard.projectLink;
@@ -209,7 +209,7 @@ const Showcase = () => {
                                 href={showCard.projectLink ?? undefined}
                                 target={hasLink ? "_blank" : undefined}
                                 rel={hasLink ? "noopener noreferrer" : undefined}
-                                className={`w-full h-[230px] 4xs:h-[270px] 2xs:h-[300px] md:h-[450px] lmd:w-[40vw] lmd:h-[38vh] lg:w-[45vw] lg:h-[50vh] 2xl:w-[30vw] 2xl:h-[320px] 5xl:w-[28vw] 5xl:h-[42vh] 8xl:w-[30vw] 8xl:h-[42vh] gap-y-4 md:gap-y-6 xl:gap-y-0 border border-[var(--second-bg)] text-[var(--text-color)] bg-[var(--background)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-95 duration-300 ease-out ${hasLink ? "" : "cursor-default"}`}
+                                className={`w-full h-[230px] 4xs:h-[270px] 2xs:h-[300px] md:h-[450px] lmd:w-[40vw] lmd:h-[38vh] lg:w-[45vw] lg:h-[50vh] 2xl:w-[30vw] 2xl:h-[320px] 5xl:w-[28vw] 5xl:h-[42vh] 8xl:w-[30vw] 8xl:h-[42vh] 9xl:h-[400px] gap-y-4 md:gap-y-6 xl:gap-y-0 border border-[var(--foreground)]/60 text-[var(--text-color)] bg-[var(--background)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-102 hover:border-[var(--foreground)] duration-300 ease-out ${hasLink ? "" : "cursor-default"}`}
                             >
                                 <div className="w-full h-[75%] rounded-2xl overflow-hidden">
                                     <img src={resolveImage(showCard.imagePath)} alt={showCard.projectName} className='w-full h-full rounded-lg '/>
@@ -219,7 +219,7 @@ const Showcase = () => {
                                         <i className="fa-solid fa-up-right-from-square text-lg 4xs:text-2xl mobile:text-2xl md:text-3xl lg:text-3xl"></i>
                                         <div>
                                             <h4 className='text-xs 4xs:text-sm mobile:text-base md:text-xl lg:text-lg font-bold font-Rationale tracking-wider'>{showCard.projectName}</h4>
-                                            <p className='text-xs md:text-sm lg:text-xs font-Rationale text-gray-400'>{showCard.basename}</p>
+                                            <p className='text-xs md:text-sm lg:text-xs font-Rationale '>{showCard.basename}</p>
                                         </div>
                                     </div>
                                     <div className='hidden md:flex items-center gap-x-2 text-xs md:text-sm font-Rationale'>
@@ -241,7 +241,7 @@ const Showcase = () => {
                 </div>
 
                 {/* Pagination Controls */}
-                <div className='w-full h-[40px] lg:h-[70px] flex justify-between items-center bg-[var(--background)] '>
+                <div className='w-full h-[40px] lg:h-[70px] flex justify-between items-center bg-[var(--foreground)]/10 rounded-full '>
                     <button
                         onClick={handlePrev}
                         disabled={page === 0}
@@ -262,9 +262,9 @@ const Showcase = () => {
                         <i className="text-sm lg:text-xl fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
-            </div>
-
         </div>
+
+      </div>
 
     </section>
     </>

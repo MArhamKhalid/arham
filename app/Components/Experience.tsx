@@ -34,13 +34,13 @@ const Experience = () => {
 
   return (
     <>
-    <section className='w-full h-max px-4 py-15 8xl:h-[68vh] mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 bg-[var(--second-bg)] text-[var(--second-text-color)]'>
-      <div className='w-full h-full 2xl:h-[400px] 5xl:h-[500px] 8xl:h-full flex flex-col items-center gap-y-15'>
-        <div className='w-full h-full 8xl:h-full flex flex-col 2xl:flex-row gap-y-10 xl:gap-y-14 3xl:gap-y-10 lg:justify-between items-start text-[var(--text-color)]'>
+    <section className='w-full h-max px-4 py-15 8xl:h-[68vh] 9xl:h-[60vh] mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 bg-[var(--second-bg)] text-[var(--second-text-color)]'>
+      <div className='w-full  h-full 2xl:h-[400px] 5xl:h-[500px] 8xl:h-full flex flex-col items-center gap-y-15'>
+        <div className='w-full 9xl:max-w-[1600px] h-full 8xl:h-full flex flex-col 2xl:flex-row gap-y-10 xl:gap-y-14 3xl:gap-y-10 lg:justify-between items-start text-[var(--text-color)]'>
           
           {/* Left Column: Heading & Info */}
           <div className='w-full xl:w-[90%] 2xl:w-[35%] 4xl:w-max h-full xl:h-full flex flex-col justify-between items-start gap-y-8'>
-            <div className='w-full flex flex-col gap-y-2 xl:gap-y-4'>
+            <div className='w-full flex flex-col gap-y-2 xl:gap-y-0'>
               <span className="text-xs 4xs:text-sm md:text-base capitalize text-[var(--foreground)] font-medium font-Rationale">
                 My Journey
               </span>
@@ -65,9 +65,9 @@ const Experience = () => {
           <div className='w-full 2xl:w-[60%] 5xl:w-[75%] xl:pl-0 8xl:w-[60%] h-full rounded-xl flex justify-between text-[var(--second-text-color)]'>
             <div className='w-full 8xl:w-full h-full flex flex-col gap-y-10 md:grid md:grid-cols-2 md:justify-items-center md:gap-x-8 lg:flex lg:flex-row lg:justify-between items-end 3xs:px-0 8xl:gap-x-10'>
               {experiencecards.map((experiencecard) => (
-              <span className={`group w-full h-max md:h-[400px] lg:h-[500px] xl:h-[400px] 5xl:h-full 8xl:h-full border border-[var(--foreground)] lg:border-[var(--background)]/50 bg-[var(--background)]/5 rounded-2xl flex flex-col justify-start 2xl:justify-start gap-y-8 lg:gap-x-4 2xl:items-start px-3 md:px-5 py-6 xl:px-8 2xl:px-4 2xl:py-4 5xl:px-8 5xl:py-6 5xl:gap-y-15 hover:border-[var(--foreground)]/50 hover:scale-102 duration-300 ease-out backdrop-blur-sm`} key={experiencecard.id}>
+              <span className={`group w-full h-max md:h-[400px] lg:h-[500px] xl:h-[400px] 5xl:h-full 8xl:h-full border border-[var(--foreground)] lg:border-[var(--foreground)]/50 bg-[var(--background)]/5 rounded-2xl flex flex-col justify-start 2xl:justify-start gap-y-8 lg:gap-x-4 2xl:items-start px-3 md:px-5 py-6 xl:px-8 2xl:px-4 2xl:py-4 5xl:px-8 5xl:py-6 5xl:gap-y-15 hover:border-[var(--foreground)] hover:scale-102 duration-300 ease-out backdrop-blur-sm`} key={experiencecard.id}>
                   <div className='w-full lg:w-[90px] lg:h-[90px] flex xl:justify-center '>
-                      <div className='w-[60px] h-[60px] lg:h-[80px] lg:w-full bg-[var(--foreground)] flex justify-center items-center rounded-3xl group-hover:translate-y-3 group-hover:scale-110 duration-300 ease-in-out'>
+                      <div className='w-[60px] h-[60px] lg:h-[80px] lg:w-full bg-[var(--foreground)] text-[var(--background)] flex justify-center items-center rounded-3xl group-hover:translate-y-3 group-hover:scale-110 duration-300 ease-in-out'>
                           <i className={`${experiencecard.cardIcon} text-xl lg:text-3xl`}></i>
                       </div>
                   </div>
@@ -93,7 +93,7 @@ const Experience = () => {
                       {experiencecard.cardDescription}
                     </h4>
                   </div>
-                  <div className='w-full h-[1px] lg:h-1 rounded-lg bg-[var(--foreground)] lg:bg-[var(--background)]/50 group-hover:bg-[var(--foreground)] duration-300 ease-in-out'></div>
+                  <div className='w-full h-[1px] lg:h-1 rounded-lg bg-[var(--foreground)] lg:bg-[var(--foreground)]/50 group-hover:bg-[var(--foreground)] duration-300 ease-in-out'></div>
               </span>
               ))}
             </div>

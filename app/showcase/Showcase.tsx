@@ -83,7 +83,7 @@ const Showcase = () => {
         <div className='w-full h-max flex flex-col items-center gap-y-15'>
             <div className='w-full h-max flex flex-col gap-y-6'>
                 <div className='w-full h-max flex flex-col xl:flex-row gap-y-6 xl:gap-y-0 xl:justify-between xl:items-center'>
-                    <div className='w-full 2xl:max-w-[600px] text-[var(--foreground)] flex flex-col gap-y-2 lg:gap-y-3 2xl:gap-y-2 5xl:gap-y-3'>
+                    <div className='w-full 2xl:max-w-[600px] text-[var(--foreground)] flex flex-col gap-y-2 lg:gap-y-3 2xl:gap-y-2 5xl:gap-y-0'>
                         <span className="heading text-xs 4xs:text-sm md:text-base capitalize text-[var(--foreground)] font-medium font-Rationale">
                           my portfolio
                         </span>

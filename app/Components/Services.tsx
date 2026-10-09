@@ -51,11 +51,11 @@ const Services = () => {
   return (
     <>
       <section className='w-full h-max py-16 px-4 mobile:px-10 md:px-14  lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 bg-[var(--second-bg)] text-[var(--second-text-color)] overflow-hidden'>
-        <div className='w-full 2xl:h-[540px] mx-auto flex flex-col 2xl:flex-row justify-between items-center 2xl:items-start gap-12 2xl:gap-16'>
+        <div className='w-full 9xl:max-w-[1600px] 2xl:h-[540px] mx-auto flex flex-col 2xl:flex-row justify-between items-center 2xl:items-start gap-12 2xl:gap-16'>
           
           {/* Left Side: Title, Description & Highlights */}
           <div className='w-full 2xl:w-[35%] lg:h-full flex flex-col justify-between items-start gap-y-6'>
-            <div className='w-full flex flex-col gap-y-3'>
+            <div className='w-full flex flex-col gap-y-0'>
               <span className="text-xs 4xs:text-sm md:text-base capitalize text-[var(--foreground)] font-medium font-Rationale">
                 WHAT I OFFER
               </span>
@@ -68,11 +68,11 @@ const Services = () => {
               <p className="text-xs 4xs:text-sm mobile:text-base md:text-lg text-[var(--second-text-color)]/85 font-Rationale leading-relaxed max-w-xl">
                 I provide modern web solutions with clean code, beautiful design and a focus on performance. Whether it's a website, UI/UX or custom project, I'm here to help bring your ideas to life.
               </p>
-              <div className='w-20 h-1 bg-[var(--foreground)] rounded-full mt-2'></div>
+              <div className='w-20 h-1 bg-[var(--foreground)] rounded-full mt-4'></div>
             </div>
 
             {/* Highlights / Stats */}
-            <div className='w-full grid grid-cols-2 gap-4 py-4 border-y border-[var(--background)]/10'>
+            <div className='w-full grid grid-cols-2 gap-4 py-4 border-y border-[var(--foreground)]/60'>
               <div className='flex flex-col'>
                 {/* Stat Number Updated: font-BebasNeue -> font-NeveraRegular */}
                 <span className='text-xl 4xs:text-2xl md:text-3xl font-bold font-NeveraRegular text-[var(--foreground)]'>
