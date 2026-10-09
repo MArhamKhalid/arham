@@ -1,259 +1,195 @@
-// "use client";
-
-// import { useState, useEffect, useRef } from 'react';
-// import { useTheme } from "../ThemeContext";
-// import gsap from 'gsap';
-
-// const Preloader = () => {
-//   const { theme } = useTheme();
-//   const [loaderCount, setLoaderCount] = useState(0);
-//   const [isLoading, setIsLoading] = useState(true);
-  
-//   // Preloader container ka reference taaki GSAP is par direct animation laga sake
-//   const preloaderRef = useRef<HTMLDivElement>(null);
-
-//   useEffect(() => {
-//     let rafId: number;
-//     let targetProgress = 0;
-
-//     // Website ke actual load progress ko track karo
-//     const calculateProgress = () => {
-//       const images = Array.from(document.images);
-//       const totalImages = images.length;
-//       const loadedImages = images.filter((img) => img.complete).length;
-
-//       const docReady = document.readyState === "complete";
-
-//       const imageProgress = totalImages > 0 ? (loadedImages / totalImages) * 70 : 70;
-//       const docProgress = docReady ? 30 : 0;
-
-//       targetProgress = Math.min(imageProgress + docProgress, 100);
-//     };
-
-//     // Smoothly counter ko targetProgress tak le jao
-//     const animate = () => {
-//       setLoaderCount((prev) => {
-//         if (prev >= targetProgress) return prev;
-//         return prev + 1;
-//       });
-//       rafId = requestAnimationFrame(animate);
-//     };
-
-//     const progressInterval = setInterval(calculateProgress, 100);
-
-//     const handleFullLoad = () => {
-//       targetProgress = 100;
-//     };
-
-//     if (document.readyState === "complete") {
-//       handleFullLoad();
-//     } else {
-//       window.addEventListener("load", handleFullLoad);
-//     }
-
-//     calculateProgress();
-//     rafId = requestAnimationFrame(animate);
-
-//     return () => {
-//       clearInterval(progressInterval);
-//       cancelAnimationFrame(rafId);
-//       window.removeEventListener("load", handleFullLoad);
-//     };
-//   }, []);
-
-//   // Jab counter 100 pahunch jaye, GSAP ke zariye upar slide karo
-//   useEffect(() => {
-//     if (loaderCount >= 100) {
-//       const timer = setTimeout(() => {
-//         if (preloaderRef.current) {
-//           gsap.to(preloaderRef.current, {
-//             y: "-100%",
-//             duration: 0.8,
-//             ease: "power4.inOut",
-//             onComplete: () => {
-//               setIsLoading(false);
-//             }
-//           });
-//         }
-//       }, 400);
-//       return () => clearTimeout(timer);
-//     }
-//   }, [loaderCount]);
-
-//   // Scroll lock - body + html + Lenis sab stop karo jab tak loading hai
-//   useEffect(() => {
-//     if (isLoading) {
-//       document.body.style.overflow = "hidden";
-//       document.documentElement.style.overflow = "hidden";
-//       window.lenis?.stop();
-//     } else {
-//       document.body.style.overflow = "";
-//       document.documentElement.style.overflow = "";
-//       window.lenis?.start();
-//     }
-
-//     return () => {
-//       document.body.style.overflow = "";
-//       document.documentElement.style.overflow = "";
-//       window.lenis?.start();
-//     };
-//   }, [isLoading]);
-
-//   if (!isLoading) return null;
-
-//   return (
-//     <div 
-//       ref={preloaderRef}
-//       className="w-full h-dvh bg-[var(--second-bg)] z-50 fixed inset-0 overflow-hidden"
-//     >
-//       <div className='w-full h-full flex justify-center items-center relative'>
-//         <div className='w-[160px] h-[160px] 2xs:w-[200px] 2xs:h-[200px] lg:w-[300px] lg:h-[300px] rounded-full bg-[var(--background)] flex justify-center items-center shadow-2xl'>
-//           <div className='w-[95%] h-[95%] flex px-4 py-4 relative'>
-//             <div id="preloader" className='w-full h-full bg-amber-400 rounded-full flex items-center justify-center overflow-hidden'>
-//               <img 
-//                 src="/assets/img/logo_light_theme.png" 
-//                 alt="Logo" 
-//                 className='w-full h-full object-contain px-5 2xs:px-8 xs:px-10 pt-2 pb-7 2xs:pb-4 xs:pb-10 loadericon'
-//               />
-//             </div>
-//           </div>
-//         </div>
-//         <div className='absolute bottom-10 w-[400px] h-[150px] flex justify-center items-center'>
-//           <span className='text-4xl lg:text-8xl w-max font-BebasNeue tracking-wider text-[var(--foreground)] opacity-90'>
-//             {loaderCount}%
-//           </span>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Preloader;
-
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
 import { useTheme } from "../ThemeContext";
-import DotsBackground from '../background animations/Background';
-import gsap from 'gsap';
+import DotsBackground from "../background animations/Background";
+import { usePendingLoads } from "../PageReadyContext";
 
 const Preloader = () => {
   const { theme } = useTheme();
-  const [loaderCount, setLoaderCount] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [isWindowLoaded, setIsWindowLoaded] = useState(false);
+  const [forceReady, setForceReady] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  
+
+  const pending = usePendingLoads(); // kitne pages abhi data load kar rahe hain
   const preloaderRef = useRef<HTMLDivElement>(null);
+  const exitStarted = useRef(false);
 
+  // Ready tab hoga jab window load ho chuka ho AUR koi page pending na ho
+  const isReady = forceReady || (isWindowLoaded && pending === 0);
+
+  // 1. Asal page load hone ka signal
   useEffect(() => {
-    let rafId: number;
-    let targetProgress = 0;
-
-    const calculateProgress = () => {
-      const images = Array.from(document.images);
-      const totalImages = images.length;
-      const loadedImages = images.filter((img) => img.complete).length;
-
-      const docReady = document.readyState === "complete";
-
-      const imageProgress = totalImages > 0 ? (loadedImages / totalImages) * 70 : 70;
-      const docProgress = docReady ? 30 : 0;
-
-      targetProgress = Math.min(imageProgress + docProgress, 100);
-    };
-
-    const animate = () => {
-      setLoaderCount((prev) => {
-        if (prev >= targetProgress) return prev;
-        return prev + 1;
-      });
-      rafId = requestAnimationFrame(animate);
-    };
-
-    const progressInterval = setInterval(calculateProgress, 100);
-
-    const handleFullLoad = () => {
-      targetProgress = 100;
-    };
+    const handleLoad = () => setIsWindowLoaded(true);
 
     if (document.readyState === "complete") {
-      handleFullLoad();
+      setIsWindowLoaded(true);
     } else {
-      window.addEventListener("load", handleFullLoad);
+      window.addEventListener("load", handleLoad);
     }
 
-    calculateProgress();
-    rafId = requestAnimationFrame(animate);
-
-    return () => {
-      clearInterval(progressInterval);
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("load", handleFullLoad);
-    };
+    return () => window.removeEventListener("load", handleLoad);
   }, []);
 
-  // Jab counter 100 pahunch jaye, GSAP ke zariye upar slide karo
+  // 2. Failsafe: agar koi fetch atak jaye to 12 second baad zabardasti hata do
   useEffect(() => {
-    if (loaderCount >= 100) {
-      const timer = setTimeout(() => {
-        if (preloaderRef.current) {
-          gsap.to(preloaderRef.current, {
-            y: "-100%",
-            duration: 0.8,
-            ease: "power4.inOut",
-            onComplete: () => {
-              setIsLoading(false);
-            }
-          });
+    const t = setTimeout(() => setForceReady(true), 12000);
+    return () => clearTimeout(t);
+  }, []);
+
+  // 3. Counter: ready hone tak 90% pe hold, phir tezi se 100%
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setProgress((prev) => {
+        if (!isReady) {
+          if (prev < 90) return Math.min(prev + Math.random() * 4 + 0.5, 90);
+          return 90;
         }
+        if (prev < 100) return Math.min(prev + 4, 100);
+        return 100;
+      });
+    }, 50);
+
+    return () => clearInterval(interval);
+  }, [isReady]);
+
+  // 4. Entrance animation
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".pre-item", {
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: "power3.out",
+      });
+    }, preloaderRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  // 5. 100% ho jaye to curtain upar slide kar ke hat jaye
+  useEffect(() => {
+    if (progress >= 100 && isReady && !exitStarted.current) {
+      exitStarted.current = true;
+
+      const timer = setTimeout(() => {
+        gsap.to(preloaderRef.current, {
+          y: "-100%",
+          duration: 0.9,
+          ease: "power4.inOut",
+          onComplete: () => {
+            setIsLoading(false);
+            window.dispatchEvent(new Event("preloader:done"));
+          },
+        });
       }, 400);
+
       return () => clearTimeout(timer);
     }
-  }, [loaderCount]);
+  }, [progress, isReady]);
 
-  // Scroll lock & Lenis control safely using any cast
+  // 6. Scroll lock: body + html + Lenis teeno
   useEffect(() => {
-    const lenisInstance = (window as any).lenis;
+    const lenis = (window as any).lenis;
+
     if (isLoading) {
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
-      lenisInstance?.stop?.();
+      lenis?.stop?.();
     } else {
-      document.body.style.overflow = "auto";
-      document.documentElement.style.overflow = "auto";
-      lenisInstance?.start?.();
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      lenis?.start?.();
     }
 
     return () => {
       document.body.style.overflow = "";
-      document.documentElement.style.overflow = "auto";
+      document.documentElement.style.overflow = "";
       (window as any).lenis?.start?.();
     };
   }, [isLoading]);
 
   if (!isLoading) return null;
 
+  const statusText = !isWindowLoaded
+    ? "Loading assets..."
+    : pending > 0
+    ? "Loading content..."
+    : progress >= 100
+    ? "Welcome"
+    : "Preparing experience...";
+
   return (
-    <div 
+    <div
       ref={preloaderRef}
-      className="w-full h-dvh bg-[var(--second-bg)] z-50 fixed inset-0 overflow-hidden"
+      className="fixed inset-0 z-[100] bg-[var(--second-bg)] text-[var(--second-text-color)] flex flex-col justify-between overflow-hidden will-change-transform px-4 py-5 sm:px-8 sm:py-8 lg:px-12 lg:py-10"
     >
-        <DotsBackground/>
-      <div className='w-full h-full flex justify-center items-center relative'>
-        <div className='w-[160px] h-[160px] 2xs:w-[200px] 2xs:h-[200px] lg:w-[300px] lg:h-[300px] rounded-full bg-[var(--background)] flex justify-center items-center shadow-2xl'>
-          <div className='w-[95%] h-[95%] flex px-4 py-4 relative'>
-            <div id="preloader" className='w-full h-full  rounded-full flex items-center justify-center overflow-hidden'>
-              <img 
-                src="/assets/img/logo_light_theme.png" 
-                alt="Logo" 
-                className='w-full h-full object-contain px-5 2xs:px-8 xs:px-10 pt-2 pb-7 2xs:pb-4 xs:pb-10 loadericon'
-              />
-            </div>
+      <DotsBackground />
+
+      {/* Top Bar Tag */}
+      <div className="pre-item relative z-10 flex justify-between items-center border-b border-[var(--second-text-color)]/20 pb-3 sm:pb-4">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-[var(--foreground)] animate-pulse" />
+          {/* Top Brand Name Updated: font-BebasNeue -> font-NeveraRegular */}
+          <span className="font-NeveraRegular font-bold text-[10px] 4xs:text-xs sm:text-sm tracking-[0.2em] uppercase">
+            Arham Khalid
+          </span>
+        </div>
+        <span className="font-Rationale text-[10px] sm:text-xs tracking-widest uppercase text-[var(--foreground)] font-bold">
+          Frontend Developer
+        </span>
+      </div>
+
+      {/* Middle Graphic & Main Name */}
+      <div className="relative z-10 my-auto flex flex-col items-center gap-y-5 sm:gap-y-7 text-center">
+        <div className="pre-item relative flex justify-center items-center">
+          <span className="absolute w-[160px] h-[160px] 2xs:w-[200px] 2xs:h-[200px] sm:w-[240px] sm:h-[240px] lg:w-[300px] lg:h-[300px] rounded-full border-2 border-dashed border-[var(--foreground)]/40 animate-[spin_10s_linear_infinite]" />
+          <div className="w-[140px] h-[140px] 2xs:w-[180px] 2xs:h-[180px] sm:w-[220px] sm:h-[220px] lg:w-[280px] lg:h-[280px] rounded-full bg-[var(--background)] shadow-2xl flex justify-center items-center">
+            <img
+              src={
+                theme === "dark"
+                  ? "/assets/img/logo_dark_theme.png"
+                  : theme === "custom"
+                  ? "/logos/logo-custom.svg"
+                  : "/assets/img/logo_light_theme.png"
+              }
+              alt="Logo"
+              className="w-[60%] h-[60%] object-contain"
+            />
           </div>
         </div>
-        <div className='absolute bottom-10 w-[400px] h-[150px] flex justify-center items-center'>
-          <span className='text-4xl lg:text-8xl w-max font-BebasNeue tracking-wider text-[var(--foreground)] opacity-90'>
-            {loaderCount}%
+
+        <div className="pre-item flex flex-col gap-y-2">
+          {/* Main Title Updated: font-BebasNeue -> font-NeveraRegular */}
+          <h1 className="font-NeveraRegular font-bold text-2xl 4xs:text-3xl 2xs:text-4xl sm:text-6xl lg:text-7xl 2xl:text-8xl uppercase tracking-wide leading-none select-none">
+            Arham Khalid
+          </h1>
+          <p className="font-Rationale text-[10px] sm:text-sm tracking-[0.3em] uppercase opacity-70">
+            Portfolio &middot; Web Developer
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Progress Bar & Percentage Counter */}
+      <div className="pre-item relative z-10 w-full max-w-xl mx-auto flex flex-col gap-y-3 sm:gap-y-4">
+        <div className="flex justify-between items-end">
+          <span className="font-Rationale text-[10px] sm:text-xs uppercase tracking-wider font-bold opacity-70">
+            {statusText}
           </span>
+          {/* Counter Updated: font-BebasNeue -> font-NeveraRegular */}
+          <span className="font-NeveraRegular font-bold text-3xl 4xs:text-4xl sm:text-5xl lg:text-6xl leading-none text-[var(--foreground)] tabular-nums">
+            {Math.floor(progress)}%
+          </span>
+        </div>
+
+        <div className="w-full h-1.5 sm:h-2 bg-[var(--background)] rounded-full overflow-hidden p-0.5">
+          <div
+            className="h-full bg-[var(--foreground)] rounded-full transition-all duration-150 ease-out shadow-[0_0_12px_var(--foreground)]"
+            style={{ width: `${progress}%` }}
+          />
         </div>
       </div>
     </div>

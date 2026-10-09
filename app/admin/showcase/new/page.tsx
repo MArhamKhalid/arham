@@ -10,6 +10,7 @@ const categoryOptions = [
   { label: "Landing Page", filterValue: "Landing Pages" },
   { label: "Responsive Design", filterValue: "Responsive Design" },
   { label: "UI/UX", filterValue: "UI/UX" },
+  { label: "TBA", filterValue: "Coming Soon" },
 ];
 
 function AddEditProjectForm() {

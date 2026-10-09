@@ -119,7 +119,7 @@ useEffect(() => {
       <div ref={headermobileRef} className="lg-hidden header-mobile fixed inset-0 w-full h-[100dvh] overflow-y-auto bg-[var(--second-bg)] text-[var(--second-text-color)] px-6 mobile:px-12 md:px-16 py-4 flex flex-col justify-between items-center z-70 translate-x-[100%]">
         <div className="w-full flex justify-between items-center mt-3 md:mt-5">
           <Link
-              onClick={closeSidebar} href="/" className="logo flex justify-start items-center h-[60px] 4xs:h-[70px] 3xs:h-[80px] mobile:h-[90px] w-max">
+              onClick={closeSidebar} href="/" className="logo flex justify-start items-center h-[60px] 4xs:h-[70px] 3xs:h-[80px] mobile:h-[90px] md:h-[100px] w-max">
             <img
               className="logos object-contain w-full h-full py-2 lg:px-4 main"
               src={
@@ -149,9 +149,9 @@ useEffect(() => {
           })}
         </div>
         
-          <div className=" relative mb-5 sm:mb-10 border-2 border-[var(--foreground)] rounded-3xl md:rounded-[30px] w-[45px] h-[45px] flex justify-center items-center bg-[var(--background)] z-10 text-[var(--text-color)]">
+          <div className=" relative mb-5 sm:mb-10 border-2 border-[var(--foreground)] rounded-3xl md:rounded-[30px] w-[45px] h-[45px] md:w-[50px] md:h-[50px] flex justify-center items-center bg-[var(--background)] z-10 text-[var(--text-color)]">
     
-            <button onClick={() => changeTheme(theme === "dark" ? "main" : "dark")} className="cursor-pointer -rotate-25 text-xl md:text-3xl ">
+            <button onClick={() => changeTheme(theme === "dark" ? "main" : "dark")} className="cursor-pointer -rotate-25 text-xl md:text-2xl ">
               <i className = { theme === "dark" ? "fa-solid fa-sun" : "fa-regular fa-moon" }></i>
             </button>
           </div>
@@ -176,14 +176,14 @@ useEffect(() => {
           </div>
           <button onClick={openSidebar} className="w-max text-xl 2xs:text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-bars-staggered rotate-180"></i></button>
           <div className="hidden lg:flex justify-end w-max h-max relative ">
-            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 2xl:gap-x-10 4xl:gap-x-12 5xl:gap-x-15 flex justify-between items-center px-8.5 py-6 2xl:py-3.5 4xl:py-5 5xl:py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)] lg:bg-[var(--background)]" >
+            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 2xl:gap-x-10 4xl:gap-x-12 5xl:gap-x-15 flex justify-between items-center px-8.5 py-6 2xl:py-3.5 3xl:py-4.5 4xl:py-5 5xl:py-6 rounded-[50px] shadow-[0_0_30px_var(--foreground)] lg:bg-[var(--background)]" >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
                   <Link
                     href={navLink.href}
                     key={i}
-                    className={` outline-none font-medium lg:text-lg xl:text-xl 2xl:text-base 5xl:text-xl relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
+                    className={` outline-none font-medium lg:text-sm xl:text-base 2xl:text-base 5xl:text-base font-NeveraRegular relative after:content-[] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
                       ${isActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "} ${
                         i === 2 
                         ? "hidden" 

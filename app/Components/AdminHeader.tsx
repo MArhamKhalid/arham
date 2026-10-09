@@ -115,7 +115,7 @@ export default function AdminHeader() {
                   className={`relative flex items-center gap-x-3 px-3 py-2.5 rounded-xl duration-200 text-sm
                     ${isActive
                       ? "bg-[var(--foreground)] text-[var(--second-bg)] font-medium"
-                      : "hover:bg-[var(--background)] hover:text-[var(--text-color)]"}`}
+                      : "hover:bg-[var(--foreground)] hover:text-[var(--text-color)]"}`}
                 >
                   <i className={`${link.icon} text-base shrink-0 w-5 text-center`}></i>
                   <span className={`whitespace-nowrap duration-200 ${isSidebarOpen ? "opacity-100" : "opacity-0"}`}>
@@ -231,13 +231,13 @@ export default function AdminHeader() {
         </div>
       </header>
 
-      <div className="copyright w-full h-max bg-transparent flex justify-center text-center 4xs:px-6 text-sm 2xs:text-base mobile:text-lg md:text-xl lg:text-lg font-BebasNeue tracking-widest z-1 absolute bottom-1 md:bottom-6">
+      <div className="copyright w-full h-max bg-transparent flex justify-center text-center 4xs:px-6 text-sm 2xs:text-base mobile:text-lg lg:text-base font-BebasNeue tracking-widest z-1 absolute bottom-1 md:bottom-3">
         <span className="copyright-sub flex flex-col">
           <span className="flex flex-col md:flex-row md:gap-x-1">
             <span>This is the Portfolio website of </span>
             <a href="https://github.com/arhamk12" target="_blank" className="font-bold tracking-widest">Arham Khalid</a>
           </span>
-          <span>&copy; All Copyrights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} All Copyrights reserved.</span>
         </span>
       </div>
     </>

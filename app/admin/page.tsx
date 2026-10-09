@@ -1,5 +1,6 @@
 "use client";
 import DotsBackground from "../Components/background animations/Background";
+import { usePageReady } from "../Components/PageReadyContext";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
@@ -26,6 +27,7 @@ export default function Dashboard() {
     unreadMessages: 0,
   });
   const [loading, setLoading] = useState(true);
+  usePageReady(loading);
 
   useEffect(() => {
     fetchStats();
@@ -61,6 +63,7 @@ export default function Dashboard() {
     } finally {
       setLoading(false);
     }
+    
   };
 
   return (
@@ -84,7 +87,7 @@ export default function Dashboard() {
           {statCards.map((card) => (
             <div
               key={card.key}
-              className="bg-[var(--second-bg)] text-[var(--second-text-color)] rounded-2xl p-5 flex flex-col gap-4 hover:scale-[1.02] duration-300 ease-out"
+              className="bg-[var(--second-bg)] text-[var(--second-text-color)] rounded-2xl px-5 py-8 lg:p-5 flex lg:flex-col gap-4 hover:scale-[1.02] duration-300 ease-out"
             >
               <div className={`w-10 h-10 rounded-full flex items-center justify-center ${card.color}`}>
                 <i className={`${card.icon} text-sm`}></i>
@@ -122,7 +125,7 @@ export default function Dashboard() {
             <Link
               key={link.href}
               href={link.href}
-              className="relative bg-[var(--second-bg)] text-[var(--second-text-color)] p-5 rounded-2xl hover:scale-[1.02] duration-300 ease-out flex flex-col gap-3"
+              className="relative bg-[var(--second-bg)] text-[var(--second-text-color)] px-5 py-10 lg:p-5 rounded-2xl hover:scale-[1.02] duration-300 ease-out flex lg:flex-col gap-3"
             >
               {link.href === "/admin/messages" && !loading && stats.unreadMessages > 0 && (
                 <span className="absolute top-4 right-4 bg-red-500 text-white text-xs font-medium px-2 py-0.5 rounded-full">
@@ -137,7 +140,7 @@ export default function Dashboard() {
                 <i className={`${link.icon} text-sm`}></i>
               </div>
               <div>
-                <h3 className="font-semibold text-base mb-0.5">{link.name}</h3>
+                <h3 className="font-semibold text-base lg:text-lg mb-0.5">{link.name}</h3>
                 <p className="text-xs text-gray-500">{link.description}</p>
               </div>
             </Link>

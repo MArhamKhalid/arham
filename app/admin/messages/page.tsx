@@ -105,7 +105,7 @@ export default function MessagesAdmin() {
           <div className="flex-1 flex flex-col md:flex-row gap-4 min-h-0">
             {/* Skeleton for Left List */}
             <div className="w-full md:w-[380px] shrink-0 flex flex-col gap-2">
-              {Array.from({ length: 4 }).map((_, i) => (
+              {Array.from({ length: 1 }).map((_, i) => (
                 <div key={i} className="bg-[var(--background)] rounded-xl p-4 flex flex-col gap-2 animate-pulse">
                   <div className="flex justify-between items-center">
                     <div className="w-24 h-4 bg-gray-500/20 rounded"></div>

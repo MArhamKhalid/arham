@@ -31,6 +31,7 @@ export default function ShowcaseAdmin() {
   const fetchProjects = async () => {
     setLoading(true);
     try {
+      await new Promise((resolve) => setTimeout(resolve, 3000));
       const res = await fetch("/api/projects");
       const data = await res.json();
       setProjects(data);
@@ -142,7 +143,7 @@ export default function ShowcaseAdmin() {
             <tbody>
               {loading ? (
                 /* Sirf data row children par skeleton animation */
-                [1, 2, 3, 4].map((item) => (
+                [1].map((item) => (
                   <tr key={item} className="border-b border-[var(--foreground)]/30 text-sm text-center animate-pulse">
                     <td className="py-4 px-4">
                       <div className="flex justify-center">
