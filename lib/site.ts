@@ -4,14 +4,14 @@
  */
 
 export const site = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://hamzadaniyal.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://arhamkhalid.vercel.app",
   name: "Mian Muhammad Hamza Daniyal",
   shortName: "Hamza Daniyal",
   role: "Senior Full-Stack Developer & Creative Technologist",
   tagline:
     "Senior full-stack developer and creative technologist engineering high-performance web platforms, headless commerce and real-time WebGL experiences.",
   // TODO: replace LinkedIn with the real profile before going live.
-  email: "contact@hamzadaniyal.com",
+  email: "contact@arhamkhalid79.com",
   location: "Pakistan",
   since: 2018,
   socials: [
@@ -32,8 +32,8 @@ export const site = {
 export const playedGames: { appid: number; name: string; hours?: number }[] = [];
 
 export const steamProfile = {
-  vanity: "IamTommyVercetti",
-  url: "https://steamcommunity.com/id/IamTommyVercetti/",
+  vanity: "iamthepool",
+  url: "https://steamcommunity.com/id/iamthepool/",
 } as const;
 
 export const nav = [

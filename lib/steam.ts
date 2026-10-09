@@ -1,5 +1,5 @@
-import { cacheLife } from "next/cache";
-import { playedGames, steamProfile } from "./site";
+// import { cacheLife } from "next/cache";
+import { playedGames, steamProfile } from "@/lib/site";
 
 /*
  * Steam data for the /gaming page.
@@ -69,7 +69,7 @@ const withExtras = (games: SteamGame[]) => {
 
 /** Snapshot taken from the public profile, used only if Steam can't be reached. */
 const SNAPSHOT: SteamData = {
-  persona: "TOMMY VERCETT!",
+  persona: "POOl",
   avatar: "https://avatars.fastly.steamstatic.com/ec015843a7640f1ff0abcf3ed5ceed14b6f472a7_full.jpg",
   status: "offline",
   memberSince: "December 4, 2019",
@@ -89,7 +89,7 @@ const num = (s: string) => Number(s.replace(/,/g, "")) || 0;
 
 async function fromProfile(): Promise<{ data: SteamData; steamId: string }> {
   const res = await fetch(`https://steamcommunity.com/id/${steamProfile.vanity}/?xml=1`, {
-    headers: { "User-Agent": "hamzadaniyal.com portfolio" },
+    headers: { "User-Agent": "arhamkhalid.vercel.app portfolio" },
   });
   if (!res.ok) throw new Error(`Steam profile ${res.status}`);
   const xml = await res.text();
@@ -158,8 +158,8 @@ async function withWebApi(base: SteamData, steamId: string, key: string): Promis
 }
 
 export async function getSteamData(): Promise<SteamData> {
-  "use cache";
-  cacheLife("hours");
+  // "use cache";
+  // cacheLife("hours");
 
   try {
     const { data, steamId } = await fromProfile();
