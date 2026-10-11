@@ -71,20 +71,20 @@ const InnerPage = () => {
             <ContactSocialLinks 
               style='' 
               AnchorStyle='grid grid-cols-2 4xs:flex 4xs:flex-wrap 4xs:gap-4 px-2 py-2 border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 hover:bg-[var(--foreground)] hover:text-[var(--background)] transition-all duration-300 rounded-xl' 
-              IconStyle='text-[var(--foreground)]/60' 
+              IconStyle='text-[var(--foreground)]' 
               NameText='hidden'
             />
 
-            <a href="mailto:contact@example.com" className="hidden w-9 h-9 rounded-xl text-[var(--foreground)] border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 xs:flex items-center justify-center hover:bg-[var(--foreground)] transition-all hover:-translate-y-2 hover:scale-[1.03] duration-300">
+            {/* <a href="mailto:contact@example.com" className="hidden w-9 h-9 rounded-xl text-[var(--foreground)] border border-[var(--foreground)]/20 bg-[var(--second-bg)]/60 xs:flex items-center justify-center hover:bg-[var(--foreground)] transition-all hover:-translate-y-2 hover:scale-[1.03] duration-300">
               <i className="fa-solid fa-envelope text-sm"></i>
-            </a>
+            </a> */}
           </div>
 
         </div>
 
         {/* Right Side Form Wrapper */}
         <div className="w-full 2xl:w-[50%] bg-[var(--second-bg)]/10 rounded-3xl border border-[var(--foreground)]/15 shadow-2xl md:backdrop-blur-md">
-          <Form />
+          <Form style=''/>
         </div>
 
       </div>

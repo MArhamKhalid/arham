@@ -8,12 +8,12 @@ const btnItems = [
     {
         btnName: "Skills",
         href: "/skill",
-        btnStyle: "bg-[var(--foreground)] text-[var(--second-bg)] tracking-wide font-bold hover:shadow-[0_0_30px_var(--second-bg)] "
+        btnStyle: "bg-[var(--foreground)] text-[var(--second-bg)] tracking-wide font-bold hover:shadow-[0_0_30px_var(--foreground)] "
     },
     {
         btnName: "Experience",
         href: "/experience",
-        btnStyle: "tracking-wide font-bold text-[var(--foreground)] hover:bg-[var(--second-bg)]/40 hover:shadow-[0_0_30px_var(--foreground)] border"
+        btnStyle: "tracking-wide font-bold text-[var(--foreground)] border-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--second-bg)] hover:shadow-[0_0_30px_var(--foreground)] border"
     },
 ]
 
@@ -70,7 +70,7 @@ const Hero = () => {
             {/* Button Text Font Sizing Adjusted */}
             <div className="btn-group max-w-[250px] 4xs:max-w-[300px] md:max-w-[410px] 2xl:max-w-[300px] 3xl:max-w-[330px] 4xl:max-w-[360px] 5xl:max-w-[390px] 6xl:max-w-[400px] 7xl:max-w-[410px] 8xl:max-w-[450px] h-max flex flex-row justify-between 2xl:justify-start gap-x-4 2xl:gap-x-8 3xl:gap-x-7 4xl:gap-x-6 7xl:justify-between">
                 {btnItems.map((btnItem, i) => (
-                <Link key={i} href={btnItem.href} className={`btn text-xs 4xs:text-sm md:text-base 2xl:text-sm 5xl:text-base 8xl:text-lg h-[40px] 4xs:h-[45px] md:h-[50px] lg:h-[50px] 2xl:h-[40px] 3xl:h-[44px] 4xl:h-[46px] 5xl:h-[48px] 6xl:h-[49px] 7xl:h-[50px] 8xl:h-[54px] px-8 4xs:px-10 md:px-15 2xl:px-6 3xl:px-9 4xl:px-10 5xl:px-11 6xl:px-12 7xl:px-15 8xl:px-16 rounded-xl flex justify-center items-center ${btnItem.btnStyle} hover:scale-110 duration-200 ease-in`}>{btnItem.btnName}</Link>
+                <Link key={i} href={btnItem.href} className={`btn text-xs 4xs:text-sm md:text-base 2xl:text-sm 5xl:text-base 8xl:text-lg h-[40px] 4xs:h-[45px] md:h-[50px] lg:h-[50px] 2xl:h-[40px] 3xl:h-[44px] 4xl:h-[46px] 5xl:h-[48px] 6xl:h-[49px] 7xl:h-[50px] 8xl:h-[54px] px-8 4xs:px-10 md:px-15 2xl:px-6 3xl:px-9 4xl:px-10 5xl:px-11 6xl:px-12 7xl:px-15 8xl:px-16 rounded-xl flex justify-center items-center ${btnItem.btnStyle} hover:scale-105 duration-200 ease-in`}>{btnItem.btnName}</Link>
                 ))}
             </div>
         </div>

@@ -1,8 +1,12 @@
 "use client";
 import React, { useState } from 'react';
 
-const Form = () => {
-    
+
+type FormProps = {
+  style: string;
+};
+
+const Form = ({ style }: FormProps) => {
       const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
       const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
     
@@ -40,8 +44,8 @@ const Form = () => {
 
   return (
     <>
-      <div className="2xl:col-span-7 border border-[var(--foreground)]/20 bg-[var(--foreground)]/5 p-4 4xs:p-6 sm:p-8 5xl:p-12 rounded-3xl backdrop-blur-sm text-left">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-y-5 4xs:gap-y-6 w-full border border-[var(--foreground)]/20 bg-[var(--background)]/80 p-5 4xs:p-6 md:p-10 5xl:p-12 rounded-3xl">
+      <div className={`2xl:col-span-7 border border-[var(--foreground)]/20 bg-[var(--foreground)]/5 p-4 4xs:p-6 sm:p-8 5xl:p-12 rounded-3xl backdrop-blur-sm text-left`}>
+        <form onSubmit={handleSubmit} className={`flex flex-col gap-y-5 4xs:gap-y-6 w-full border border-[var(--foreground)]/20 bg-[var(--background)]/80 p-5 4xs:p-6 md:p-10 5xl:p-12 rounded-3xl  ${style}`}>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 4xs:gap-6">
             <div className="flex flex-col gap-y-2">

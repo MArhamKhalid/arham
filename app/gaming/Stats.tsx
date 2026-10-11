@@ -35,7 +35,7 @@ export default function StatsSection({
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // 1. Scroll-Synced Counter Animation (Scrubbed up & down)
+      // 1. Optimized Scroll-Synced Counter Animation
       const statElements = gsap.utils.toArray<HTMLElement>(".stats-stat-number");
 
       statElements.forEach((el) => {
@@ -50,7 +50,7 @@ export default function StatsSection({
             trigger: el,
             start: "top 90%",
             end: "top 40%",
-            scrub: 1,
+            scrub: true, // Smooth performance scrubbing
           },
           onUpdate: () => {
             el.innerText = isYear
@@ -60,37 +60,39 @@ export default function StatsSection({
         });
       });
 
-      // 2. Heading Fade & Slide Up Animation
+      // 2. Optimized Heading Fade & Slide Up Animation
       gsap.fromTo(
         ".stats-heading-text",
-        { y: 35, opacity: 0 },
+        { y: 25, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: "power3.out",
+          duration: 0.6,
+          stagger: 0.1,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 80%",
+            start: "top 85%",
+            toggleActions: "play none none none",
           },
         }
       );
 
-      // 3. Played Lately Cards Stagger Pop-Up
+      // 3. Lightweight Played Lately Cards Stagger Pop-Up
       gsap.fromTo(
         ".played-lately-card",
-        { y: 45, opacity: 0, scale: 0.92 },
+        { y: 30, opacity: 0, scale: 0.95 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.65,
-          stagger: 0.15,
-          ease: "back.out(1.3)",
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: ".played-lately-grid",
-            start: "top 85%",
+            start: "top 90%",
+            toggleActions: "play none none none",
           },
         }
       );
@@ -104,7 +106,6 @@ export default function StatsSection({
       ref={sectionRef}
       className="w-full relative py-16 md:py-20 px-4 4xs:px-6 mobile:px-10 md:px-14 lg:px-16 xl:px-20 2xl:px-24 border-b border-[var(--foreground)]/10 overflow-hidden"
     >
-      {/* Side-by-side layout intact with centered parent wrapper and balanced max-width */}
       <div className="max-w-5xl xl:max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center justify-center justify-items-center">
         {/* Left Column: Stats */}
         <div className="lg:col-span-5 flex flex-col gap-y-6 md:gap-y-8">
@@ -187,12 +188,13 @@ export default function StatsSection({
               <div
                 key={game.appid}
                 onClick={() => setSelectedGame(game)}
-                className="played-lately-card group border border-[var(--foreground)]/20 bg-[var(--second-bg)] rounded-3xl p-4 flex flex-col gap-y-4 hover:border-[var(--foreground)] transition-all duration-300 cursor-pointer shadow-xl hover:-translate-y-1.5"
+                className="played-lately-card group border border-[var(--foreground)]/20 bg-[var(--second-bg)] rounded-3xl p-4 flex flex-col gap-y-4 hover:border-[var(--foreground)] transition-all duration-300 cursor-pointer shadow-xl hover:-translate-y-1.5 will-change-transform"
               >
                 <div className="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-[var(--second-bg)] relative">
                   <img
                     src={game.capsule}
                     alt={game.name}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = game.header;

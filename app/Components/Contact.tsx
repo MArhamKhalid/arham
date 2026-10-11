@@ -30,7 +30,7 @@ const Contact = () => {
           <ContactBanner/>
 
           {/* Right Side: Modern Form Card */}
-          <Form/>
+          <Form style=''/>
 
         </div>
       </div>

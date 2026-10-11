@@ -209,10 +209,10 @@ const Showcase = () => {
                                 href={showCard.projectLink ?? undefined}
                                 target={hasLink ? "_blank" : undefined}
                                 rel={hasLink ? "noopener noreferrer" : undefined}
-                                className={`w-full h-[230px] 4xs:h-[270px] 2xs:h-[300px] md:h-[450px] lmd:w-[40vw] lmd:h-[38vh] lg:w-[45vw] lg:h-[50vh] 2xl:w-[30vw] 2xl:h-[320px] 5xl:w-[28vw] 5xl:h-[42vh] 8xl:w-[30vw] 8xl:h-[42vh] 9xl:h-[400px] gap-y-4 md:gap-y-6 xl:gap-y-0 border border-[var(--foreground)]/60 text-[var(--text-color)] bg-[var(--background)] rounded-2xl p-3 flex flex-col justify-between lg:hover:scale-102 hover:border-[var(--foreground)] duration-300 ease-out ${hasLink ? "" : "cursor-default"}`}
+                                className={`group w-full h-[230px] 4xs:h-[270px] 2xs:h-[300px] md:h-[450px] lmd:w-[40vw] lmd:h-[38vh] lg:w-[45vw] lg:h-[50vh] 2xl:w-[30vw] 2xl:h-[320px] 5xl:w-[28vw] 5xl:h-[42vh] 8xl:w-[30vw] 8xl:h-[380px] 9xl:h-[400px] gap-y-4 md:gap-y-6 xl:gap-y-0 border border-[var(--foreground)]/60 text-[var(--text-color)] bg-[var(--background)] rounded-2xl p-3 flex flex-col justify-between  hover:border-[var(--foreground)] duration-300 ease-out ${hasLink ? "" : "cursor-default"}`}
                             >
                                 <div className="w-full h-[75%] rounded-2xl overflow-hidden">
-                                    <img src={resolveImage(showCard.imagePath)} alt={showCard.projectName} className='w-full h-full rounded-lg '/>
+                                    <img src={resolveImage(showCard.imagePath)} alt={showCard.projectName} className='w-full h-full rounded-lg group-hover:scale-105 group-hover:border-[var(--foreground)] duration-300 ease-out'/>
                                 </div>
                                 <div className='w-full h-[20%] flex justify-between items-center px-2 lg:px-4'>
                                     <div className='flex items-center gap-x-3'>
@@ -245,7 +245,7 @@ const Showcase = () => {
                     <button
                         onClick={handlePrev}
                         disabled={page === 0}
-                        className='w-[40px] lg:w-[70px] h-full rounded-full bg-[var(--foreground)] lg:bg-transparent text-[var(--background)] border border-[var(--foreground)] lg:text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200 '
+                        className='cursor-pointer w-[40px] lg:w-[70px] h-full rounded-full bg-[var(--foreground)] lg:bg-transparent text-[var(--background)] border border-[var(--foreground)] lg:text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200 '
                     >
                         <i className="text-sm lg:text-xl fa-solid fa-arrow-left"></i>
                     </button>
@@ -257,7 +257,7 @@ const Showcase = () => {
                     <button
                         onClick={handleNext}
                         disabled={page >= totalPages - 1}
-                        className='w-[40px] lg:w-[70px] h-full rounded-full bg-[var(--foreground)] lg:bg-transparent text-[var(--background)] border border-[var(--foreground)] lg:text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200'
+                        className='cursor-pointer w-[40px] lg:w-[70px] h-full rounded-full bg-[var(--foreground)] lg:bg-transparent text-[var(--background)] border border-[var(--foreground)] lg:text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] flex justify-center items-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[var(--foreground)] transition-colors duration-200'
                     >
                         <i className="text-sm lg:text-xl fa-solid fa-arrow-right"></i>
                     </button>

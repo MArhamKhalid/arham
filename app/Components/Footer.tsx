@@ -14,6 +14,7 @@ const footerLinks = [
   { footerName: "Showcase", href: "/showcase" },
   { footerName: "About", href: "/about" },
   { footerName: "Services", href: "/services" },
+  { footerName: "Gaming", href: "/gaming" },
   { footerName: "Skills", href: "/skill" },
   { footerName: "Contact", href: "/contact" },
   { footerName: "Experience", href: "/experience" },
@@ -129,7 +130,7 @@ const Footer = () => {
             <div className="flex flex-col">
               {/* Header Updated: font-BebasNeue -> font-NeveraRegular */}
               <h3 className="font-bold text-sm 4xs:text-base md:text-lg border-b-2 border-[var(--foreground)] w-max pb-1 mb-4 font-NeveraRegular tracking-wider text-[var(--foreground)]">
-                Quick Links
+                Navigations
               </h3>
               <ul className="flex flex-col gap-y-2.5 font-Rationale text-xs 4xs:text-sm md:text-base w-max">
                 {footerLinks.map((link, f) => {

@@ -19,36 +19,38 @@ export default function SocialSection({ profileUrl, persona }: SocialProps) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // 1. Tagline aur Heading Entrance
+      // 1. Optimized Tagline & Heading Entrance
       gsap.fromTo(
         ".social-header-anim",
-        { y: 40, opacity: 0 },
+        { y: 25, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: "power3.out",
+          duration: 0.6,
+          stagger: 0.1,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 80%",
+            start: "top 85%",
+            toggleActions: "play none none none",
           },
         }
       );
 
-      // 2. Social Item Rows Stagger Reveal
+      // 2. Lightweight Social Rows Stagger Reveal
       gsap.fromTo(
         ".social-row-anim",
-        { y: 50, opacity: 0 },
+        { y: 30, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.75,
-          stagger: 0.18,
+          duration: 0.5,
+          stagger: 0.12,
           ease: "power2.out",
           scrollTrigger: {
             trigger: ".social-list-container",
-            start: "top 85%",
+            start: "top 90%",
+            toggleActions: "play none none none",
           },
         }
       );
@@ -78,7 +80,7 @@ export default function SocialSection({ profileUrl, persona }: SocialProps) {
             href="https://twitch.tv"
             target="_blank"
             rel="noreferrer"
-            className="social-row-anim group flex justify-between items-center py-6 sm:py-8 border-b border-[var(--foreground)]/40 hover:px-2 sm:hover:px-4 transition-all duration-300"
+            className="social-row-anim group flex justify-between items-center py-6 sm:py-8 border-b border-[var(--foreground)]/40 hover:px-2 sm:hover:px-4 transition-all duration-300 will-change-transform"
           >
             <div className="flex flex-col">
               <span className="text-2xl 4xs:text-3xl sm:text-5xl md:text-6xl font-bold font-NeveraRegular text-[var(--text-color)] group-hover:text-[var(--foreground)] transition-colors">
@@ -86,14 +88,16 @@ export default function SocialSection({ profileUrl, persona }: SocialProps) {
               </span>
               <span className="text-[10px] 4xs:text-xs opacity-70">Watch me stream / @arhamkhalid</span>
             </div>
-            <i className="fa-solid fa-arrow-right text-xl md:text-3xl group-hover:translate-x-3 transition-transform duration-300 text-[var(--text-color)] group-hover:text-[var(--foreground)]" />
+            <div className="w-[45px] h-[45px] md:w-[60px] md:h-[60px] flex justify-center items-center border border-[var(--foreground)] rounded-full text-[var(--foreground)] group-hover:text-[var(--second-bg)] group-hover:translate-x-3 transition-transform duration-300 group-hover:-rotate-24 group-hover:bg-[var(--foreground)] ease-out">
+              <i className="fa-solid fa-arrow-right text-xl md:text-2xl" />
+            </div>
           </a>
 
           <a
             href="https://discord.com/users/753307812230070425"
             target="_blank"
             rel="noreferrer"
-            className="social-row-anim group flex justify-between items-center py-6 sm:py-8 border-b border-[var(--foreground)]/40 hover:px-2 sm:hover:px-4 transition-all duration-300"
+            className="social-row-anim group flex justify-between items-center py-6 sm:py-8 border-b border-[var(--foreground)]/40 hover:px-2 sm:hover:px-4 transition-all duration-300 will-change-transform"
           >
             <div className="flex flex-col">
               <span className="text-2xl 4xs:text-3xl sm:text-5xl md:text-6xl font-bold font-NeveraRegular text-[var(--text-color)] group-hover:text-[var(--foreground)] transition-colors">
@@ -101,14 +105,16 @@ export default function SocialSection({ profileUrl, persona }: SocialProps) {
               </span>
               <span className="text-[10px] 4xs:text-xs opacity-70">Squad up on Discord / Add me</span>
             </div>
-            <i className="fa-solid fa-arrow-right text-xl md:text-3xl group-hover:translate-x-3 transition-transform duration-300 text-[var(--text-color)] group-hover:text-[var(--foreground)]" />
+            <div className="w-[45px] h-[45px] md:w-[60px] md:h-[60px] flex justify-center items-center border border-[var(--foreground)] rounded-full text-[var(--foreground)] group-hover:text-[var(--second-bg)] group-hover:translate-x-3 transition-transform duration-300 group-hover:-rotate-24 group-hover:bg-[var(--foreground)] ease-out">
+              <i className="fa-solid fa-arrow-right text-xl md:text-2xl" />
+            </div>
           </a>
 
           <a
             href={profileUrl}
             target="_blank"
             rel="noreferrer"
-            className="social-row-anim group flex justify-between items-center py-6 sm:py-8 border-b border-[var(--foreground)]/40 hover:px-2 sm:hover:px-4 transition-all duration-300"
+            className="social-row-anim group flex justify-between items-center py-6 sm:py-8 border-b border-[var(--foreground)]/40 hover:px-2 sm:hover:px-4 transition-all duration-300 will-change-transform"
           >
             <div className="flex flex-col">
               <span className="text-2xl 4xs:text-3xl sm:text-5xl md:text-6xl font-bold font-NeveraRegular text-[var(--text-color)] group-hover:text-[var(--foreground)] transition-colors">
@@ -116,7 +122,9 @@ export default function SocialSection({ profileUrl, persona }: SocialProps) {
               </span>
               <span className="text-[10px] 4xs:text-xs opacity-70">Add me on Steam / {persona}</span>
             </div>
-            <i className="fa-solid fa-arrow-right text-xl md:text-3xl group-hover:translate-x-3 transition-transform duration-300 text-[var(--text-color)] group-hover:text-[var(--foreground)]" />
+            <div className="w-[45px] h-[45px] md:w-[60px] md:h-[60px] flex justify-center items-center border border-[var(--foreground)] rounded-full text-[var(--foreground)] group-hover:text-[var(--second-bg)] group-hover:translate-x-3 transition-transform duration-300 group-hover:-rotate-24 group-hover:bg-[var(--foreground)] ease-out">
+              <i className="fa-solid fa-arrow-right text-xl md:text-2xl" />
+            </div>
           </a>
         </div>
       </div>

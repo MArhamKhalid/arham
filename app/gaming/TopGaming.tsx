@@ -96,7 +96,28 @@ export default function HeroSection({
         });
       });
 
-      // 3. Circle Scale Entrance Animation on Scroll
+      // 3. Genre DNA Progress Bars Scrub Animation on Scroll
+      const genreBars = gsap.utils.toArray<HTMLElement>(".genre-progress-bar");
+      genreBars.forEach((bar) => {
+        const targetWidth = bar.getAttribute("data-width") || "0%";
+        gsap.fromTo(
+          bar,
+          { width: "0%" },
+          {
+            width: targetWidth,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "center 70%",
+              end: "top 20%",
+              scrub: 2,
+              // markers: true,
+            },
+          }
+        );
+      });
+
+      // 4. Circle Scale Entrance Animation on Scroll
       if (circleContainerRef.current) {
         gsap.fromTo(
           circleContainerRef.current,
@@ -115,7 +136,7 @@ export default function HeroSection({
         );
       }
 
-      // 4. Dashed Ring Rotation + Hover Acceleration
+      // 5. Dashed Ring Rotation + Hover Acceleration
       let spinAnim: gsap.core.Tween | null = null;
 
       if (circleRingRef.current) {
@@ -140,7 +161,7 @@ export default function HeroSection({
         }
       }
 
-      // 5. Game Badges Scale Up/Down Pop-up Loop Effect
+      // 6. Game Badges Scale Up/Down Pop-up Loop Effect
       gsap.fromTo(
         ".game-popup-card",
         { scale: 0, opacity: 0 },
@@ -197,7 +218,7 @@ export default function HeroSection({
       <div className="flex flex-col items-center text-center gap-12 lg:gap-16 relative z-10 max-w-4xl 8xl:max-w-[1600px] mx-auto">
         {/* Top Section: Heading, Intro & Counters */}
         <div className="w-full flex flex-col items-center text-center gap-y-6 md:gap-y-8">
-          <h1 className="text-3xl 4xs:text-4xl 2xs:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-[90px] font-bold font-NeveraRegular uppercase tracking-wide leading-[0.95] text-[var(--second-text-color)]">
+          <h1 className="text-3xl xs:text-4xl  md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-[90px] font-bold font-NeveraRegular uppercase tracking-wide leading-[0.95] text-[var(--second-text-color)]">
             OFF THE CLOCK, <br />
             <span className="text-[var(--foreground)]">ON THE SERVER.</span>
           </h1>
@@ -282,12 +303,12 @@ export default function HeroSection({
               rel="noreferrer"
               className="px-5 py-2.5 text-xs font-bold font-NeveraRegular uppercase tracking-wider rounded-2xl bg-[var(--foreground)] text-[var(--second-bg)] hover:scale-105 transition-all duration-300"
             >
-              ADD ON STEAM →
+              ADD ON STEAM <i className="fa-solid fa-arrow-right"/>
             </a>
           </div>
         </div>
 
-        {/* Bottom Section: Circle Sync Visual & Genre DNA (Placed Below & Centered) */}
+        {/* Bottom Section: Circle Sync Visual & Genre DNA */}
         <div className="w-full max-w-xl flex flex-col 6xl:max-w-6xl 6xl:flex-row items-center gap-y-10 6xl:gap-x-18 pt-4">
           <div
             ref={circleContainerRef}
@@ -331,11 +352,11 @@ export default function HeroSection({
             ))}
           </div>
 
-          {/* Genre DNA Table */}
-          <div className="w-full border border-[var(--foreground)]/15 rounded-2xl p-5 sm:p-6 md:p-7 bg-[var(--second-bg)]/60 backdrop-blur-md flex flex-col gap-y-4 text-left">
+          {/* Genre DNA Table with Scroll Progress Loading Bars */}
+          <div className="w-full border border-[var(--foreground)]/15 rounded-2xl p-5 sm:p-6 md:p-7 bg-[var(--second-bg)]/60 backdrop-blur-md flex flex-col gap-y-5 text-left">
             <div className="flex justify-between items-center text-xs sm:text-sm md:text-base uppercase font-bold tracking-wider text-[var(--foreground)] border-b border-[var(--foreground)]/10 pb-3">
               <span>GENRE DNA</span>
-              <span>BY PLAYTIME</span>
+              <span>BY HOURS PLAYED</span>
             </div>
 
             {genreBreakdown.map((item) => {
@@ -343,15 +364,25 @@ export default function HeroSection({
               const numericHours = parseInt(item.hours) || 0;
 
               return (
-                <div key={item.name} className="flex justify-between items-center text-xs sm:text-sm md:text-base">
-                  <span className="opacity-90 font-medium truncate pr-2">{item.name}</span>
-                  <div className="flex items-center gap-x-2 shrink-0">
-                    <span className="font-bold text-[var(--foreground)] text-sm sm:text-base md:text-lg">
-                      <span data-value={numericPct} className="genre-stat-pct">0</span>%
-                    </span>
-                    <span className="opacity-60 text-xs sm:text-sm">
-                      (<span data-value={numericHours} className="genre-stat-hrs">0</span>h)
-                    </span>
+                <div key={item.name} className="flex flex-col gap-y-2">
+                  <div className="flex justify-between items-center text-xs sm:text-sm md:text-base">
+                    <span className="opacity-90 font-medium truncate pr-2">{item.name}</span>
+                    <div className="flex items-center gap-x-2 shrink-0">
+                      <span className="font-bold text-[var(--foreground)] text-sm sm:text-base md:text-lg">
+                        <span data-value={numericPct} className="genre-stat-pct">0</span>%
+                      </span>
+                      <span className="opacity-60 text-xs sm:text-sm">
+                        - <span data-value={numericHours} className="genre-stat-hrs">0</span>h
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Progress Bar Track */}
+                  <div className="w-full h-1.5 bg-[var(--foreground)]/10 rounded-full overflow-hidden relative">
+                    <div
+                      data-width={item.pct}
+                      className="genre-progress-bar h-full rounded-full bg-gradient-to-r from-violet-500 via-[var(--foreground)] to-cyan-400 w-0"
+                    />
                   </div>
                 </div>
               );

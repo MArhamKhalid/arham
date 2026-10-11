@@ -69,22 +69,36 @@ export default function LibrarySection({
       );
 
       // 3. Initial Library Cards Entrance Animation
-      gsap.fromTo(
+      gsap.set(
         ".stagger-lib-card",
-        { opacity: 0, y: 35, scale: 0.92 },
+        { opacity: 0, yPercent: 20, scale: 0.70 },
+      );
+      
+        const tl = gsap.timeline({
+            
+            scrollTrigger: {
+                trigger:gridRef.current,
+                start: "top center ",
+                // end: "bottom bottom",
+                // scrub: ,
+                // pin: false,
+                toggleActions: "play none none reverse",
+                // markers: true,
+            }
+        });
+      
+      tl.to(
+        ".stagger-lib-card",
         {
           opacity: 1,
-          y: 0,
+          yPercent: 0,
           scale: 1,
-          duration: 0.5,
+          duration: 0.2,
           stagger: 0.035,
-          ease: "back.out(1.2)",
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: "top 88%",
-          },
+          ease:"power2.inOut",
         }
       );
+
     }, sectionRef);
 
     return () => ctx.revert();
@@ -199,7 +213,7 @@ export default function LibrarySection({
                   <span>App ID: #{spotlightGame.appid}</span>
                 </div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[var(--foreground)] group-hover:underline pt-2 flex items-center gap-x-1">
-                  VIEW ON STEAM →
+                  VIEW ON STEAM <i className="fa-solid fa-arrow-right"/>
                 </span>
               </div>
             </div>

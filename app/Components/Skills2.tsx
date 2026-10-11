@@ -79,7 +79,7 @@ const Skills = () => {
         <div className='group w-[75px] h-[75px] 2xs:w-[90px] 2xs:h-[90px] xs:w-[100px] xs:h-[100px] md:w-[150px] md:h-[160px] xl:h-[160px] 8xl:w-[18vh] 8xl:h-[18vh] border-[1px] border-[var(--foreground)]/40 bg-[var(--second-bg)]/30 xl:bg-transparent p-1 md:px-2 md:py-6 rounded-full md:rounded-xl xl:hover:scale-110 2xl:hover:scale-120 duration-300 ease-out' key={i}>
             <div className='flex flex-col justify-center md:justify-between xl:justify-evenly items-center h-full gap-y-2'>
                 <div className='w-[75%] h-auto flex items-center '>
-                    <img src={skillCard.imagePath} alt={skillCard.imagePath} className={` w-full ${
+                    <img src={skillCard.imagePath} alt={skillCard.imagePath} className={` w-full  ${
                     i === 0
                     ? "px-2 md:px-4"
                     : i === 1
@@ -99,7 +99,7 @@ const Skills = () => {
                 </div>
                 
                 {/* Skill Name Font Adjustments */}
-                <span className='hidden md:block text-xs 4xs:text-sm md:text-base xl:text-sm 2xl:text-base 5xl:text-lg text-[var(--second-text-color)] h-auto xl:opacity-0 xl:translate-y-5 xl:group-hover:opacity-100 xl:group-hover:translate-y-0 duration-300 ease-in-out font-Rationale'>
+                <span className='hidden md:block text-xs 4xs:text-sm md:text-base xl:text-sm 2xl:text-base 5xl:text-lg text-[var(--text-color)] h-auto xl:opacity-0 xl:translate-y-5 xl:group-hover:opacity-100 xl:group-hover:translate-y-0 duration-300 ease-in-out font-Rationale'>
                   {skillCard.imageName}
                 </span>
             </div>
