@@ -23,7 +23,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero initialProfileImage={profileImage} />
-      <About />
+       <About />
       <Skills2 />
       <Experience initialExperience={experience} />
       <Showcase initialProjects={projects} />

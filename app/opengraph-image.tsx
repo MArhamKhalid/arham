@@ -16,20 +16,20 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#2b2415",
-          color: "#f8f5ee",
+          background: "#B9E4C9",
+          color: "#172B22",
         }}
       >
-        <div style={{ display: "flex", fontSize: 30, letterSpacing: 6, color: "#c9953c" }}>
+        <div style={{ display: "flex", fontSize: 30, letterSpacing: 6, color: "#172B22", fontWeight: 900 }}>
           PORTFOLIO
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 112, fontWeight: 700, lineHeight: 1 }}>
-            Arham Khalid
+          <div style={{ display: "flex", fontSize: 80, fontWeight: 200, lineHeight: 1, fontFamily: 'NeveraRegular' }}>
+            Muhammad Arham Khalid
           </div>
-          <div style={{ display: "flex", fontSize: 44, marginTop: 24, color: "#c9953c" }}>
-            Frontend Developer
+          <div style={{ display: "flex", fontSize: 44, marginTop: 24, color: "#172B22" }}>
+            Full-Stack Developer
           </div>
           <div style={{ display: "flex", fontSize: 28, marginTop: 20, opacity: 0.8 }}>
             Next.js · React · Tailwind CSS · GSAP

@@ -47,7 +47,7 @@ const About = () => {
 
   return (
     <>
-      <section ref={sectionRef} id="about" className='w-full h-max px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-16 3xl:px-20 7xl:px-25 8xl:px-30 bg-[var(--second-bg)]'>
+      <section ref={sectionRef} id="about" className='w-full h-max px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-16 3xl:px-20 7xl:px-25 8xl:px-30 bg-[var(--second-bg)] overflow-hidden'>
         <div className='w-full max-w-[1600px] mx-auto h-full flex flex-col items-center gap-y-15'>
           
           <div className='w-full h-full flex flex-col 3xl:flex-row 3xl:justify-between items-center 3xl:items-start gap-y-12 3xl:gap-y-0 text-[var(--text-color)]'>

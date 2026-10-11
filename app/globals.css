@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@font-face {
+    font-family: 'NeveraRegular';
+    src: url('/assets/fonts/NeveraRegular-2vlmv.otf') format('truetype');
+}
+/* @font-face {
+    font-family: Audiowide-Regular;
+    src: url('/assets/fonts/Audiowide-Regular.ttf') format('truetype');
+} */
+@font-face {
+    font-family: 'Rationale-Regular';
+    src: url('/assets/fonts/Rationale-Regular.ttf') format('truetype');
+}
+
 @theme {
     --breakpoint-4xs: 360px;
     --breakpoint-3xs: 375px;
@@ -50,18 +63,8 @@
   --banner-second-bg: #DCEBDD;
   --banner-third-bg: #16804A;
   --banner-forth-bg: #B9E4C9;
-}
-@font-face {
-    font-family: 'NeveraRegular';
-    src: url('/assets/fonts/NeveraRegular-2vlmv.otf') format('truetype');
-}
-/* @font-face {
-    font-family: Audiowide-Regular;
-    src: url('/assets/fonts/Audiowide-Regular.ttf') format('truetype');
-} */
-@font-face {
-    font-family: 'Rationale-Regular';
-    src: url('/assets/fonts/Rationale-Regular.ttf') format('truetype');
+  --font-Rationale: 'Rationale-Regular';
+  --font-NeveraRegular: 'NeveraRegular';
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -81,8 +84,8 @@
   --color-text-color: var(--text-color);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-Rationale: 'Rationale-Regular';
-  --font-NeveraRegular: 'NeveraRegular';
+  --font-Rationale: var(--font-Rationale);
+  --font-NeveraRegular: var(--font-NeveraRegular);
 }
 
  [data-theme="dark"] {
@@ -144,6 +147,7 @@ body {
         opacity: 0.50;
     }
 }
+
 ::-webkit-scrollbar{
     width: 4px;
     /* display: none; */
@@ -157,6 +161,7 @@ body {
 ::-webkit-scrollbar-track{
     background-color: var(--text-color);
     width: 50px;
+    
 }
  #preloader{
     background: var(--second-bg) ;
