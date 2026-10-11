@@ -1,4 +1,4 @@
-"use client";
+
 import Banner from "../Components/banner/Banner";
 import Experience from "../Components/Experience";
 import InnerPage from "../Components/InnerPage";
