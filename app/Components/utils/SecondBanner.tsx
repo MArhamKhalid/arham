@@ -96,7 +96,7 @@ const Banner = ({
 
         {/* Right Side Container */}
         <div className="w-full 2xl:w-[50%] bg-[var(--second-bg)]/10 p-2 rounded-3xl border border-[var(--foreground)]/15 shadow-2xl backdrop-blur-md">
-          <Form />
+          <Form style=''/>
         </div>
 
       </div>
