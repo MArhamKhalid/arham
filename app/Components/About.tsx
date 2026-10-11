@@ -1,74 +1,75 @@
-import React from 'react'
+"use client";
+
+import { useRef } from 'react'
+import Image from 'next/image'
+import { useGsapSection, show, countUp, zeroCount } from './utils/animations'
 
 const aboutcards = [
-  {
-    cardIcon:"fa-solid fa-code",
-    cardName: "3+",
-    cardDescription:"Real projects"
-  },
-  {
-    cardIcon:"fa-solid fa-graduation-cap",
-    cardName: "1+",
-    cardDescription:"Internship"
-  },
-  {
-    cardIcon:"fa-regular fa-star",
-    cardName: "2+",
-    cardDescription:"Months of Experience"
-  },
-  {
-    cardIcon:"fa-regular fa-heart",
-    cardName: "100%",
-    cardDescription:"Passion"
-  },
+  { cardIcon: "fa-solid fa-code", value: 3, suffix: "+", cardDescription: "Real projects" },
+  { cardIcon: "fa-solid fa-graduation-cap", value: 1, suffix: "+", cardDescription: "Internship" },
+  { cardIcon: "fa-regular fa-star", value: 2, suffix: "+", cardDescription: "Months of Experience" },
+  { cardIcon: "fa-regular fa-heart", value: 100, suffix: "%", cardDescription: "Passion" },
 ]
 
 const items = [
-  {
-    cardDescription:"build responsive websites"
-  },
-  {
-    cardDescription:"work with modern technologies"
-  },
-  {
-    cardDescription:"create clean & modern UI"
-  },
-  {
-    cardDescription:"Always learn & improve"
-  },
+  { cardDescription: "build responsive websites" },
+  { cardDescription: "work with modern technologies" },
+  { cardDescription: "create clean & modern UI" },
+  { cardDescription: "Always learn & improve" },
 ]
 
 const About = () => {
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useGsapSection(sectionRef, ({ q, hide, onReady }) => {
+    const head = hide(q(".ab-head > *"), { y: 36 })
+    const info = hide(q(".ab-info"), { x: -50 })
+    const photo = hide(q(".ab-photo"), { y: 60, scale: 0.94 })
+    const todoBox = hide(q(".ab-todo-box"), { x: 50 })
+    const todos = hide(q(".ab-todo"), { x: 30 })
+    const stats = hide(q(".ab-stat"), { y: 40, scale: 0.92 })
+    const nums = q(".ab-num")
+    nums.forEach(zeroCount)
+
+    onReady(() => {
+      show(head, { stagger: 0.12, trigger: q(".ab-left")[0], start: "top 80%" })
+      show(info, { delay: 0.15, trigger: q(".ab-info")[0], start: "top 88%" })
+      show(photo, { duration: 1.1, trigger: q(".ab-photo")[0], start: "top 85%" })
+      show(todoBox, { trigger: q(".ab-right")[0], start: "top 85%" })
+      show(todos, { stagger: 0.1, delay: 0.25, duration: 0.7, trigger: q(".ab-todo-box")[0], start: "top 85%" })
+      show(stats, { stagger: 0.12, duration: 0.8, ease: "back.out(1.5)", trigger: q(".ab-stats")[0], start: "top 88%" })
+
+      nums.forEach((el) => {
+        countUp(el, Number(el.dataset.to), { trigger: el, start: "top 92%" })
+      })
+    })
+  }, [])
+
   return (
     <>
-      <section className='w-full h-max px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-16 3xl:px-20 7xl:px-25 8xl:px-30 bg-[var(--second-bg)]'>
+      <section ref={sectionRef} id="about" className='w-full h-max px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-16 3xl:px-20 7xl:px-25 8xl:px-30 bg-[var(--second-bg)]'>
         <div className='w-full max-w-[1600px] mx-auto h-full flex flex-col items-center gap-y-15'>
           
-          {/* Main Grid Container */}
           <div className='w-full h-full flex flex-col 3xl:flex-row 3xl:justify-between items-center 3xl:items-start gap-y-12 3xl:gap-y-0 text-[var(--text-color)]'>
             
-            {/* Left Column: Heading & Description */}
-            <div className='w-full 3xl:w-[32%] h-max flex flex-col justify-between items-start gap-y-8 4xl:gap-y-13 5xl:gap-y-21 '>
-              <div className='w-full flex flex-col gap-y-2 lg:gap-y-3'>
-                
-                {/* Sub-label font size adjusted */}
+            {/* Left Column */}
+            <div className='ab-left w-full 3xl:w-[32%] h-max flex flex-col justify-between items-start gap-y-8 4xl:gap-y-13 5xl:gap-y-21 '>
+              <div className='ab-head w-full flex flex-col gap-y-2 lg:gap-y-3'>
                 <span className="text-xs 4xs:text-sm md:text-base 2xl:text-sm 5xl:text-base capitalize text-[var(--foreground)] font-medium font-Rationale tracking-wide">
                   about me
                 </span>
 
-                {/* Main Heading Font & Line-Height Recalibrated */}
                 <h2 className="heading text-3xl 4xs:text-4xl 2xs:text-[36px] xs:text-[40px] mobile:text-[40px] md:text-6xl lg:text-7xl xl:text-7xl 3xl:text-[46px] 4xl:text-[55px] 5xl:text-[50px] 7xl:text-6xl font-bold text-[var(--second-text-color)] capitalize leading-[36px] 4xs:leading-[44px] 2xs:leading-[48px] xs:leading-[52px] mobile:leading-[56px] md:leading-[68px] lg:leading-[78px] xl:leading-[68px] 3xl:leading-[52px] 4xl:leading-[56px] 5xl:leading-[64px] 8xl:leading-[76px] font-NeveraRegular">
                   Turning ideas<br/>into <span className='text-[var(--foreground)]'>reality</span>
                 </h2>
 
-                {/* Paragraph Font & Line-Height Adjustments */}
                 <p className="heading text-xs 4xs:text-sm mobile:text-base md:text-lg xl:text-base 3xl:text-xs 4xl:text-sm 5xl:text-base 8xl:text-lg text-[var(--second-text-color)] max-w-full mobile:max-w-[450px] md:max-w-[650px] lg:max-w-full mt-3 3xl:mt-1 leading-[18px] 4xs:leading-[20px] mobile:leading-[22px] md:leading-[26px] 3xl:leading-[20px] 5xl:leading-[24px] font-Rationale">
                   I'm a passionate Frontend Developer who loves creating modern, user-friendly and visually appealing websites. I enjoy turning ideas into real products and constantly learning new technologies to improve my skills.
                 </p>
               </div>
 
               {/* Info Box */}
-              <div className='w-full flex flex-col gap-y-3.5 bg-[var(--background)]/5 px-5 4xs:px-6 py-4 rounded-2xl border border-[var(--foreground)]/50 backdrop-blur-sm'>
+              <div className='ab-info w-full flex flex-col gap-y-3.5 bg-[var(--background)]/5 px-5 4xs:px-6 py-4 rounded-2xl border border-[var(--foreground)]/50 backdrop-blur-sm'>
                 <div className='flex items-center gap-x-3 text-xs 4xs:text-sm md:text-base 2xl:text-sm 5xl:text-base text-[var(--second-text-color)] font-BebasNeue tracking-wide'>
                   <i className="text-[var(--foreground)] text-base md:text-lg fa-solid fa-location-dot"></i>
                   <span>Pakistan</span>
@@ -94,43 +95,44 @@ const About = () => {
               </div>
             </div>
 
-            {/* Center Column: Character Image Card */}
-            <div className='relative w-full 3xl:w-[30%] h-[480px] 4xl:h-[520px] 5xl:h-[560px] hidden 3xl:flex flex-col justify-end items-center overflow-hidden rounded-3xl border border-[var(--foreground)]/30 bg-gradient-to-b from-[var(--background)]/20 to-[var(--background)]/60 shadow-2xl backdrop-blur-md p-6 pb-0 group'>
+            {/* Center Column: Photo card */}
+            <div className='ab-photo relative w-full 3xl:w-[30%] h-[480px] 4xl:h-[520px] 5xl:h-[560px] hidden 3xl:flex flex-col justify-end items-center overflow-hidden rounded-3xl border border-[var(--foreground)]/30 bg-gradient-to-b from-[var(--background)]/20 to-[var(--background)]/60 shadow-2xl backdrop-blur-md p-6 pb-0 group'>
               <div className='absolute w-48 h-48 bg-[var(--foreground)]/20 rounded-full blur-3xl -top-10 -right-10 group-hover:bg-[var(--foreground)]/30 transition-all duration-500'></div>
               <div className='absolute w-full h-[60%] rounded-2xl bg-gradient-to-t from-[var(--foreground)]/10 to-transparent bottom-0'></div>
               
-              <img 
+              <Image 
                 src="/assets/img/arham3 no background.png" 
-                alt="Muhammad Arham Khalid" 
+                alt="Muhammad Arham Khalid, Frontend Developer"
+                width={640}
+                height={800}
+                sizes="480px"
                 className='w-auto h-[100%] object-cover object-bottom z-10 relative drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-500' 
               />
             </div>
 
-            {/* Right Column: What I Do & Stats Cards */}
-            <div className='w-full 3xl:w-[33%] h-max flex flex-col gap-y-8'>
+            {/* Right Column */}
+            <div className='ab-right w-full 3xl:w-[33%] h-max flex flex-col gap-y-8'>
               
-              {/* What I Do Checklist Box */}
-              <div className='w-full flex flex-col gap-y-4 bg-[var(--background)]/5 p-5 4xs:p-6 rounded-2xl border border-[var(--foreground)]/50 backdrop-blur-sm'>
+              <div className='ab-todo-box w-full flex flex-col gap-y-4 bg-[var(--background)]/5 p-5 4xs:p-6 rounded-2xl border border-[var(--foreground)]/50 backdrop-blur-sm'>
                 <h3 className='capitalize text-[var(--foreground)] text-xl 4xs:text-2xl md:text-3xl 2xl:text-2xl 5xl:text-3xl font-bold font-BebasNeue tracking-wide'>
                   What I Do
                 </h3>
                 <div className='grid grid-cols-1 md:grid-cols-2 3xl:grid-cols-1 gap-3'>
                   {items.map((item, i) => (
-                    <div className='flex items-center gap-x-3 bg-[var(--second-bg)]/60 px-4 py-2.5 rounded-xl border border-[var(--foreground)]/40' key={i}>
+                    <div className='ab-todo flex items-center gap-x-3 bg-[var(--second-bg)]/60 px-4 py-2.5 rounded-xl border border-[var(--foreground)]/40' key={i}>
                       <i className="fa-solid fa-check text-[var(--foreground)] text-xs 4xs:text-sm"></i>
-                      <h4 className='text-[var(--second-text-color)] capitalize text-xs 4xs:text-sm md:text-base font-Rationale'>
+                      <p className='text-[var(--second-text-color)] capitalize text-xs 4xs:text-sm md:text-base font-Rationale'>
                         {item.cardDescription}
-                      </h4>
+                      </p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Stat Cards Grid */}
-              <div className='w-full grid grid-cols-1 sm:grid-cols-2 gap-4'>
+              <div className='ab-stats w-full grid grid-cols-1 sm:grid-cols-2 gap-4'>
                 {aboutcards.map((aboutcard, i) => (
                   <div 
-                    className={`group w-full border border-[var(--foreground)]/50 bg-[var(--background)]/10 hover:border-[var(--foreground)] rounded-2xl p-4 4xs:p-5 flex items-center gap-x-4 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl backdrop-blur-sm ${
+                    className={`ab-stat group w-full border border-[var(--foreground)]/50 bg-[var(--background)]/10 hover:border-[var(--foreground)] rounded-2xl p-4 4xs:p-5 flex items-center gap-x-4 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl backdrop-blur-sm ${
                       i === 2
                       ? "flex 3xl:hidden 5xl:flex"
                       : i === 3
@@ -144,7 +146,7 @@ const About = () => {
                     </div>
                     <div className='flex flex-col justify-center'>
                       <span className='text-lg 4xs:text-xl md:text-2xl font-bold font-BebasNeue text-[var(--second-text-color)] group-hover:text-[var(--foreground)] transition-colors'>
-                        {aboutcard.cardName}
+                        <span className="ab-num" data-to={aboutcard.value}>{aboutcard.value}</span>{aboutcard.suffix}
                       </span>
                       <p className='capitalize text-[11px] 4xs:text-xs md:text-sm text-[var(--second-text-color)]/70 font-Rationale tracking-wide'>
                         {aboutcard.cardDescription}

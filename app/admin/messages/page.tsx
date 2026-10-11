@@ -74,16 +74,16 @@ export default function MessagesAdmin() {
   const unreadCount = messages.filter((m) => !m.isRead).length;
 
   return (
-    <section className="w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] relative">
+    <section className="w-full h-max lg:h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[75px] relative">
       <DotsBackground />
 
       <div className="w-full h-full bg-[var(--second-bg)] text-[var(--text-color)] px-4 md:px-10 py-10 rounded-lg relative z-10 flex flex-col">
 
         {/* Header */}
         <div className="shrink-0 mb-6 text-[var(--second-text-color)]">
-          <Link href="/admin" className="text-sm text-gray-500 hover:underline mb-2 inline-block">
-            ← Back to Dashboard
-          </Link>
+            <Link href="/admin" className="text-sm text-gray-500 hover:underline mb-2 inline-block">
+              <i className="fa-solid fa-arrow-left shrink-0"></i>  Back to Dashboard
+            </Link>
           <h1 className="text-xl sm:text-2xl md:text-3xl font-bold flex items-center gap-2">
             <span>Messages</span>
             {loading ? (
@@ -106,7 +106,7 @@ export default function MessagesAdmin() {
             {/* Skeleton for Left List */}
             <div className="w-full md:w-[380px] shrink-0 flex flex-col gap-2">
               {Array.from({ length: 1 }).map((_, i) => (
-                <div key={i} className="bg-[var(--background)] rounded-xl p-4 flex flex-col gap-2 animate-pulse">
+                <div key={i} className="bg-[var(--background)] rounded-xl p-4 flex flex-col gap-2 ">
                   <div className="flex justify-between items-center">
                     <div className="w-24 h-4 bg-gray-500/20 rounded"></div>
                     <div className="w-16 h-3 bg-gray-500/20 rounded"></div>
@@ -118,7 +118,7 @@ export default function MessagesAdmin() {
             </div>
 
             {/* Skeleton for Right Detail Pane */}
-            <div className="flex-1 bg-[var(--background)] rounded-xl p-5 md:p-6 hidden md:flex flex-col justify-center items-center animate-pulse">
+            <div className="flex-1 bg-[var(--background)] rounded-xl p-5 md:p-6 hidden md:flex flex-col justify-center items-center ">
               <div className="w-48 h-4 bg-gray-500/20 rounded"></div>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function MessagesAdmin() {
                     key={msg.id}
                     onClick={() => handleOpen(msg.id)}
                     disabled={isProcessing}
-                    className={`text-left bg-[var(--background)] rounded-xl p-4 flex flex-col gap-1 duration-300 border
+                    className={`text-left bg-[var(--background)] rounded-xl p-4 flex flex-col gap-1 duration-300 border cursor-pointer
                       ${isSelected ? "border-[var(--foreground)]" : "border-transparent hover:border-[var(--foreground)]/30"}
                       disabled:opacity-40`}
                   >
@@ -212,7 +212,7 @@ export default function MessagesAdmin() {
                   <p className="text-sm leading-relaxed whitespace-pre-wrap">{selected.message}</p>
                 </>
               ) : (
-                <p className="text-sm text-gray-400">Select a message to read it</p>
+                <p className="text-sm ">Select a message to read it</p>
               )}
             </div>
 

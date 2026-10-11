@@ -54,7 +54,7 @@ export default function ServicesAdmin() {
   );
 
   return (
-    <section className="w-full h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] relative">
+    <section className="w-full h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[75px] relative">
       <DotsBackground />
 
       <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-4 md:py-10 rounded-lg relative z-10 flex flex-col">
@@ -62,7 +62,7 @@ export default function ServicesAdmin() {
         <div className="flex flex-col gap-4 mb-0 md:mb-6 sm:mb-8 pb-6 lg:flex-row lg:justify-between lg:items-center shrink-0">
           <div>
             <Link href="/admin" className="text-sm text-gray-500 hover:underline mb-2 inline-block">
-              ← Back to Dashboard
+              <i className="fa-solid fa-arrow-left shrink-0"></i>  Back to Dashboard
             </Link>
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Manage Services</h1>
             <p className="text-xs sm:text-sm mt-1">
@@ -86,14 +86,14 @@ export default function ServicesAdmin() {
               href="/admin/services/new"
               className="bg-[var(--foreground)] text-[var(--text-color)] px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium text-center whitespace-nowrap"
             >
-              + Add New Service
+              <i className="fa-solid fa-plus shrink-0"></i>  Add New Service
             </Link>
           </div>
         </div>
 
         {loading ? (
           /* Cards ki list ke liye Skeleton / Pulse Animation */
-          <div className="flex flex-col gap-3 animate-pulse">
+          <div className="flex flex-col gap-3 ">
             {[1].map((item) => (
               <div key={item} className="bg-[var(--background)] rounded-xl p-4 flex items-center gap-4">
                 <div className="w-12 h-12 rounded-full bg-gray-500/20 shrink-0"></div>

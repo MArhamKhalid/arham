@@ -1,6 +1,13 @@
 import Banner from "../Components/banner/Banner";
 import About from "../Components/About";
 import InnerPage from "../Components/InnerPage";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "About Me",
+  description: "Learn about Arham Khalid, a Frontend Developer from Pakistan with a Software Engineering diploma, and how he builds modern, user-friendly websites.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

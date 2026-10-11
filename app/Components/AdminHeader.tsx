@@ -115,7 +115,7 @@ export default function AdminHeader() {
                   className={`relative flex items-center gap-x-3 px-3 py-2.5 rounded-xl duration-200 text-sm
                     ${isActive
                       ? "bg-[var(--foreground)] text-[var(--second-bg)] font-medium"
-                      : "hover:bg-[var(--foreground)] hover:text-[var(--text-color)]"}`}
+                      : "hover:bg-[var(--foreground)] hover:text-[var(--second-bg)]"}`}
                 >
                   <i className={`${link.icon} text-base shrink-0 w-5 text-center`}></i>
                   <span className={`whitespace-nowrap duration-200 ${isSidebarOpen ? "opacity-100" : "opacity-0"}`}>
@@ -150,7 +150,7 @@ export default function AdminHeader() {
             </span>
             <button
               onClick={handleLogout}
-              className={`ml-auto hover:text-red-500 duration-200 shrink-0 ${isSidebarOpen ? "opacity-100" : "opacity-0 w-0"}`}
+              className={`ml-auto hover:text-red-500 duration-200 shrink-0 cursor-pointer ${isSidebarOpen ? "opacity-100" : "opacity-0 w-0"}`}
             >
               <i className="fa-solid fa-right-from-bracket"></i>
             </button>

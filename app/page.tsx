@@ -8,16 +8,27 @@ import Showcase from "./Components/Showcase";
 import Services from "./Components/Services";
 import Contact from "./Components/Contact";
 
-export default function Home() {
+import { getPublishedProjects, getPublishedServices, getPublishedExperience, getProfileImage } from "@/lib/data";
+
+export const revalidate = 300; // har 5 minute mein fresh (admin change par turant, neeche dekhein)
+
+export default async function HomePage() {
+  const [projects, services, experience, profileImage] = await Promise.all([
+    getPublishedProjects(),
+    getPublishedServices(),
+    getPublishedExperience(),
+    getProfileImage(),
+  ]);
+
   return (
     <>
-    <Hero/>
-    <About/>
-    <Skills2/>
-    <Experience/>
-    <Showcase/>
-    <Services/>
-    <Contact/>
+      <Hero initialProfileImage={profileImage} />
+      <About />
+      <Skills2 />
+      <Experience initialExperience={experience} />
+      <Showcase initialProjects={projects} />
+      <Services initialServices={services} initialProjectCount={projects?.length} />
+      <Contact/>
     </>
   );
 }

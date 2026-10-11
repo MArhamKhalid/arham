@@ -1,6 +1,13 @@
 import Banner from "../Components/banner/Banner";
 import Skills2 from "./Skills2";
 import Skills from "../Components/Skills";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Skills & Technologies",
+  description: "Technologies Arham Khalid works with: HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, GSAP and Figma.",
+  path: "/skill",
+});
 
 export default function SkillsPage() {
   return (

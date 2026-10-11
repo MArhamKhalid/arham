@@ -9,9 +9,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "No file provided" }, { status: 400 });
   }
 
-  const blob = await put(file.name, file, {
-    access: "public",
-  });
+ 
+  const blob = await put(file.name, file, { access: "public", addRandomSuffix: true });
 
   return NextResponse.json({ url: blob.url });
 }

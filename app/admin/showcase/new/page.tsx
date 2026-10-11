@@ -124,10 +124,10 @@ function AddEditProjectForm() {
             <div className="grid md:grid-cols-2 gap-3 bg-[var(--second-bg)] md:bg-transparent px-4 py-4 md:py-6 rounded-xl animate-pulse">
               <div className="h-10 bg-gray-500/20 rounded w-full"></div>
               <div className="h-10 bg-gray-500/20 rounded w-full"></div>
-              <div className="h-16 bg-gray-500/20 rounded w-full"></div>
               <div className="h-10 bg-gray-500/20 rounded w-full"></div>
               <div className="h-10 bg-gray-500/20 rounded w-full"></div>
-              <div className="h-10 bg-gray-500/20 rounded w-28"></div>
+              <div className="h-10 bg-gray-500/20 rounded w-full"></div>
+              <div className="h-10 bg-gray-500/20 rounded w-full"></div>
             </div>
           ) : (
             <form

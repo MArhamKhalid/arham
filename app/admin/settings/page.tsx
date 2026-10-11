@@ -166,15 +166,15 @@ export default function SettingsPage() {
   }
 
   return (
-    <section className="w-full h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] relative">
+    <section className="w-full h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[75px] relative">
       <DotsBackground />
 
       <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-10 rounded-lg relative z-10 flex flex-col">
 
         <div className="shrink-0 mb-4 md:mb-8">
-          <Link href="/admin" className="text-sm text-gray-500 hover:underline mb-2 inline-block">
-            ← Back to Dashboard
-          </Link>
+            <Link href="/admin" className="text-sm text-gray-500 hover:underline mb-2 inline-block">
+              <i className="fa-solid fa-arrow-left shrink-0"></i>  Back to Dashboard
+            </Link>
           <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Settings</h1>
           <p className="text-xs sm:text-sm mt-1">
             Manage your site configuration, social links, and account security.

@@ -33,9 +33,9 @@ export default function AddNewSelector() {
       <DotsBackground />
       <div className="w-full max-w-3xl z-10">
 
-        <Link href="/admin" className="text-sm text-gray-500 hover:underline mb-6 inline-block">
-          ← Back to Dashboard
-        </Link>
+            <Link href="/admin" className="text-sm  hover:underline mb-2 inline-block">
+              <i className="fa-solid fa-arrow-left shrink-0"></i>  Back to Dashboard
+            </Link>
 
         <h1 className="text-2xl md:text-3xl font-bold mb-2 text-[var(--text-color)]">
           What do you want to add?

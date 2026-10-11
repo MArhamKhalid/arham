@@ -51,7 +51,9 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
             {showAdminHeader ? (
               <div className="relative w-full">
                 <AdminHeader />
-                {children}
+                <main id="main-content">
+                  {children}
+                </main>
               </div>
             ) : (
               children

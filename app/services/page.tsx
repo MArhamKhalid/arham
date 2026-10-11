@@ -1,6 +1,13 @@
 import Banner from "../Components/banner/Banner";
 import Services from "../Components/Services";
 import InnerPage from "../Components/InnerPage";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Services",
+  description: "Web development, UI/UX design, responsive design, performance optimization and website maintenance services by Arham Khalid.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

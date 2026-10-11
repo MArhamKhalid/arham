@@ -91,7 +91,7 @@ function AddEditExperienceForm() {
               <div className="h-20 bg-gray-500/20 rounded w-full md:col-span-2"></div>
               <div className="h-10 bg-gray-500/20 rounded w-full"></div>
               <div className="h-10 bg-gray-500/20 rounded w-full"></div>
-              <div className="h-10 bg-gray-500/20 rounded w-28"></div>
+              <div className="h-10 bg-gray-500/20 rounded w-full"></div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-3 bg-[var(--second-bg)] md:bg-transparent px-4 py-4 md:px-0 rounded-xl">

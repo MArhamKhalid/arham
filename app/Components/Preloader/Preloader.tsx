@@ -80,9 +80,12 @@ const Preloader = () => {
           y: "-100%",
           duration: 0.9,
           ease: "power4.inOut",
+          onStart: () => {
+            (window as any).__preloaderDone = true;
+            window.dispatchEvent(new Event("preloader:done"));
+          },
           onComplete: () => {
             setIsLoading(false);
-            window.dispatchEvent(new Event("preloader:done"));
           },
         });
       }, 400);

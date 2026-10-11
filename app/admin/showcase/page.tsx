@@ -21,6 +21,7 @@ export default function ShowcaseAdmin() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const [imagesLoaded, setImagesLoaded] = useState(false);
   const [processingId, setProcessingId] = useState<number | null>(null);
   const isPageActive = useRef(null);
 
@@ -30,17 +31,56 @@ export default function ShowcaseAdmin() {
 
   const fetchProjects = async () => {
     setLoading(true);
+    setImagesLoaded(false);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 3000));
       const res = await fetch("/api/projects");
       const data = await res.json();
       setProjects(data);
+      
+      // Agar projects empty hain toh loading turant khatam kar do
+      if (data.length === 0) {
+        setLoading(false);
+        setImagesLoaded(true);
+      }
     } catch (error) {
       console.error("Failed to fetch projects", error);
-    } finally {
       setLoading(false);
+      setImagesLoaded(true);
     }
   };
+
+  // Jab projects state update ho jaye toh images ke load hone ka track rakhein
+  useEffect(() => {
+    if (projects.length === 0) return;
+
+    let loadedCount = 0;
+    const totalImages = projects.length;
+
+    projects.forEach((project) => {
+      if (!project.imagePath) {
+        loadedCount++;
+        if (loadedCount === totalImages) setImagesLoaded(true);
+        return;
+      }
+
+      const img = new Image();
+      img.src = project.imagePath;
+      img.onload = () => {
+        loadedCount++;
+        if (loadedCount === totalImages) {
+          setImagesLoaded(true);
+          setLoading(false);
+        }
+      };
+      img.onerror = () => {
+        loadedCount++; // Error hone par bhi count aage barhayein taaki stuck na ho
+        if (loadedCount === totalImages) {
+          setImagesLoaded(true);
+          setLoading(false);
+        }
+      };
+    });
+  }, [projects]);
 
   const handleDelete = async (id: number) => {
     setProcessingId(id);
@@ -82,12 +122,14 @@ export default function ShowcaseAdmin() {
     }
 
     return () => {
-        document.body.style.overflow = "";
+      document.body.style.overflow = "";
     };
-}, [isPageActive]);
+  }, [isPageActive]);
+
+  const isShowSkeleton = loading || !imagesLoaded;
 
   return (
-    <section ref={isPageActive} className="w-full h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[90px] relative">
+    <section ref={isPageActive} className="w-full h-dvh bg-[var(--background)] text-[var(--text-color)] px-4 pb-30 pt-15 3xs:pt-20 2xs:pt-25 xs:pt-30 xs:pb-30 sm:px-6 sm:py-8 md:pl-[85px] md:pt-[90px] md:pb-[75px] relative">
       <DotsBackground />
 
       <div className="w-full h-full bg-[var(--second-bg)] text-[var(--second-text-color)] px-4 md:px-10 py-4 lg:py-10 rounded-lg relative z-10 flex flex-col">
@@ -95,6 +137,9 @@ export default function ShowcaseAdmin() {
         {/* Header row */}
         <div className="flex flex-col gap-4 mb-0 sm:mb-8 pb-6 lg:flex-row lg:justify-between lg:items-center shrink-0">
           <div>
+            <Link href="/admin" className="text-sm text-gray-500 hover:underline mb-2 inline-block">
+              <i className="fa-solid fa-arrow-left shrink-0"></i>  Back to Dashboard
+            </Link>
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold">Project Showcase</h1>
             <p className="text-xs sm:text-sm mt-1">
               Manage your portfolio projects. Add, edit or remove projects from showcase.
@@ -111,14 +156,13 @@ export default function ShowcaseAdmin() {
                 onChange={(e) => setSearch(e.target.value)}
                 className="outline-none bg-transparent text-sm w-full sm:w-48"
               />
-              
             </div>
 
             <Link
               href="/admin/showcase/new"
-              className="bg-[var(--foreground)] text-[var(--background)] px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium text-center whitespace-nowrap"
+              className="bg-[var(--foreground)] text-[var(--text-color)] px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium text-center whitespace-nowrap"
             >
-              + Add New Project
+              <i className="fa-solid fa-plus shrink-0"></i> Add New Project
             </Link>
           </div>
         </div>
@@ -141,29 +185,28 @@ export default function ShowcaseAdmin() {
             </thead>
 
             <tbody>
-              {loading ? (
-                /* Sirf data row children par skeleton animation */
+              {isShowSkeleton ? (
                 [1].map((item) => (
                   <tr key={item} className="border-b border-[var(--foreground)]/30 text-sm text-center animate-pulse">
                     <td className="py-4 px-4">
                       <div className="flex justify-center">
-                        <div className="w-16 h-11 lg:w-20 lg:h-14 bg-gray-500/20 rounded-lg"></div>
+                        <div className="w-24 h-11 lg:w-19 lg:h-14 bg-gray-500/20 rounded-lg"></div>
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="h-4 bg-gray-500/20 rounded w-3/4 mx-auto"></div>
+                      <div className="h-5 bg-gray-500/20 rounded w-2/5 mx-auto"></div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="h-6 w-20 bg-gray-500/20 rounded-full mx-auto"></div>
+                      <div className="h-5 w-36 bg-gray-500/20 rounded-full mx-auto"></div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="h-6 w-16 bg-gray-500/20 rounded-full mx-auto"></div>
+                      <div className="h-5 w-24 bg-gray-500/20 rounded-full mx-auto"></div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="h-8 w-24 bg-gray-500/20 rounded mx-auto"></div>
+                      <div className="h-9 w-24 bg-gray-500/20 rounded-xl mx-auto"></div>
                     </td>
                     <td className="py-3 px-4">
-                      <div className="h-6 w-16 bg-gray-500/20 rounded mx-auto"></div>
+                      <div className="h-5 w-24 bg-gray-500/20 rounded-full mx-auto"></div>
                     </td>
                   </tr>
                 ))
@@ -249,7 +292,7 @@ export default function ShowcaseAdmin() {
             </tbody>
           </table>
 
-          {!loading && filteredProjects.length === 0 && (
+          {!isShowSkeleton && filteredProjects.length === 0 && (
             <p className="text-center text-gray-400 py-10">No projects found.</p>
           )}
         </div>
@@ -259,9 +302,8 @@ export default function ShowcaseAdmin() {
           data-lenis-prevent
           className="flex flex-col gap-3 md:hidden overflow-y-auto overscroll-contain max-h-[70vh] pr-1"
         >
-          {loading ? (
-            /* Sirf mobile card children par skeleton animation */
-            [1, 2, 3].map((item) => (
+          {isShowSkeleton ? (
+            [1].map((item) => (
               <div key={item} className="bg-[var(--background)] rounded-2xl p-3 flex gap-3 border border-[var(--foreground)]/10 animate-pulse">
                 <div className="w-24 h-24 bg-gray-500/20 rounded-xl shrink-0"></div>
                 <div className="flex-1 flex flex-col justify-between gap-2">
@@ -356,7 +398,7 @@ export default function ShowcaseAdmin() {
             })
           )}
 
-          {!loading && filteredProjects.length === 0 && (
+          {!isShowSkeleton && filteredProjects.length === 0 && (
             <p className="text-center text-gray-400 py-10">No projects found.</p>
           )}
         </div>
