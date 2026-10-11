@@ -7,6 +7,8 @@ import { useState, useEffect, useRef } from 'react'
 import { usePageReady } from './PageReadyContext';
 import { useGsapSection, show } from './utils/animations';
 
+
+
 type Project = {
   id: number;
   projectName: string;
