@@ -180,7 +180,7 @@ useEffect(() => {
           </div>
           <button onClick={openSidebar} className="w-max text-xl 2xs:text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-bars-staggered rotate-180"></i></button>
           <div className="hidden lg:flex justify-end w-max h-max relative ">
-            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 2xl:gap-x-10 4xl:gap-x-12 5xl:gap-x-15 9xl:gap-x-18 flex justify-between items-center px-8.5 py-6 2xl:py-3.5 3xl:py-4.5 4xl:py-5 5xl:py-6 9xl:py-8 rounded-[50px] shadow-[0_0_30px_var(--foreground)] lg:bg-[var(--background)]" >
+            <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 2xl:gap-x-10 4xl:gap-x-12 9xl:gap-x-15 flex justify-between items-center px-8.5 py-6 2xl:py-3.5 3xl:py-4.5 4xl:py-5 5xl:py-6 9xl:py-8 rounded-[50px] shadow-[0_0_30px_var(--foreground)] lg:bg-[var(--background)]" >
               {navLinks.map((navLink, i) => {
                 const isActive = pathname === navLink.href;
                 return (
