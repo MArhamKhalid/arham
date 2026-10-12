@@ -122,13 +122,13 @@ const Hero = ({ initialProfileImage }: HeroProps) => {
 
             <div className='hero-item w-full mobile:max-w-[450px] sm:max-w-[700px] md:max-w-[650px] lg:max-w-full 5xl:max-w-[38vw] 6xl:max-w-[36vw] 7xl:max-w-[34vw] 8xl:max-w-[32vw]'>
                 <p className='text-xs 4xs:text-sm mobile:text-base md:text-lg 2xl:text-sm 4xl:text-base 7xl:text-lg 9xl:text-xl leading-[18px] 4xs:leading-[20px] mobile:leading-[22px] md:leading-[26px] 2xl:leading-[20px] 4xl:leading-[24px] 7xl:leading-[28px] font-Rationale'>
-                    I build digital experiences that don't just look good — they feel good to use. Clean design, smooth interactions, and modern technology come together in every project I create.
-                    On this website, you'll find a <Link href="/showcase" className='text-[var(--foreground)] font-bold'>Showcase</Link> section to see my previous project, which demonstrate my skills and enthusiasm. I'm always excited to explore new ideas and collaborations.
+                    I build digital experiences that don't just look good — they feel good to use. Clean design, smooth interactions.
+                    On this website, you'll find a <Link href="/showcase" className='text-[var(--foreground)] font-bold'>Showcase</Link> section to see my previous project.
                     Join me on this journey and let's see what we can achieve together!
                 </p>
             </div>
 
-            <ContactSocialLinks style='mt-0 hero-item' AnchorStyle=' px-3 2xs:px-5 py-3' NameText='' IconStyle=''/>
+            <ContactSocialLinks style='mt-0 hero-item' AnchorStyle=' px-3 2xs:px-5 py-3' NameText='hidden' IconStyle=''/>
 
             <div className="hero-item btn-group max-w-[250px] 4xs:max-w-[300px] md:max-w-[410px] 2xl:max-w-[300px] 3xl:max-w-[330px] 4xl:max-w-[360px] 5xl:max-w-[390px] 6xl:max-w-[400px] 7xl:max-w-[410px] 8xl:max-w-[450px] h-max flex flex-row justify-between 2xl:justify-start gap-x-4 2xl:gap-x-8 3xl:gap-x-7 4xl:gap-x-6 7xl:justify-between">
                 {btnItems.map((btnItem, i) => (

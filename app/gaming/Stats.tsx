@@ -1,13 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useRef } from "react";
+import SteamImage from "./SteamImage";
+import { useGsapSection, show, zeroCounters, animateCounters } from "../Components/utils/animations";
 import type { SteamData, SteamGame } from "@/lib/steam";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 type StatsProps = {
   steamData: SteamData;
@@ -16,90 +12,58 @@ type StatsProps = {
   setSelectedGame: (game: SteamGame) => void;
 };
 
-export default function StatsSection({
-  steamData,
-  cs2Game,
-  totalPlaytimeHours,
-  setSelectedGame,
-}: StatsProps) {
+const fmt = (n: number) => n.toLocaleString("en-US");
+
+export default function StatsSection({ steamData, cs2Game, totalPlaytimeHours, setSelectedGame }: StatsProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
-  const cs2Hours = cs2Game?.hours || 1055;
+  const cs2Hours = Math.round(cs2Game?.hours || 1055);
+  const totalHours = Math.round(totalPlaytimeHours);
   const gamesCount = steamData.gamesOwned ?? steamData.library.length;
   const memberYear = parseInt(String(steamData.memberYear)) || 2019;
   const steamLevel = steamData.level ?? 15;
 
-  const recentGames = steamData.recent.length
-    ? steamData.recent
-    : steamData.topGames.slice(0, 2);
+  const recentGames = steamData.recent.length ? steamData.recent : steamData.topGames.slice(0, 2);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // 1. Optimized Scroll-Synced Counter Animation
-      const statElements = gsap.utils.toArray<HTMLElement>(".stats-stat-number");
+  useGsapSection(
+    sectionRef,
+    ({ root, q, hide, onReady, desktop, lite }) => {
+      const heads = hide(q(".stats-heading-text"), { y: 25 });
+      const nums = q(".stats-stat-number");
+      const cards = hide(q(".played-lately-card"), { y: 30, scale: lite ? 1 : 0.95 });
 
-      statElements.forEach((el) => {
-        const targetValue = parseFloat(el.getAttribute("data-value") || "0");
-        const isYear = targetValue > 1900 && targetValue < 2100;
-        const counterObj = { value: 0 };
+      zeroCounters(nums);
 
-        gsap.to(counterObj, {
-          value: targetValue,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 90%",
-            end: "top 40%",
-            scrub: true, // Smooth performance scrubbing
-          },
-          onUpdate: () => {
-            el.innerText = isYear
-              ? Math.floor(counterObj.value).toString()
-              : Math.floor(counterObj.value).toLocaleString();
-          },
+      onReady(() => {
+        show(heads, { stagger: 0.1, duration: 0.6, trigger: root, start: "top 85%" });
+
+        // desktop: scroll ke saath. Mobile/tablet: ek baar normal count-up
+        animateCounters(nums, { trigger: q(".stats-list")[0], start: "top 90%", end: "top 40%", scrub: desktop });
+
+        show(cards, {
+          stagger: 0.1,
+          duration: 0.5,
+          ease: "power2.out",
+          trigger: q(".played-lately-grid")[0],
+          start: "top 90%",
         });
       });
+    },
+    []
+  );
 
-      // 2. Optimized Heading Fade & Slide Up Animation
-      gsap.fromTo(
-        ".stats-heading-text",
-        { y: 25, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 85%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
-
-      // 3. Lightweight Played Lately Cards Stagger Pop-Up
-      gsap.fromTo(
-        ".played-lately-card",
-        { y: 30, opacity: 0, scale: 0.95 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.5,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: ".played-lately-grid",
-            start: "top 90%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  // Click aur keyboard (Enter/Space) dono se game khule
+  const activate = (game: SteamGame) => ({
+    role: "button" as const,
+    tabIndex: 0,
+    onClick: () => setSelectedGame(game),
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setSelectedGame(game);
+      }
+    },
+  });
 
   return (
     <section
@@ -114,13 +78,10 @@ export default function StatsSection({
             DON'T LIE
           </h2>
 
-          <div className="flex flex-col gap-y-5 pt-2">
+          <div className="stats-list flex flex-col gap-y-5 pt-2">
             <div className="border-b border-[var(--foreground)]/15 pb-3">
-              <span
-                data-value={cs2Hours}
-                className="stats-stat-number text-3xl 4xs:text-4xl md:text-5xl font-bold font-NeveraRegular text-[var(--second-text-color)] block"
-              >
-                0
+              <span data-value={cs2Hours} className="stats-stat-number text-3xl 4xs:text-4xl md:text-5xl font-bold font-NeveraRegular text-[var(--second-text-color)] block tabular-nums">
+                {fmt(cs2Hours)}
               </span>
               <span className="text-[10px] 4xs:text-xs uppercase tracking-widest opacity-70">
                 HOURS IN {cs2Game?.name || "MAIN TITLE"}
@@ -128,56 +89,36 @@ export default function StatsSection({
             </div>
 
             <div className="border-b border-[var(--foreground)]/15 pb-3">
-              <span
-                data-value={totalPlaytimeHours}
-                className="stats-stat-number text-3xl 4xs:text-4xl md:text-5xl font-bold font-NeveraRegular text-[var(--second-text-color)] block"
-              >
-                0
+              <span data-value={totalHours} className="stats-stat-number text-3xl 4xs:text-4xl md:text-5xl font-bold font-NeveraRegular text-[var(--second-text-color)] block tabular-nums">
+                {fmt(totalHours)}
               </span>
-              <span className="text-[10px] 4xs:text-xs uppercase tracking-widest opacity-70">
-                TOTAL HOURS PLAYED
-              </span>
+              <span className="text-[10px] 4xs:text-xs uppercase tracking-widest opacity-70">TOTAL HOURS PLAYED</span>
             </div>
 
             <div className="border-b border-[var(--foreground)]/15 pb-3">
-              <span
-                data-value={gamesCount}
-                className="stats-stat-number text-3xl 4xs:text-4xl md:text-5xl font-bold font-NeveraRegular text-[var(--second-text-color)] block"
-              >
-                0
+              <span data-value={gamesCount} className="stats-stat-number text-3xl 4xs:text-4xl md:text-5xl font-bold font-NeveraRegular text-[var(--second-text-color)] block tabular-nums">
+                {fmt(gamesCount)}
               </span>
-              <span className="text-[10px] 4xs:text-xs uppercase tracking-widest opacity-70">
-                GAMES IN THE LIBRARY
-              </span>
+              <span className="text-[10px] 4xs:text-xs uppercase tracking-widest opacity-70">GAMES IN THE LIBRARY</span>
             </div>
 
             <div className="border-b border-[var(--foreground)]/15 pb-3">
-              <span
-                data-value={memberYear}
-                className="stats-stat-number text-3xl 4xs:text-4xl md:text-5xl font-bold font-NeveraRegular text-[var(--second-text-color)] block"
-              >
-                0
+              <span data-value={memberYear} data-format="plain" className="stats-stat-number text-3xl 4xs:text-4xl md:text-5xl font-bold font-NeveraRegular text-[var(--second-text-color)] block tabular-nums">
+                {memberYear}
               </span>
-              <span className="text-[10px] 4xs:text-xs uppercase tracking-widest opacity-70">
-                ON STEAM SINCE
-              </span>
+              <span className="text-[10px] 4xs:text-xs uppercase tracking-widest opacity-70">ON STEAM SINCE</span>
             </div>
 
             <div>
-              <span
-                data-value={steamLevel}
-                className="stats-stat-number text-3xl 4xs:text-4xl md:text-5xl font-bold font-NeveraRegular text-[var(--second-text-color)] block"
-              >
-                0
+              <span data-value={steamLevel} className="stats-stat-number text-3xl 4xs:text-4xl md:text-5xl font-bold font-NeveraRegular text-[var(--second-text-color)] block tabular-nums">
+                {fmt(steamLevel)}
               </span>
-              <span className="text-[10px] 4xs:text-xs uppercase tracking-widest opacity-70">
-                STEAM LEVEL
-              </span>
+              <span className="text-[10px] 4xs:text-xs uppercase tracking-widest opacity-70">STEAM LEVEL</span>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Played Lately Cards */}
+        {/* Right Column: Played Lately */}
         <div className="lg:col-span-7 flex flex-col gap-y-6">
           <h3 className="stats-heading-text text-xl 4xs:text-2xl md:text-3xl font-bold font-NeveraRegular uppercase tracking-wider text-[var(--second-text-color)]">
             PLAYED LATELY
@@ -187,21 +128,20 @@ export default function StatsSection({
             {recentGames.map((game) => (
               <div
                 key={game.appid}
-                onClick={() => setSelectedGame(game)}
-                className="played-lately-card group border border-[var(--foreground)]/20 bg-[var(--second-bg)] rounded-3xl p-4 flex flex-col gap-y-4 hover:border-[var(--foreground)] transition-all duration-300 cursor-pointer shadow-xl hover:-translate-y-1.5 will-change-transform"
+                {...activate(game)}
+                aria-label={`${game.name} ki details kholein`}
+                className="played-lately-card group border border-[var(--foreground)]/20 bg-[var(--second-bg)] rounded-3xl p-4 flex flex-col gap-y-4 hover:border-[var(--foreground)] transition-[transform,border-color] duration-300 cursor-pointer shadow-xl hover:-translate-y-1.5"
               >
                 <div className="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-[var(--second-bg)] relative">
-                  <img
+                  <SteamImage
                     src={game.capsule}
+                    fallback={game.header}
                     alt={game.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = game.header;
-                    }}
+                    sizes="(max-width: 640px) 90vw, (max-width: 1280px) 40vw, 30vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {game.hours2wk && (
-                    <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/80 text-white text-[10px] 4xs:text-[11px] font-bold backdrop-blur-md border border-white/20">
+                    <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/80 text-white text-[10px] 4xs:text-[11px] font-bold border border-white/20">
                       {game.hours2wk} hrs past 2 weeks
                     </span>
                   )}
@@ -211,9 +151,7 @@ export default function StatsSection({
                   <h4 className="text-base 4xs:text-lg font-bold font-NeveraRegular text-[var(--second-text-color)] group-hover:text-[var(--foreground)] transition-colors truncate">
                     {game.name}
                   </h4>
-                  <span className="text-xs opacity-75">
-                    {game.hours} hrs total logged
-                  </span>
+                  <span className="text-xs opacity-75">{game.hours} hrs total logged</span>
                 </div>
               </div>
             ))}

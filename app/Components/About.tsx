@@ -146,7 +146,7 @@ const About = ({ initialProjectCount }: { initialProjectCount?: number }) => {
               <div className='absolute w-full h-[60%] rounded-2xl bg-gradient-to-t from-[var(--foreground)]/10 to-transparent bottom-0'></div>
               
               <Image 
-                src="/assets/img/arham3 no background.png" 
+                src="/assets/img/arham3-no-background.png" 
                 alt="Muhammad Arham Khalid, Frontend Developer"
                 width={640}
                 height={800}
@@ -177,7 +177,7 @@ const About = ({ initialProjectCount }: { initialProjectCount?: number }) => {
               <div ref={statsRef} className='ab-stats w-full grid grid-cols-1 sm:grid-cols-2 gap-4'>
                 {aboutcards.map((aboutcard, i) => (
                   <div 
-                    className={`ab-stat group w-full border border-[var(--foreground)]/50 bg-[var(--background)]/10 hover:border-[var(--foreground)] rounded-2xl p-4 4xs:p-5 flex items-center gap-x-4 transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg ${
+                    className={`ab-stat group w-full border border-[var(--foreground)]/50 bg-[var(--background)]/10 hover:border-[var(--foreground)] rounded-2xl p-4 4xs:p-5 flex items-center gap-x-4 transition-[transform,border-color,box-shadow] duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-lg ${
                       i === 2
                       ? "flex 3xl:hidden 5xl:flex"
                       : i === 3
@@ -190,7 +190,7 @@ const About = ({ initialProjectCount }: { initialProjectCount?: number }) => {
                       <i className={`${aboutcard.cardIcon} text-lg 4xs:text-xl md:text-2xl`}></i>
                     </div>
                     <div className='flex flex-col justify-center'>
-                      <span className='text-lg 4xs:text-xl md:text-2xl font-bold font-BebasNeue text-[var(--second-text-color)] group-hover:text-[var(--foreground)] transition-colors tabular-nums'>
+                      <span className='text-lg 4xs:text-xl md:text-2xl font-bold font-BebasNeue text-[var(--foreground)] transition-colors tabular-nums'>
                         <span className="ab-num" data-to={aboutcard.value}>{aboutcard.value}</span>{aboutcard.suffix}
                       </span>
                       <p className='capitalize text-[11px] 4xs:text-xs md:text-sm text-[var(--second-text-color)]/70 font-Rationale tracking-wide'>
