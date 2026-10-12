@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import Image from 'next/image'
+import { usePageReady } from './PageReadyContext'
+import { getRealProjectCount } from './utils/projectCount'
 import { useGsapSection, show, countUp, zeroCount } from './utils/animations'
 
-const aboutcards = [
-  { cardIcon: "fa-solid fa-code", value: 3, suffix: "+", cardDescription: "Real projects" },
+const staticCards = [
   { cardIcon: "fa-solid fa-graduation-cap", value: 1, suffix: "+", cardDescription: "Internship" },
   { cardIcon: "fa-regular fa-star", value: 2, suffix: "+", cardDescription: "Months of Experience" },
   { cardIcon: "fa-regular fa-heart", value: 100, suffix: "%", cardDescription: "Passion" },
@@ -18,32 +19,76 @@ const items = [
   { cardDescription: "Always learn & improve" },
 ]
 
-const About = () => {
+const About = ({ initialProjectCount }: { initialProjectCount?: number }) => {
   const sectionRef = useRef<HTMLElement>(null)
+  const statsRef = useRef<HTMLDivElement>(null)
 
-  useGsapSection(sectionRef, ({ q, hide, onReady }) => {
-    const head = hide(q(".ab-head > *"), { y: 36 })
-    const info = hide(q(".ab-info"), { x: -50 })
+  const [projectCount, setProjectCount] = useState(initialProjectCount ?? 0)
+  const [loading, setLoading] = useState(initialProjectCount === undefined)
+
+  // Server se count na aaya ho to Preloader tab tak rukega jab tak fetch na ho jaye
+  usePageReady(loading)
+
+  useEffect(() => {
+    if (initialProjectCount !== undefined) return
+    let cancelled = false
+
+    getRealProjectCount()
+      .then((count) => {
+        if (!cancelled) setProjectCount(count)
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [initialProjectCount])
+
+  const aboutcards = [
+    { cardIcon: "fa-solid fa-code", value: projectCount, suffix: "+", cardDescription: "Real projects" },
+    ...staticCards,
+  ]
+
+  // Animation 1: layout ki reveal (sirf ek baar). Kamzor device par halki
+  useGsapSection(sectionRef, ({ q, hide, onReady, lite }) => {
+    const head = hide(q(".ab-head > *"), { y: lite ? 24 : 36 })
+    const info = hide(q(".ab-info"), lite ? { y: 24 } : { x: -50 })
     const photo = hide(q(".ab-photo"), { y: 60, scale: 0.94 })
-    const todoBox = hide(q(".ab-todo-box"), { x: 50 })
-    const todos = hide(q(".ab-todo"), { x: 30 })
-    const stats = hide(q(".ab-stat"), { y: 40, scale: 0.92 })
-    const nums = q(".ab-num")
+    const todoBox = hide(q(".ab-todo-box"), lite ? { y: 24 } : { x: 50 })
+    const todos: HTMLElement[] = lite ? [] : hide(q(".ab-todo"), { x: 30 })
+    const stats = hide(q(".ab-stat"), lite ? { y: 24 } : { y: 40, scale: 0.92 })
+
+    onReady(() => {
+      const d = lite ? 0.6 : 0.9
+      show(head, { stagger: lite ? 0.08 : 0.12, duration: d, trigger: q(".ab-left")[0], start: "top 82%" })
+      show(info, { delay: 0.1, duration: d, trigger: q(".ab-info")[0], start: "top 90%" })
+      show(photo, { duration: 1.1, trigger: q(".ab-photo")[0], start: "top 85%" })
+      show(todoBox, { duration: d, trigger: q(".ab-right")[0], start: "top 88%" })
+      show(todos, { stagger: 0.1, delay: 0.25, duration: 0.7, trigger: q(".ab-todo-box")[0], start: "top 88%" })
+      show(stats, {
+        stagger: lite ? 0.06 : 0.12,
+        duration: lite ? 0.5 : 0.8,
+        ease: lite ? "power2.out" : "back.out(1.5)",
+        trigger: q(".ab-stats")[0],
+        start: "top 90%",
+      })
+    })
+  }, [])
+
+  // Animation 2: numbers ka count-up (projectCount aane par dobara)
+  useGsapSection(statsRef, ({ q, onReady }) => {
+    const nums = q(".ab-num").filter((el) => Number(el.dataset.to) > 0)
     nums.forEach(zeroCount)
 
     onReady(() => {
-      show(head, { stagger: 0.12, trigger: q(".ab-left")[0], start: "top 80%" })
-      show(info, { delay: 0.15, trigger: q(".ab-info")[0], start: "top 88%" })
-      show(photo, { duration: 1.1, trigger: q(".ab-photo")[0], start: "top 85%" })
-      show(todoBox, { trigger: q(".ab-right")[0], start: "top 85%" })
-      show(todos, { stagger: 0.1, delay: 0.25, duration: 0.7, trigger: q(".ab-todo-box")[0], start: "top 85%" })
-      show(stats, { stagger: 0.12, duration: 0.8, ease: "back.out(1.5)", trigger: q(".ab-stats")[0], start: "top 88%" })
-
       nums.forEach((el) => {
         countUp(el, Number(el.dataset.to), { trigger: el, start: "top 92%" })
       })
     })
-  }, [])
+  }, [projectCount])
 
   return (
     <>
@@ -68,8 +113,8 @@ const About = () => {
                 </p>
               </div>
 
-              {/* Info Box */}
-              <div className='ab-info w-full flex flex-col gap-y-3.5 bg-[var(--background)]/5 px-5 4xs:px-6 py-4 rounded-2xl border border-[var(--foreground)]/50 backdrop-blur-sm'>
+              {/* Info Box (backdrop-blur hata diya: flat background par uska koi asar nahi tha) */}
+              <div className='ab-info w-full flex flex-col gap-y-3.5 bg-[var(--background)]/5 px-5 4xs:px-6 py-4 rounded-2xl border border-[var(--foreground)]/50'>
                 <div className='flex items-center gap-x-3 text-xs 4xs:text-sm md:text-base 2xl:text-sm 5xl:text-base text-[var(--second-text-color)] font-BebasNeue tracking-wide'>
                   <i className="text-[var(--foreground)] text-base md:text-lg fa-solid fa-location-dot"></i>
                   <span>Pakistan</span>
@@ -86,7 +131,7 @@ const About = () => {
                 <div className='pt-2'>
                   <a 
                     href="#" 
-                    className='group inline-flex items-center justify-between px-5 py-3 w-[160px] 4xs:w-[170px] md:w-[180px] rounded-xl bg-[var(--foreground)] text-[var(--background)] font-bold text-xs 4xs:text-sm md:text-base hover:shadow-[0_0_20px_var(--foreground)] transition-all duration-300 ease-in-out hover:-translate-y-1'
+                    className='group inline-flex items-center justify-between px-5 py-3 w-[160px] 4xs:w-[170px] md:w-[180px] rounded-xl bg-[var(--foreground)] text-[var(--background)] font-bold text-xs 4xs:text-sm md:text-base hover:shadow-[0_0_20px_var(--foreground)] transition-[transform,box-shadow] duration-300 ease-in-out hover:-translate-y-1'
                   >
                     <span>Download CV</span>
                     <i className="fa-solid fa-arrow-right-to-bracket rotate-90 text-base md:text-lg group-hover:translate-y-[-2px] transition-transform"></i>
@@ -95,9 +140,9 @@ const About = () => {
               </div>
             </div>
 
-            {/* Center Column: Photo card */}
-            <div className='ab-photo relative w-full 3xl:w-[30%] h-[480px] 4xl:h-[520px] 5xl:h-[560px] hidden 3xl:flex flex-col justify-end items-center overflow-hidden rounded-3xl border border-[var(--foreground)]/30 bg-gradient-to-b from-[var(--background)]/20 to-[var(--background)]/60 shadow-2xl backdrop-blur-md p-6 pb-0 group'>
-              <div className='absolute w-48 h-48 bg-[var(--foreground)]/20 rounded-full blur-3xl -top-10 -right-10 group-hover:bg-[var(--foreground)]/30 transition-all duration-500'></div>
+            {/* Center Column: Photo card (sirf 3xl+ par) */}
+            <div className='ab-photo relative w-full 3xl:w-[30%] h-[480px] 4xl:h-[520px] 5xl:h-[560px] hidden 3xl:flex flex-col justify-end items-center overflow-hidden rounded-3xl border border-[var(--foreground)]/30 bg-gradient-to-b from-[var(--background)]/20 to-[var(--background)]/60 shadow-2xl p-6 pb-0 group'>
+              <div className='absolute w-48 h-48 bg-[var(--foreground)]/20 rounded-full blur-3xl -top-10 -right-10 group-hover:bg-[var(--foreground)]/30 transition-colors duration-500'></div>
               <div className='absolute w-full h-[60%] rounded-2xl bg-gradient-to-t from-[var(--foreground)]/10 to-transparent bottom-0'></div>
               
               <Image 
@@ -113,7 +158,7 @@ const About = () => {
             {/* Right Column */}
             <div className='ab-right w-full 3xl:w-[33%] h-max flex flex-col gap-y-8'>
               
-              <div className='ab-todo-box w-full flex flex-col gap-y-4 bg-[var(--background)]/5 p-5 4xs:p-6 rounded-2xl border border-[var(--foreground)]/50 backdrop-blur-sm'>
+              <div className='ab-todo-box w-full flex flex-col gap-y-4 bg-[var(--background)]/5 p-5 4xs:p-6 rounded-2xl border border-[var(--foreground)]/50'>
                 <h3 className='capitalize text-[var(--foreground)] text-xl 4xs:text-2xl md:text-3xl 2xl:text-2xl 5xl:text-3xl font-bold font-BebasNeue tracking-wide'>
                   What I Do
                 </h3>
@@ -129,10 +174,10 @@ const About = () => {
                 </div>
               </div>
 
-              <div className='ab-stats w-full grid grid-cols-1 sm:grid-cols-2 gap-4'>
+              <div ref={statsRef} className='ab-stats w-full grid grid-cols-1 sm:grid-cols-2 gap-4'>
                 {aboutcards.map((aboutcard, i) => (
                   <div 
-                    className={`ab-stat group w-full border border-[var(--foreground)]/50 bg-[var(--background)]/10 hover:border-[var(--foreground)] rounded-2xl p-4 4xs:p-5 flex items-center gap-x-4 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl backdrop-blur-sm ${
+                    className={`ab-stat group w-full border border-[var(--foreground)]/50 bg-[var(--background)]/10 hover:border-[var(--foreground)] rounded-2xl p-4 4xs:p-5 flex items-center gap-x-4 transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg ${
                       i === 2
                       ? "flex 3xl:hidden 5xl:flex"
                       : i === 3
@@ -145,7 +190,7 @@ const About = () => {
                       <i className={`${aboutcard.cardIcon} text-lg 4xs:text-xl md:text-2xl`}></i>
                     </div>
                     <div className='flex flex-col justify-center'>
-                      <span className='text-lg 4xs:text-xl md:text-2xl font-bold font-BebasNeue text-[var(--second-text-color)] group-hover:text-[var(--foreground)] transition-colors'>
+                      <span className='text-lg 4xs:text-xl md:text-2xl font-bold font-BebasNeue text-[var(--second-text-color)] group-hover:text-[var(--foreground)] transition-colors tabular-nums'>
                         <span className="ab-num" data-to={aboutcard.value}>{aboutcard.value}</span>{aboutcard.suffix}
                       </span>
                       <p className='capitalize text-[11px] 4xs:text-xs md:text-sm text-[var(--second-text-color)]/70 font-Rationale tracking-wide'>

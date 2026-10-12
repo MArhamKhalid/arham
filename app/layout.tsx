@@ -1,9 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import { getMaintenanceMode } from "@/lib/data";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
 import LayoutWrapper from "./Components/LayoutWrapper";
 import { SITE_URL, SITE_NAME } from "@/lib/seo";
+
+
+export async function generateMetadata(): Promise<Metadata> {
+  const maintenance = await getMaintenanceMode();
+  return maintenance ? { ...baseMetadata, robots: { index: false, follow: false } } : baseMetadata;
+}
+export const revalidate = 300;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,12 +23,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-
-
 const DESCRIPTION =
   "Frontend Developer from Pakistan building fast, responsive, animated websites with Next.js, React, Tailwind CSS & GSAP. See projects, skills and services.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Arham Khalid | Frontend Developer Portfolio",
@@ -74,6 +80,7 @@ export const metadata: Metadata = {
   },
 };
 
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -120,7 +127,9 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const maintenance = await getMaintenanceMode();
   return (
     <html
       lang="en"
@@ -147,11 +156,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-        />
-        <LayoutWrapper>{children}</LayoutWrapper>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        <LayoutWrapper maintenance={maintenance}>{children}</LayoutWrapper>
       </body>
     </html>
   );

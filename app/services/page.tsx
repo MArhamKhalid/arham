@@ -2,6 +2,7 @@ import Banner from "../Components/banner/Banner";
 import Services from "../Components/Services";
 import InnerPage from "../Components/InnerPage";
 import { pageMetadata } from "@/lib/seo";
+import { getPublishedProjects, getPublishedServices, getPublishedExperience, getProfileImage } from "@/lib/data";
 
 export const metadata = pageMetadata({
   title: "Services",
@@ -9,11 +10,17 @@ export const metadata = pageMetadata({
   path: "/services",
 });
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const [projects, services] = await Promise.all([
+    getPublishedProjects(),
+    getPublishedServices(),
+    
+  ]);
+const realProjectCount = projects?.filter((p) => p.category !== "Coming Soon").length;
   return (
     <>
       <Banner heading="Services" subheading="Check it out" textColor="text-[var(--text-color)]"/>
-      <Services />
+      <Services initialServices={services} initialProjectCount={realProjectCount} />
       {/* <SecondBanner heading="Lets Build Something" subheading="Any Idea?" bannerStyle="bg-[var(--background)]" textColor="text-[var(--text-color)]"/> */}
       <InnerPage/>
     </>

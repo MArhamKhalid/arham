@@ -16,45 +16,112 @@ export async function POST(req: Request) {
 
     const data = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
-      to: "arhamkhalid.portfolio@gmail.com", // yahan apna real email daalein
+      to: "arhamkhalid.portfolio@gmail.com",
       subject: subject || `New message from ${name}`,
       replyTo: email,
       html: `
-        <tr>
-          <td style="padding: 32px 40px; background-color: #e4e1dc; background-image: url('https://arhamkhalid.vercel.app/assets/img/logo_dark_theme.png'); background-repeat: no-repeat; background-position: center; background-size: 120px; position: relative; ">
-            
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 24px; ">
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <meta charset="utf-8">
+          </head>
+          <body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f3f4f6; padding: 40px 16px;">
               <tr>
-                <td style="padding: 12px 0; border-bottom: 1px solid #eeeeee;">
-                  <p style="margin: 0; font-size: 12px; color: #999999; text-transform: uppercase; letter-spacing: 0.5px;">Name</p>
-                  <p style="margin: 4px 0 0; font-size: 16px; color: #946928; font-weight: 600;">${name}</p>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding: 12px 0; border-bottom: 1px solid #eeeeee;">
-                  <p style="margin: 0; font-size: 12px; color: #999999; text-transform: uppercase; letter-spacing: 0.5px;">Email</p>
-                  <p style="margin: 4px 0 0; font-size: 16px; color: #111111; font-weight: 600;">
-                    <a href="mailto:${email}" style="color: #946928; text-decoration: none;">${email}</a>
-                  </p>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding: 12px 0; border-bottom: 1px solid #eeeeee;">
-                  <p style="margin: 0; font-size: 12px; color: #999999; text-transform: uppercase; letter-spacing: 0.5px;">Subject</p>
-                  <p style="margin: 4px 0 0; font-size: 16px; color: #946928; font-weight: 600;">${subject}</p>
+                <td align="center">
+                  <!-- Main Outer Container -->
+                  <table role="presentation" width="100%" max-width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff; border-radius: 24px; border: 2px solid #000000; overflow: hidden; box-shadow: 6px 6px 0px 0px #000000;">
+                    
+                    <!-- Top Accent Bar -->
+                    <tr>
+                      <td style="background-color: #d0ff38; padding: 20px 32px; border-bottom: 2px solid #000000;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                          <tr>
+                            <td>
+                              <span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: #000000;">
+                                ✉️ NEW INBOX MESSAGE
+                              </span>
+                            </td>
+                            <td align="right" style="font-size: 12px; font-weight: 700; color: #000000; font-family: monospace;">
+                              PORTFOLIO LEAD
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+
+                    <!-- Card Body -->
+                    <tr>
+                      <td style="padding: 32px;">
+                        
+                        <!-- Header Greeting -->
+                        <h2 style="margin: 0 0 24px; font-size: 22px; font-weight: 800; color: #111827; letter-spacing: -0.5px;">
+                          You've got a new response!
+                        </h2>
+
+                        <!-- Info Grid Table -->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 24px;">
+                          <!-- Sender Name -->
+                          <tr>
+                            <td style="padding-bottom: 12px;">
+                              <div style="background-color: #f9fafb; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 12px 16px;">
+                                <p style="margin: 0; font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px;">From Name</p>
+                                <p style="margin: 4px 0 0; font-size: 16px; font-weight: 700; color: #111827;">${name}</p>
+                              </div>
+                            </td>
+                          </tr>
+
+                          <!-- Sender Email -->
+                          <tr>
+                            <td style="padding-bottom: 12px;">
+                              <div style="background-color: #f9fafb; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 12px 16px;">
+                                <p style="margin: 0; font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px;">Email Address</p>
+                                <p style="margin: 4px 0 0; font-size: 16px; font-weight: 700; color: #111827;">
+                                  <a href="mailto:${email}" style="color: #2563eb; text-decoration: underline;">${email}</a>
+                                </p>
+                              </div>
+                            </td>
+                          </tr>
+
+                          <!-- Subject -->
+                          <tr>
+                            <td>
+                              <div style="background-color: #f9fafb; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 12px 16px;">
+                                <p style="margin: 0; font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px;">Subject</p>
+                                <p style="margin: 4px 0 0; font-size: 16px; font-weight: 700; color: #111827;">${subject || "No Subject"}</p>
+                              </div>
+                            </td>
+                          </tr>
+                        </table>
+
+                        <!-- Message Block -->
+                        <div>
+                          <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #374151; text-transform: uppercase; letter-spacing: 0.5px;">
+                            Message Content:
+                          </p>
+                          <div style="background-color: #f3f4f6; border: 2px solid #000000; border-radius: 16px; padding: 20px; font-size: 15px; line-height: 1.6; color: #1f2937; font-weight: 500;">
+                            ${message}
+                          </div>
+                        </div>
+
+                      </td>
+                    </tr>
+
+                    <!-- Card Footer -->
+                    <tr>
+                      <td style="background-color: #fafafa; padding: 16px 32px; text-align: center; border-top: 2px solid #000000;">
+                        <p style="margin: 0; font-size: 12px; font-weight: 600; color: #6b7280; font-family: monospace;">
+                          SYSTEM NOTIFICATION // ARHAM KHALID PORTFOLIO
+                        </p>
+                      </td>
+                    </tr>
+
+                  </table>
                 </td>
               </tr>
             </table>
-
-            <div>
-              <p style="margin: 0 0 8px; font-size: 12px; color: #999999; text-transform: uppercase; letter-spacing: 0.5px;">Message</p>
-              <div style="background-color: #f9f9fb; border-radius: 8px; padding: 16px 18px; font-size: 15px; line-height: 1.6; color: #333333;">
-                ${message}
-              </div>
-            </div>
-
-          </td>
-        </tr>
+          </body>
+        </html>
       `,
     });
 

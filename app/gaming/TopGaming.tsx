@@ -1,14 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import DotsBackground from "../Components/background animations/Background";
+import SteamImage from "./SteamImage";
+import { useGsapSection, show, zeroCounters, animateCounters } from "../Components/utils/animations";
 import type { SteamData, SteamGame } from "@/lib/steam";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 type HeroProps = {
   steamData: SteamData;
@@ -17,184 +15,88 @@ type HeroProps = {
   genreBreakdown: { name: string; pct: string; hours: string }[];
 };
 
-export default function HeroSection({
-  steamData,
-  cs2Game,
-  totalPlaytimeHours,
-  genreBreakdown,
-}: HeroProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const circleContainerRef = useRef<HTMLDivElement>(null);
-  const circleRingRef = useRef<HTMLDivElement>(null);
+const fmt = (n: number) => n.toLocaleString("en-US");
 
-  const cs2Hours = cs2Game?.hours || 3561;
+const popupPositions = [
+  "-top-2 -right-1 sm:right-1",
+  "bottom-2 -left-3 sm:-left-4",
+  "bottom-5 -right-2 sm:-right-4",
+];
+
+export default function HeroSection({ steamData, cs2Game, totalPlaytimeHours, genreBreakdown }: HeroProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const cs2Hours = Math.round(cs2Game?.hours || 3561);
   const gamesCount = steamData.gamesOwned ?? steamData.library.length;
   const steamLevel = steamData.level ?? 51;
+  const totalHours = Math.round(totalPlaytimeHours);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // 1. Scroll Scrubbing Counter for Left Main Stats
-      const statElements = gsap.utils.toArray<HTMLElement>(".stat-number");
+  useGsapSection(
+    sectionRef,
+    ({ q, hide, onReady, onCleanup, desktop, lite }) => {
+      const head = hide(q(".tg-head > *"), { y: 30 });
+      const statEls = q(".stat-number");
+      const genreEls = q(".genre-stat-pct, .genre-stat-hrs");
+      const bars = q(".genre-progress-bar");
+      const circle = q(".tg-circle")[0];
+      const ring = q(".tg-ring")[0];
+      const popups = hide(q(".game-popup-card"), { scale: 0 });
+      const stats = q(".tg-stats")[0];
+      const genre = q(".tg-genre")[0];
+      const bottom = q(".tg-bottom")[0];
 
-      statElements.forEach((el) => {
-        const targetValue = parseFloat(el.getAttribute("data-value") || "0");
-        const counterObj = { value: 0 };
+      zeroCounters(statEls);
+      zeroCounters(genreEls);
+      gsap.set(bars, { scaleX: 0, transformOrigin: "left center" });
+      if (circle) hide([circle], { scale: 0.6 });
 
-        gsap.to(counterObj, {
-          value: targetValue,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 85%",
-            end: "top 25%",
-            scrub: 1,
-          },
-          onUpdate: () => {
-            el.innerText = Math.floor(counterObj.value).toLocaleString();
-          },
-        });
-      });
+      onReady(() => {
+        show(head, { stagger: 0.1, duration: 0.8 });
 
-      // 2. Scroll Scrubbing Counter for Genre Playtime Section
-      const genrePctElements = gsap.utils.toArray<HTMLElement>(".genre-stat-pct");
-      genrePctElements.forEach((el) => {
-        const targetValue = parseFloat(el.getAttribute("data-value") || "0");
-        const counterObj = { value: 0 };
+        // desktop: scroll ke saath (scrub). Mobile/tablet: ek baar normal count-up
+        animateCounters(statEls, { trigger: stats, start: "top 92%", end: "top 40%", scrub: desktop });
+        animateCounters(genreEls, { trigger: genre, start: "top 90%", end: "top 45%", scrub: desktop });
 
-        gsap.to(counterObj, {
-          value: targetValue,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            end: "top 20%",
-            scrub: 1,
-          },
-          onUpdate: () => {
-            el.innerText = Math.floor(counterObj.value).toString();
-          },
-        });
-      });
-
-      const genreHrsElements = gsap.utils.toArray<HTMLElement>(".genre-stat-hrs");
-      genreHrsElements.forEach((el) => {
-        const targetValue = parseFloat(el.getAttribute("data-value") || "0");
-        const counterObj = { value: 0 };
-
-        gsap.to(counterObj, {
-          value: targetValue,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            end: "top 20%",
-            scrub: 1,
-          },
-          onUpdate: () => {
-            el.innerText = Math.floor(counterObj.value).toLocaleString();
-          },
-        });
-      });
-
-      // 3. Genre DNA Progress Bars Scrub Animation on Scroll
-      const genreBars = gsap.utils.toArray<HTMLElement>(".genre-progress-bar");
-      genreBars.forEach((bar) => {
-        const targetWidth = bar.getAttribute("data-width") || "0%";
-        gsap.fromTo(
-          bar,
-          { width: "0%" },
-          {
-            width: targetWidth,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "center 70%",
-              end: "top 20%",
-              scrub: 2,
-              // markers: true,
-            },
-          }
-        );
-      });
-
-      // 4. Circle Scale Entrance Animation on Scroll
-      if (circleContainerRef.current) {
-        gsap.fromTo(
-          circleContainerRef.current,
-          { scale: 0.4, opacity: 0 },
-          {
-            scale: 1,
-            opacity: 1,
-            ease: "back.out(1.5)",
-            scrollTrigger: {
-              trigger: circleContainerRef.current,
-              start: "top 90%",
-              end: "top 55%",
-              scrub: 0.8,
-            },
-          }
-        );
-      }
-
-      // 5. Dashed Ring Rotation + Hover Acceleration
-      let spinAnim: gsap.core.Tween | null = null;
-
-      if (circleRingRef.current) {
-        spinAnim = gsap.to(circleRingRef.current, {
-          rotation: 360,
-          duration: 22,
-          repeat: -1,
-          ease: "none",
+        gsap.to(bars, {
+          scaleX: 1,
+          ease: desktop ? "none" : "power3.out",
+          duration: 1.2,
+          stagger: desktop ? 0 : 0.12,
+          scrollTrigger: desktop
+            ? { trigger: genre, start: "top 90%", end: "top 45%", scrub: 1 }
+            : { trigger: genre, start: "top 90%", once: true },
         });
 
-        const container = circleContainerRef.current;
-        if (container) {
-          const handleMouseEnter = () => {
-            if (spinAnim) gsap.to(spinAnim, { timeScale: 4.5, duration: 0.4 });
-          };
-          const handleMouseLeave = () => {
-            if (spinAnim) gsap.to(spinAnim, { timeScale: 1, duration: 0.6 });
-          };
-
-          container.addEventListener("mouseenter", handleMouseEnter);
-          container.addEventListener("mouseleave", handleMouseLeave);
+        if (circle) {
+          show([circle], { duration: 0.9, ease: "back.out(1.5)", trigger: bottom, start: "top 88%" });
         }
-      }
+        show(popups, { duration: 0.6, delay: 0.25, stagger: 0.12, ease: "back.out(2)", trigger: bottom, start: "top 85%" });
 
-      // 6. Game Badges Scale Up/Down Pop-up Loop Effect
-      gsap.fromTo(
-        ".game-popup-card",
-        { scale: 0, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          stagger: 0.12,
-          ease: "back.out(2)",
-          scrollTrigger: {
-            trigger: circleContainerRef.current,
-            start: "top 80%",
-            end: "top 45%",
-            scrub: 0.6,
-          },
-          onComplete: () => {
-            gsap.to(".game-popup-card", {
-              scale: 1.12,
-              duration: 1.4,
-              repeat: -1,
-              yoyo: true,
-              ease: "sine.inOut",
-              stagger: {
-                each: 0.25,
-                from: "random",
-              },
-            });
-          },
+        // Ring ki rotation: sirf mazboot desktop par, screen se bahar ho to ruk jaye
+        if (ring && circle && !lite) {
+          const spin = gsap.to(ring, { rotation: 360, duration: 22, repeat: -1, ease: "none" });
+
+          ScrollTrigger.create({
+            trigger: bottom,
+            start: "top bottom",
+            end: "bottom top",
+            onToggle: (self) => spin.paused(!self.isActive),
+          });
+
+          const faster = () => gsap.to(spin, { timeScale: 4.5, duration: 0.4 });
+          const normal = () => gsap.to(spin, { timeScale: 1, duration: 0.6 });
+
+          circle.addEventListener("mouseenter", faster);
+          circle.addEventListener("mouseleave", normal);
+          onCleanup(() => {
+            circle.removeEventListener("mouseenter", faster);
+            circle.removeEventListener("mouseleave", normal);
+          });
         }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+      });
+    },
+    []
+  );
 
   return (
     <section
@@ -214,27 +116,24 @@ export default function HeroSection({
         <span className="opacity-75">STEAM SINCE {steamData.memberYear}</span>
       </div>
 
-      {/* Main Centered Column Layout */}
       <div className="flex flex-col items-center text-center gap-12 lg:gap-16 relative z-10 max-w-4xl 8xl:max-w-[1600px] mx-auto">
-        {/* Top Section: Heading, Intro & Counters */}
         <div className="w-full flex flex-col items-center text-center gap-y-6 md:gap-y-8">
-          <h1 className="text-3xl xs:text-4xl  md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-[90px] font-bold font-NeveraRegular uppercase tracking-wide leading-[0.95] text-[var(--second-text-color)]">
-            OFF THE CLOCK, <br />
-            <span className="text-[var(--foreground)]">ON THE SERVER.</span>
-          </h1>
+          <div className="tg-head w-full flex flex-col items-center gap-y-6 md:gap-y-8">
+            <h2 className="text-3xl xs:text-4xl  md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-[90px] font-bold font-NeveraRegular uppercase tracking-wide leading-[0.95] text-[var(--second-text-color)]">
+              OFF THE CLOCK, <br />
+              <span className="text-[var(--foreground)]">ON THE SERVER.</span>
+            </h2>
 
-          <p className="text-xs 4xs:text-sm md:text-base lg:text-lg opacity-85 leading-relaxed max-w-2xl mx-auto">
-            I'm <strong className="text-[var(--second-text-color)] font-bold">{steamData.persona}</strong> — developer by day and a competitive player by night, with <strong className="text-[var(--foreground)] font-bold">{totalPlaytimeHours.toLocaleString()}+ hours</strong> on record and <strong className="text-[var(--foreground)] font-bold">{gamesCount} games</strong> played on Steam.
-          </p>
+            <p className="text-xs 4xs:text-sm md:text-base lg:text-lg opacity-85 leading-relaxed max-w-2xl mx-auto">
+              I'm <strong className="text-[var(--second-text-color)] font-bold">{steamData.persona}</strong> — developer by day and a competitive player by night, with <strong className="text-[var(--foreground)] font-bold">{totalHours.toLocaleString("en-US")}+ hours</strong> on record and <strong className="text-[var(--foreground)] font-bold">{gamesCount} games</strong> played on Steam.
+            </p>
+          </div>
 
-          {/* Stat Scrubbing Counter Grid */}
-          <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[var(--foreground)]/15">
+          {/* Stat counters */}
+          <div className="tg-stats w-full grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[var(--foreground)]/15">
             <div className="flex flex-col items-center">
-              <span
-                data-value={cs2Hours}
-                className="stat-number text-xl 4xs:text-2xl md:text-3xl lg:text-4xl font-bold font-NeveraRegular text-[var(--second-text-color)]"
-              >
-                0
+              <span data-value={cs2Hours} className="stat-number text-xl 4xs:text-2xl md:text-3xl lg:text-4xl font-bold font-NeveraRegular text-[var(--second-text-color)] tabular-nums">
+                {fmt(cs2Hours)}
               </span>
               <span className="text-[10px] 4xs:text-xs uppercase tracking-wider opacity-70 mt-1">
                 HRS IN {cs2Game?.name || "MAIN GAME"}
@@ -242,50 +141,31 @@ export default function HeroSection({
             </div>
 
             <div className="flex flex-col items-center">
-              <span
-                data-value={totalPlaytimeHours}
-                className="stat-number text-xl 4xs:text-2xl md:text-3xl lg:text-4xl font-bold font-NeveraRegular text-[var(--second-text-color)]"
-              >
-                0
+              <span data-value={totalHours} className="stat-number text-xl 4xs:text-2xl md:text-3xl lg:text-4xl font-bold font-NeveraRegular text-[var(--second-text-color)] tabular-nums">
+                {fmt(totalHours)}
               </span>
-              <span className="text-[10px] 4xs:text-xs uppercase tracking-wider opacity-70 mt-1">
-                HRS ON STEAM
-              </span>
+              <span className="text-[10px] 4xs:text-xs uppercase tracking-wider opacity-70 mt-1">HRS ON STEAM</span>
             </div>
 
             <div className="flex flex-col items-center">
-              <span
-                data-value={gamesCount}
-                className="stat-number text-xl 4xs:text-2xl md:text-3xl lg:text-4xl font-bold font-NeveraRegular text-[var(--second-text-color)]"
-              >
-                0
+              <span data-value={gamesCount} className="stat-number text-xl 4xs:text-2xl md:text-3xl lg:text-4xl font-bold font-NeveraRegular text-[var(--second-text-color)] tabular-nums">
+                {fmt(gamesCount)}
               </span>
-              <span className="text-[10px] 4xs:text-xs uppercase tracking-wider opacity-70 mt-1">
-                GAMES PLAYED
-              </span>
+              <span className="text-[10px] 4xs:text-xs uppercase tracking-wider opacity-70 mt-1">GAMES PLAYED</span>
             </div>
 
             <div className="flex flex-col items-center">
-              <span
-                data-value={steamLevel}
-                className="stat-number text-xl 4xs:text-2xl md:text-3xl lg:text-4xl font-bold font-NeveraRegular text-[var(--second-text-color)]"
-              >
-                0
+              <span data-value={steamLevel} className="stat-number text-xl 4xs:text-2xl md:text-3xl lg:text-4xl font-bold font-NeveraRegular text-[var(--second-text-color)] tabular-nums">
+                {fmt(steamLevel)}
               </span>
-              <span className="text-[10px] 4xs:text-xs uppercase tracking-wider opacity-70 mt-1">
-                STEAM LEVEL
-              </span>
+              <span className="text-[10px] 4xs:text-xs uppercase tracking-wider opacity-70 mt-1">STEAM LEVEL</span>
             </div>
           </div>
 
           {/* Profile CTA */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <div className="flex items-center gap-x-3 px-4 py-2.5 rounded-2xl border border-[var(--foreground)]/20 bg-[var(--second-bg)] shadow-md">
-              <img
-                src={steamData.avatar}
-                alt={steamData.persona}
-                className="w-8 h-8 rounded-lg object-cover"
-              />
+              <img src={steamData.avatar} alt={steamData.persona} width={32} height={32} className="w-8 h-8 rounded-lg object-cover" />
               <div className="flex flex-col text-left">
                 <span className="text-xs font-bold font-NeveraRegular uppercase text-[var(--second-text-color)]">
                   {steamData.persona}
@@ -300,27 +180,19 @@ export default function HeroSection({
             <a
               href={steamData.profileUrl}
               target="_blank"
-              rel="noreferrer"
-              className="px-5 py-2.5 text-xs font-bold font-NeveraRegular uppercase tracking-wider rounded-2xl bg-[var(--foreground)] text-[var(--second-bg)] hover:scale-105 transition-all duration-300"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 text-xs font-bold font-NeveraRegular uppercase tracking-wider rounded-2xl bg-[var(--foreground)] text-[var(--second-bg)] hover:scale-105 transition-transform duration-300"
             >
-              ADD ON STEAM <i className="fa-solid fa-arrow-right"/>
+              ADD ON STEAM <i className="fa-solid fa-arrow-right" />
             </a>
           </div>
         </div>
 
-        {/* Bottom Section: Circle Sync Visual & Genre DNA */}
-        <div className="w-full max-w-xl flex flex-col 6xl:max-w-6xl 6xl:flex-row items-center gap-y-10 6xl:gap-x-18 pt-4">
-          <div
-            ref={circleContainerRef}
-            className="w-full aspect-square max-w-[270px] 4xs:max-w-[310px] sm:max-w-[350px] md:max-w-[380px] mx-auto relative flex items-center justify-center p-6 border border-[var(--foreground)]/20 rounded-full bg-[var(--second-bg)]/50 backdrop-blur-md cursor-pointer transition-colors duration-300 hover:border-[var(--foreground)]/40 group"
-          >
-            {/* Spinning Ring */}
-            <div
-              ref={circleRingRef}
-              className="absolute inset-3 border-2 border-dashed border-[var(--foreground)]/30 rounded-full pointer-events-none"
-            />
+        {/* Circle + Genre DNA */}
+        <div className="tg-bottom w-full max-w-xl flex flex-col 6xl:max-w-6xl 6xl:flex-row items-center gap-y-10 6xl:gap-x-18 pt-4">
+          <div className="tg-circle w-full aspect-square max-w-[270px] 4xs:max-w-[310px] sm:max-w-[350px] md:max-w-[380px] mx-auto relative flex items-center justify-center p-6 border border-[var(--foreground)]/20 rounded-full bg-[var(--second-bg)]/50 cursor-pointer transition-colors duration-300 hover:border-[var(--foreground)]/40 group">
+            <div className="tg-ring absolute inset-3 border-2 border-dashed border-[var(--foreground)]/30 rounded-full pointer-events-none" />
 
-            {/* Center Console */}
             <div className="text-center flex flex-col items-center justify-center gap-y-2 z-10 pointer-events-none">
               <i className="fa-solid fa-gamepad text-4xl sm:text-5xl text-[var(--foreground)] transition-transform duration-300 group-hover:scale-110" />
               <span className="text-[10px] 4xs:text-xs uppercase tracking-widest font-bold text-[var(--second-text-color)]">
@@ -328,32 +200,24 @@ export default function HeroSection({
               </span>
             </div>
 
-            {/* Floating Pop-up Games */}
+            {/* Popup cards: bahar wala GSAP se aata hai, andar wala CSS se halka pulse karta hai */}
             {steamData.topGames.slice(0, 3).map((game, idx) => (
-              <div
-                key={game.appid}
-                className={`game-popup-card absolute p-1.5 bg-[var(--second-bg)]/95 backdrop-blur-md border border-[var(--foreground)]/30 rounded-xl shadow-2xl flex items-center gap-x-2 text-[10px] font-bold z-20 transition-all hover:border-[var(--foreground)] ${
-                  idx === 0
-                    ? "-top-2 -right-1 sm:right-1"
-                    : idx === 1
-                    ? "bottom-2 -left-3 sm:-left-4"
-                    : "bottom-5 -right-2 sm:-right-4"
-                }`}
-              >
-                <img
-                  src={game.header}
-                  alt={game.name}
-                  className="w-8 h-6 sm:w-9 sm:h-6 object-cover rounded-md shrink-0"
-                />
-                <span className="pr-1 max-w-[65px] sm:max-w-[85px] truncate">
-                  {game.name}
-                </span>
+              <div key={game.appid} className={`game-popup-card absolute z-20 ${popupPositions[idx]}`}>
+                <div
+                  className="p-1.5 bg-[var(--second-bg)]/95 border border-[var(--foreground)]/30 rounded-xl shadow-xl flex items-center gap-x-2 text-[10px] font-bold transition-colors hover:border-[var(--foreground)] lg:animate-[soft-pulse_2.8s_ease-in-out_infinite] motion-reduce:animate-none"
+                  style={{ animationDelay: `${idx * 0.45}s` }}
+                >
+                  <span className="relative w-8 h-6 sm:w-9 shrink-0 overflow-hidden rounded-md">
+                    <SteamImage src={game.header} alt={game.name} sizes="40px" className="object-cover" />
+                  </span>
+                  <span className="pr-1 max-w-[65px] sm:max-w-[85px] truncate">{game.name}</span>
+                </div>
               </div>
             ))}
           </div>
 
-          {/* Genre DNA Table with Scroll Progress Loading Bars */}
-          <div className="w-full border border-[var(--foreground)]/15 rounded-2xl p-5 sm:p-6 md:p-7 bg-[var(--second-bg)]/60 backdrop-blur-md flex flex-col gap-y-5 text-left">
+          {/* Genre DNA */}
+          <div className="tg-genre w-full border border-[var(--foreground)]/15 rounded-2xl p-5 sm:p-6 md:p-7 bg-[var(--second-bg)]/60 flex flex-col gap-y-5 text-left">
             <div className="flex justify-between items-center text-xs sm:text-sm md:text-base uppercase font-bold tracking-wider text-[var(--foreground)] border-b border-[var(--foreground)]/10 pb-3">
               <span>GENRE DNA</span>
               <span>BY HOURS PLAYED</span>
@@ -367,21 +231,21 @@ export default function HeroSection({
                 <div key={item.name} className="flex flex-col gap-y-2">
                   <div className="flex justify-between items-center text-xs sm:text-sm md:text-base">
                     <span className="opacity-90 font-medium truncate pr-2">{item.name}</span>
-                    <div className="flex items-center gap-x-2 shrink-0">
+                    <div className="flex items-center gap-x-2 shrink-0 tabular-nums">
                       <span className="font-bold text-[var(--foreground)] text-sm sm:text-base md:text-lg">
-                        <span data-value={numericPct} className="genre-stat-pct">0</span>%
+                        <span data-value={numericPct} data-format="plain" className="genre-stat-pct">{numericPct}</span>%
                       </span>
                       <span className="opacity-60 text-xs sm:text-sm">
-                        - <span data-value={numericHours} className="genre-stat-hrs">0</span>h
+                        - <span data-value={numericHours} className="genre-stat-hrs">{fmt(numericHours)}</span>h
                       </span>
                     </div>
                   </div>
 
-                  {/* Progress Bar Track */}
+                  {/* Bar: width fix, animation scaleX se (layout nahi badalta) */}
                   <div className="w-full h-1.5 bg-[var(--foreground)]/10 rounded-full overflow-hidden relative">
                     <div
-                      data-width={item.pct}
-                      className="genre-progress-bar h-full rounded-full bg-gradient-to-r from-violet-500 via-[var(--foreground)] to-cyan-400 w-0"
+                      style={{ width: item.pct }}
+                      className="genre-progress-bar h-full rounded-full bg-gradient-to-r from-violet-500 via-[var(--foreground)] to-cyan-400 origin-left"
                     />
                   </div>
                 </div>

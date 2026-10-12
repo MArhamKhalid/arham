@@ -2,22 +2,19 @@
 
 import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
-import { useTheme } from "../ThemeContext";
 import DotsBackground from "../background animations/Background";
 import { usePendingLoads } from "../PageReadyContext";
 
 const Preloader = () => {
-  const { theme } = useTheme();
   const [progress, setProgress] = useState(0);
   const [isWindowLoaded, setIsWindowLoaded] = useState(false);
   const [forceReady, setForceReady] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  const pending = usePendingLoads(); // kitne pages abhi data load kar rahe hain
+  const pending = usePendingLoads();
   const preloaderRef = useRef<HTMLDivElement>(null);
   const exitStarted = useRef(false);
 
-  // Ready tab hoga jab window load ho chuka ho AUR koi page pending na ho
   const isReady = forceReady || (isWindowLoaded && pending === 0);
 
   // 1. Asal page load hone ka signal
@@ -33,7 +30,7 @@ const Preloader = () => {
     return () => window.removeEventListener("load", handleLoad);
   }, []);
 
-  // 2. Failsafe: agar koi fetch atak jaye to 12 second baad zabardasti hata do
+  // 2. Failsafe: koi fetch atak jaye to 12 second baad hata do
   useEffect(() => {
     const t = setTimeout(() => setForceReady(true), 12000);
     return () => clearTimeout(t);
@@ -55,22 +52,7 @@ const Preloader = () => {
     return () => clearInterval(interval);
   }, [isReady]);
 
-  // 4. Entrance animation
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".pre-item", {
-        y: 30,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: "power3.out",
-      });
-    }, preloaderRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  // 5. 100% ho jaye to curtain upar slide kar ke hat jaye
+  // 4. 100% ho jaye to curtain upar slide kar ke hat jaye
   useEffect(() => {
     if (progress >= 100 && isReady && !exitStarted.current) {
       exitStarted.current = true;
@@ -94,7 +76,7 @@ const Preloader = () => {
     }
   }, [progress, isReady]);
 
-  // 6. Scroll lock: body + html + Lenis teeno
+  // 5. Scroll lock: body + html + Lenis teeno
   useEffect(() => {
     const lenis = (window as any).lenis;
 
@@ -132,11 +114,9 @@ const Preloader = () => {
     >
       <DotsBackground />
 
-      {/* Top Bar Tag */}
       <div className="pre-item relative z-10 flex justify-between items-center border-b border-[var(--second-text-color)]/20 pb-3 sm:pb-4">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-[var(--foreground)] animate-pulse" />
-          {/* Top Brand Name Updated: font-BebasNeue -> font-NeveraRegular */}
           <span className="font-NeveraRegular font-bold text-[10px] 4xs:text-xs sm:text-sm tracking-[0.2em] uppercase">
             Arham Khalid
           </span>
@@ -146,43 +126,47 @@ const Preloader = () => {
         </span>
       </div>
 
-      {/* Middle Graphic & Main Name */}
       <div className="relative z-10 my-auto flex flex-col items-center gap-y-5 sm:gap-y-7 text-center">
-        <div className="pre-item relative flex justify-center items-center">
+        <div className="pre-item relative flex justify-center items-center" style={{ animationDelay: "0.1s" }}>
           <span className="absolute w-[160px] h-[160px] 2xs:w-[200px] 2xs:h-[200px] sm:w-[240px] sm:h-[240px] lg:w-[300px] lg:h-[300px] rounded-full border-2 border-dashed border-[var(--foreground)]/40 animate-[spin_10s_linear_infinite]" />
           <div className="w-[140px] h-[140px] 2xs:w-[180px] 2xs:h-[180px] sm:w-[220px] sm:h-[220px] lg:w-[280px] lg:h-[280px] rounded-full bg-[var(--background)] shadow-2xl flex justify-center items-center">
+            {/* Logo CSS se switch hota hai (theme data-theme attribute se), is liye hydration mismatch nahi */}
             <img
-              src={
-                theme === "dark"
-                  ? "/assets/img/logo_dark_theme.png"
-                  : theme === "custom"
-                  ? "/logos/logo-custom.svg"
-                  : "/assets/img/logo_light_theme.png"
-              }
+              src="/assets/img/logo_light_theme.png"
               alt="Logo"
-              className="w-[60%] h-[60%] object-contain"
+              fetchPriority="high"
+              className="w-[60%] h-[60%] object-contain [html[data-theme='dark']_&]:hidden [html[data-theme='custom']_&]:hidden"
+            />
+            <img
+              src="/assets/img/logo_dark_theme.png"
+              alt="Logo"
+              loading="lazy"
+              className="hidden w-[60%] h-[60%] object-contain [html[data-theme='dark']_&]:block"
+            />
+            <img
+              src="/logos/logo-custom.svg"
+              alt="Logo"
+              loading="lazy"
+              className="hidden w-[60%] h-[60%] object-contain [html[data-theme='custom']_&]:block"
             />
           </div>
         </div>
 
-        <div className="pre-item flex flex-col gap-y-2">
-          {/* Main Title Updated: font-BebasNeue -> font-NeveraRegular */}
-          <h1 className="font-NeveraRegular font-bold text-2xl 4xs:text-3xl 2xs:text-4xl sm:text-6xl lg:text-7xl 2xl:text-8xl uppercase tracking-wide leading-none select-none">
+        <div className="pre-item flex flex-col gap-y-2" style={{ animationDelay: "0.2s" }}>
+          <p className="font-NeveraRegular font-bold text-2xl 4xs:text-3xl 2xs:text-4xl sm:text-6xl lg:text-7xl 2xl:text-8xl uppercase tracking-wide leading-none select-none">
             Arham Khalid
-          </h1>
+          </p>
           <p className="font-Rationale text-[10px] sm:text-sm tracking-[0.3em] uppercase opacity-70">
             Portfolio &middot; Web Developer
           </p>
         </div>
       </div>
 
-      {/* Bottom Progress Bar & Percentage Counter */}
-      <div className="pre-item relative z-10 w-full max-w-xl mx-auto flex flex-col gap-y-3 sm:gap-y-4">
+      <div className="pre-item relative z-10 w-full max-w-xl mx-auto flex flex-col gap-y-3 sm:gap-y-4" style={{ animationDelay: "0.3s" }}>
         <div className="flex justify-between items-end">
           <span className="font-Rationale text-[10px] sm:text-xs uppercase tracking-wider font-bold opacity-70">
             {statusText}
           </span>
-          {/* Counter Updated: font-BebasNeue -> font-NeveraRegular */}
           <span className="font-NeveraRegular font-bold text-3xl 4xs:text-4xl sm:text-5xl lg:text-6xl leading-none text-[var(--foreground)] tabular-nums">
             {Math.floor(progress)}%
           </span>

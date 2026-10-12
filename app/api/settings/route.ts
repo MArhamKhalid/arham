@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
 export async function GET() {
@@ -58,7 +59,7 @@ export async function PUT(req: Request) {
       socialFacebook,
     },
   });
-
+revalidatePath("/", "layout");
   const { adminPasswordHash, ...safeSettings } = updated;
   return NextResponse.json(safeSettings);
 }

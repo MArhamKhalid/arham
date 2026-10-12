@@ -139,7 +139,7 @@ const Showcase = () => {
                             className='group w-full sm:aspect-[16/11] gap-y-4 md:gap-y-6 border border-[var(--foreground)]/60 text-[var(--second-text-color)] rounded-2xl p-3 flex flex-col justify-between'
                         >
                             <div className="w-full h-[75%] rounded-2xl overflow-hidden">
-                                <img src={showCard.imagePath} alt={showCard.projectName} className='w-full h-full rounded-lg hover:scale-105 duration-300 ease-out'/>
+                                <img src={showCard.imagePath} alt={showCard.projectName} className='w-full h-full rounded-lg group-hover:scale-105 duration-300 ease-out'/>
                             </div>
                             <div className='w-full h-[20%] flex justify-between items-center px-2 lg:px-4'>
                                 <div className='flex items-center gap-x-3'>

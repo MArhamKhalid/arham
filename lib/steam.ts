@@ -43,6 +43,11 @@ export type SteamData = {
   library: SteamGame[];
   source: "api" | "profile" | "snapshot";
 };
+const REVALIDATE = 1800; // Steam data 30 minute mein sirf ek baar
+const TIMEOUT_MS = 6000;
+
+const steamFetch = (url: string, init: RequestInit = {}) =>
+  fetch(url, { ...init, next: { revalidate: REVALIDATE }, signal: AbortSignal.timeout(TIMEOUT_MS) });
 
 const art = (appid: number) => ({
   header: `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`,
@@ -88,9 +93,9 @@ const tag = (xml: string, name: string) => {
 const num = (s: string) => Number(s.replace(/,/g, "")) || 0;
 
 async function fromProfile(): Promise<{ data: SteamData; steamId: string }> {
-  const res = await fetch(`https://steamcommunity.com/id/${steamProfile.vanity}/?xml=1`, {
-    headers: { "User-Agent": "arhamkhalid.vercel.app portfolio" },
-  });
+  const res = await steamFetch(`https://steamcommunity.com/id/${steamProfile.vanity}/?xml=1`, {
+  headers: { "User-Agent": "arhamkhalid.vercel.app portfolio" },
+});
   if (!res.ok) throw new Error(`Steam profile ${res.status}`);
   const xml = await res.text();
   if (!xml.includes("<steamID64>")) throw new Error("Steam profile unavailable");
@@ -122,10 +127,10 @@ type OwnedGame = { appid: number; name: string; playtime_forever: number; playti
 
 async function withWebApi(base: SteamData, steamId: string, key: string): Promise<SteamData> {
   if (!steamId) return base;
-  const api = (path: string, params: string) =>
-    fetch(`https://api.steampowered.com/${path}/?key=${key}&steamid=${steamId}&format=json${params}`).then((r) =>
-      r.ok ? r.json() : null,
-    );
+    const api = (path: string, params: string) =>
+    steamFetch(`https://api.steampowered.com/${path}/?key=${key}&steamid=${steamId}&format=json${params}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
 
   const [owned, recent, level] = await Promise.all([
     api("IPlayerService/GetOwnedGames/v1", "&include_appinfo=1&include_played_free_games=1"),
@@ -158,8 +163,6 @@ async function withWebApi(base: SteamData, steamId: string, key: string): Promis
 }
 
 export async function getSteamData(): Promise<SteamData> {
-  // "use cache";
-  // cacheLife("hours");
 
   try {
     const { data, steamId } = await fromProfile();

@@ -66,16 +66,6 @@
   --font-Rationale: 'Rationale-Regular';
   --font-NeveraRegular: 'NeveraRegular';
 }
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #969287;
-    --second: rgb(248, 248, 248);
-    --foreground:  #946928;
-    --second-text-color: #292313;
-    --text-color: #DED6C7;
-  }
-} */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -163,7 +153,23 @@ body {
     width: 50px;
     
 }
- #preloader{
+/* Preloader entrance: CSS se, JS ka intezar nahi, isliye flash nahi */
+@keyframes pre-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+.pre-item { animation: pre-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Gaming page ke popup cards ka halka pulse (CSS, GPU par chalta hai) */
+@keyframes soft-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pre-item { animation: none; }
+}
+ /* #preloader{
     background: var(--second-bg) ;
     border-radius: 100%;
     animation: loader 2s linear infinite;
@@ -187,7 +193,7 @@ body {
   100%{
       transform:  scale(1) rotate(360deg);
   }
-}
+} */
 .text-animation span{
     position: relative;
   width: max-content;

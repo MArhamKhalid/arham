@@ -1,5 +1,5 @@
 "use client";
-
+import { getRealProjectCount } from './utils/projectCount'
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import type { Swiper as SwiperType } from 'swiper';
@@ -35,29 +35,21 @@ const Services = ({ initialServices, initialProjectCount }: ServicesProps) => {
   const swiperRef = useRef<SwiperType | null>(null);
 
   usePageReady(loading);
+  
+useEffect(() => {
+  if (initialProjectCount !== undefined) return;
+  let cancelled = false;
 
-  useEffect(() => {
-    if (initialServices) return;
-    let cancelled = false;
+  getRealProjectCount()
+    .then((count) => {
+      if (!cancelled) setProjectCount(count);
+    })
+    .catch(() => {});
 
-    const fetchServices = async () => {
-      try {
-        const res = await fetch("/api/services");
-        const data = await res.json();
-        if (!cancelled && Array.isArray(data)) {
-          setServicecards(data.filter((s: any) => s.status === "Published"));
-        }
-      } catch (error) {
-        console.error("Failed to fetch services", error);
-      }
-      if (!cancelled) setLoading(false);
-    };
-
-    fetchServices();
-    return () => {
-      cancelled = true;
-    };
-  }, [initialServices]);
+  return () => {
+    cancelled = true;
+  };
+}, [initialProjectCount]);
 
   useEffect(() => {
     if (initialProjectCount !== undefined) return;

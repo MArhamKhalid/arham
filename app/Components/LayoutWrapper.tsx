@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { ThemeProvider } from "./ThemeContext";
+import { PageReadyProvider } from "./PageReadyContext";
 import SmoothScroll from "./SmoothScroll";
 import Preloader from "./Preloader/Preloader";
 import BackToTop from "./BackToTop";
@@ -10,14 +11,21 @@ import Header from "./Header";
 import Footer from "./Footer";
 import AdminHeader from "./AdminHeader";
 import AvailabilityBadge from "./utils/AvailabilityBadge";
-import MaintenanceGate from "./utils/MaintenanceGate";
+import MaintenanceScreen from "./utils/MaintenanceScreen";
 
-export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
+export default function LayoutWrapper({
+  children,
+  maintenance = false,
+}: {
+  children: React.ReactNode;
+  maintenance?: boolean;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const isAdminRoute = pathname.startsWith("/admin");
   const isLoginPage = pathname === "/admin/login";
   const showAdminHeader = isAdminRoute && !isLoginPage;
+  const showMaintenance = maintenance && !isAdminRoute;
 
   useEffect(() => {
     if (isAdminRoute) {
@@ -38,29 +46,29 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
     return () => window.removeEventListener("pageshow", handlePageShow);
   }, [isAdminRoute, router]);
 
+  // Maintenance ON: sirf ye screen. Na Preloader, na Header, na koi fetch
+  if (showMaintenance) return <MaintenanceScreen />;
+
   return (
     <SmoothScroll>
       <ThemeProvider>
-        <MaintenanceGate>
-            {/* Preloader ab MaintenanceGate ke andar hai - isliye maintenance check hone tak wait karega */}
-            <Preloader />
-            {!isAdminRoute && <BackToTop />}
-            {!isAdminRoute && <Header />}
-            {!isAdminRoute && <AvailabilityBadge />}
+        <PageReadyProvider>
+          <Preloader />
+          {!isAdminRoute && <BackToTop />}
+          {!isAdminRoute && <Header />}
+          {!isAdminRoute && <AvailabilityBadge />}
 
-            {showAdminHeader ? (
-              <div className="relative w-full">
-                <AdminHeader />
-                <main id="main-content">
-                  {children}
-                </main>
-              </div>
-            ) : (
-              children
-            )}
+          {showAdminHeader ? (
+            <div className="relative w-full">
+              <AdminHeader />
+              <main id="main-content">{children}</main>
+            </div>
+          ) : (
+            <main id="main-content">{children}</main>
+          )}
 
-            {!isAdminRoute && <Footer />}
-        </MaintenanceGate>
+          {!isAdminRoute && <Footer />}
+        </PageReadyProvider>
       </ThemeProvider>
     </SmoothScroll>
   );

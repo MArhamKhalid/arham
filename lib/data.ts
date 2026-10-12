@@ -1,5 +1,18 @@
 import { prisma } from "@/lib/prisma";
+import { cache } from "react";
 
+export const getMaintenanceMode = cache(async (): Promise<boolean> => {
+  try {
+    const settings = await prisma.siteSettings.findUnique({
+      where: { id: 1 },
+      select: { maintenanceMode: true },
+    });
+    return Boolean(settings?.maintenanceMode);
+  } catch (error) {
+    console.error("[data] maintenance", error);
+    return false; // DB na mile to site normal chale
+  }
+});
 // DB down ho to undefined: components khud client se fetch kar lenge
 async function safe<T>(fn: () => Promise<T>): Promise<T | undefined> {
   try {

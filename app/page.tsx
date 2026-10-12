@@ -18,16 +18,17 @@ export default async function HomePage() {
     getPublishedServices(),
     getPublishedExperience(),
     getProfileImage(),
+    
   ]);
-
+const realProjectCount = projects?.filter((p) => p.category !== "Coming Soon").length;
   return (
     <>
       <Hero initialProfileImage={profileImage} />
-       <About />
+      <About initialProjectCount={realProjectCount} />
       <Skills2 />
       <Experience initialExperience={experience} />
       <Showcase initialProjects={projects} />
-      <Services initialServices={services} initialProjectCount={projects?.length} />
+      <Services initialServices={services} initialProjectCount={realProjectCount} />
       <Contact/>
     </>
   );
