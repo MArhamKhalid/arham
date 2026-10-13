@@ -22,6 +22,16 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+  return [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "arhamkhalid.vercel.app" }],
+      destination: "https://arhamkhalid.com/:path*",
+      permanent: true,
+    },
+  ];
+},
 };
 
 export default nextConfig;
