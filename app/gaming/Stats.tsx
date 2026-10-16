@@ -70,7 +70,7 @@ export default function StatsSection({ steamData, cs2Game, totalPlaytimeHours, s
       ref={sectionRef}
       className="w-full relative py-16 md:py-20 px-4 4xs:px-6 mobile:px-10 md:px-14 lg:px-16 xl:px-20 2xl:px-24 border-b border-[var(--foreground)]/10 overflow-hidden"
     >
-      <div className="max-w-5xl xl:max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center justify-center justify-items-center">
+      <div className="max-w-5xl xl:max-w-6xl 8xl:max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center justify-center justify-items-center">
         {/* Left Column: Stats */}
         <div className="lg:col-span-5 flex flex-col gap-y-6 md:gap-y-8">
           <h2 className="stats-heading-text text-3xl 4xs:text-4xl md:text-5xl lg:text-6xl font-bold font-NeveraRegular uppercase tracking-wide leading-tight text-[var(--second-text-color)]">
@@ -124,13 +124,13 @@ export default function StatsSection({ steamData, cs2Game, totalPlaytimeHours, s
             PLAYED LATELY
           </h3>
 
-          <div className="played-lately-grid grid grid-cols-1 sm:grid-cols-2 8xl:grid-cols-1 gap-6">
+          <div className="played-lately-grid grid grid-cols-1 sm:grid-cols-2 8xl:grid-cols-3 gap-6">
             {recentGames.map((game) => (
               <div
                 key={game.appid}
                 {...activate(game)}
                 aria-label={`${game.name} ki details kholein`}
-                className="played-lately-card group border border-[var(--foreground)]/20 bg-[var(--second-bg)] rounded-3xl p-4 flex flex-col gap-y-4 hover:border-[var(--foreground)] transition-[transform,border-color] duration-300 cursor-pointer shadow-xl hover:-translate-y-1.5"
+                className="played-lately-card group border border-[var(--foreground)]/20 bg-[var(--second-bg)] rounded-3xl p-4 flex flex-col gap-y-4 hover:border-[var(--foreground)] transition-[transform,border-color] duration-300  cursor-pointer shadow-xl hover:-translate-y-1.5"
               >
                 <div className="w-full aspect-[2/3] rounded-2xl overflow-hidden bg-[var(--second-bg)] relative">
                   <SteamImage
