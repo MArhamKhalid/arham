@@ -1,5 +1,5 @@
 import Banner from "../Components/banner/Banner";
-import Services from "../Components/Services";
+import Services from "./Services";
 import InnerPage from "../Components/InnerPage";
 import { pageMetadata } from "@/lib/seo";
 import { getPublishedProjects, getPublishedServices, getPublishedExperience, getProfileImage } from "@/lib/data";
@@ -19,7 +19,7 @@ export default async function ServicesPage() {
 const realProjectCount = projects?.filter((p) => p.category !== "Coming Soon").length;
   return (
     <>
-      <Banner heading="Services" subheading="Check it out" textColor="text-[var(--text-color)]"/>
+      <Banner heading="Services" subheading="I provide modern web solutions with clean code, beautiful design and a focus on performance. Whether it's a website, UI/UX or custom project, I'm here to help bring your ideas to life." textColor="text-[var(--text-color)]"/>
       <Services initialServices={services} initialProjectCount={realProjectCount} />
       {/* <SecondBanner heading="Lets Build Something" subheading="Any Idea?" bannerStyle="bg-[var(--background)]" textColor="text-[var(--text-color)]"/> */}
       <InnerPage/>

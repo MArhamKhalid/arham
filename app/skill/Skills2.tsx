@@ -110,25 +110,21 @@ const Skills = () => {
 
   return (
     <>
-    <section ref={sectionRef} className="relative Skills w-full h-max 8xl:h-dvh bg-[var(--second-bg)] text-[var(--second-text-color)] flex flex-col justify-between items-center px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 gap-y-10 8xl:gap-y-0" id="Skills">
+    <section ref={sectionRef} className="relative Skills w-full h-max 8xl:h-[800px] bg-[var(--second-bg)] text-[var(--second-text-color)] flex flex-col justify-between items-center px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 gap-y-10 8xl:gap-y-0" id="Skills">
       
       {/* Main Title Updated: font-BebasNeue -> font-NeveraRegular */}
-      <span className='h-max flex flex-col justify-center items-center z-10'>
+      {/* <span className='h-max flex flex-col justify-center items-center z-10'>
         <h2 className="heading text-3xl 4xs:text-4xl 2xs:text-5xl mobile:text-6xl md:text-7xl lg:text-7xl 2xl:text-[84px] 5xl:text-[96px] 8xl:text-[108px] font-bold font-NeveraRegular tracking-wide leading-tight">
           Skills
         </h2>
-      </span>
-
-      <h2 className='hidden capitalize text-5xl 2xl:text-6xl absolute font-bold left-0 top-[45%] -rotate-90 border-b-5 border-[var(--foreground)] font-NeveraRegular'>
-        What i Do
-      </h2>
+      </span> */}
 
       {/* Grid Container Intact */}
-      <div className="w-full h-max 8xl:w-[85%] 8xl:h-[75%] grid grid-cols-2 2xs:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 justify-items-center content-evenly 2xs:py-10 2xs:px-0 lg:px-10 xl:px-6 2xl:px-10 xl:bg-[var(--second-bg)] rounded-xl gap-y-10 8xl:gap-y-0 z-10">
+      <div className="w-full h-max 8xl:w-[85%] 8xl:h-full grid grid-cols-2 2xs:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 justify-items-center content-evenly 2xs:py-10 2xs:px-0 lg:px-10 xl:px-6 2xl:px-10 xl:bg-[var(--background)] rounded-xl gap-y-10 8xl:gap-y-0 z-10">
         {skillCards.map((skillCard, i) => (
         <div
           ref={(el) => { cardsRef.current[i] = el; }}
-          className='skill-card-inner group w-[100px] h-[100px] 4xs:w-[120px] 4xs:h-[130px] 2xs:w-[100px] 2xs:h-[100px] xs:w-[160px] xs:h-[180px] xl:h-[160px] 8xl:w-[18vh] 8xl:h-[18vh] border border-[var(--background)] bg-[var(--second-bg)] xl:bg-transparent rounded-full md:rounded-xl xl:hover:scale-110 2xl:hover:scale-120 duration-300 ease-out [perspective:1000px] [transform-style:preserve-3d] relative'
+          className='skill-card-inner group w-[100px] h-[100px] 4xs:w-[120px] 4xs:h-[130px] 2xs:w-[100px] 2xs:h-[100px] xs:w-[160px] xs:h-[180px] xl:h-[160px] 8xl:w-[18vh] 8xl:h-[18vh] border border-[var(--background)] bg-[var(--second-bg)] rounded-full md:rounded-xl xl:hover:scale-110 2xl:hover:scale-120 duration-300 ease-out [perspective:1000px] [transform-style:preserve-3d] relative'
           key={i}>
             <div className='absolute inset-0 [backface-visibility:hidden] flex flex-col justify-center md:justify-between xl:justify-evenly items-center h-full px-2 py-6 gap-y-2'>
                 <div className='w-[75%] h-auto flex items-center'>
@@ -150,7 +146,7 @@ const Skills = () => {
                     : "px-0 md:px-3"
                     }`}/>
                 </div>
-                <span className='hidden md:block text-xs 4xs:text-sm md:text-base xl:text-sm 2xl:text-base 5xl:text-lg text-[var(--second-text-color)] h-auto xl:opacity-0 xl:translate-y-5 xl:group-hover:opacity-100 xl:group-hover:translate-y-0 duration-300 ease-in-out font-Rationale'>
+                <span className='hidden md:block text-xs 4xs:text-sm md:text-base xl:text-sm 2xl:text-base 5xl:text-lg 8xl:text-2xl text-[var(--second-text-color)] h-auto xl:opacity-0 xl:translate-y-5 xl:group-hover:opacity-100 xl:group-hover:translate-y-0 duration-300 ease-in-out font-Rationale'>
                   {skillCard.imageName}
                 </span>
             </div>

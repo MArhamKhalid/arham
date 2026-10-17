@@ -127,11 +127,11 @@ useEffect(() => {
 }, []);
   return (
     <>
-    <section ref={sectionRef} className="Skills w-full h-max  bg-[var(--background)] text-[var(--text-color)] flex flex-col 5xl:justify-between items-center px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 gap-y-10 8xl:gap-y-0 relative" id="Skills">
+    <section ref={sectionRef} className="Skills w-full h-max 5xl:h-[800px] bg-[var(--background)] text-[var(--text-color)] flex flex-col 5xl:justify-between items-center px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 gap-y-10 8xl:gap-y-0 relative" id="Skills">
       <DotsBackground/>
 
       {/* Top Center Cards Row (5xl+) */}
-      <div className="w-full h-full 5xl:h-[25vh] hidden 5xl:flex justify-center ">
+      <div className="w-full h-full 5xl:h-[40%] hidden 5xl:flex justify-center ">
         <div className="skills-main-center w-full h-full flex justify-around items-center gap-y-10" >
           {centercards.map((centercard, i) => (
             <div className="progress-bar h-[100px] w-full 5xl:w-[25%] flex flex-col justify-start border-b border-[var(--foreground)]" key={i}>

@@ -79,23 +79,19 @@ const Showcase = () => {
 
   return (
     <>
-    <section id="Showcase" className='w-full h-max px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 bg-[var(--second-bg)] text-[var(--second-text-color)]'>
-        <div className='w-full h-max flex flex-col items-center gap-y-15'>
-            <div className='w-full h-max flex flex-col gap-y-6'>
-                <div className='w-full h-max flex flex-col xl:flex-row gap-y-6 xl:gap-y-0 xl:justify-between xl:items-center'>
-                    <div className='w-full 2xl:max-w-[600px] text-[var(--foreground)] flex flex-col gap-y-2 lg:gap-y-3 2xl:gap-y-2 5xl:gap-y-0'>
-                        <span className="heading text-xs 4xs:text-sm md:text-base capitalize text-[var(--foreground)] font-medium font-Rationale">
+    <section id="Showcase" className='w-full h-max px-4 py-15 mobile:px-10 md:px-14 md:py-20 lg:px-10 lg:py-25 xl:px-20 2xl:px-10 2xl:py-20 5xl:px-25 5xl:py-25 bg-[var(--second-bg)] text-[var(--second-text-color)] flex justify-center'>
+        <div className='w-full 8xl:max-w-[1600px] h-max flex flex-col items-center gap-y-15'>
+            <div className='w-full  h-max flex flex-col gap-y-6'>
+                <div className='w-full  h-max flex flex-col xl:flex-row gap-y-6 xl:gap-y-0 xl:justify-between xl:items-center'>
+                    <div className='w-full max-w-5xl text-[var(--foreground)] flex flex-col gap-y-2 lg:gap-y-3 2xl:gap-y-2 5xl:gap-y-0'>
+                        {/* <span className="heading text-xs 4xs:text-sm md:text-base capitalize text-[var(--foreground)] font-medium font-Rationale">
                           my portfolio
-                        </span>
+                        </span> */}
                         
                         {/* Main Heading Updated: font-BebasNeue -> font-NeveraRegular */}
-                        <h2 className="heading text-3xl 4xs:text-4xl 2xs:text-5xl mobile:text-6xl md:text-7xl lg:text-7xl 2xl:text-[72px] 5xl:text-[84px] 8xl:text-[96px] font-bold text-[var(--second-text-color)] font-NeveraRegular tracking-wide leading-tight">
-                          Showcase
+                        <h2 className="heading text-xl 4xs:text-2xl 2xs:text-3xl mobile:text-4xl md:text-5xl lg:text-6xl 2xl:text-[72px] 5xl:text-[84px] 9xl:text-[96px] font-bold text-[var(--second-text-color)] font-NeveraRegular tracking-wide leading-tight">
+                          My Portfolio
                         </h2>
-                        
-                        <p className="heading text-xs 4xs:text-sm mobile:text-base md:text-lg lg:text-xl xl:text-lg 2xl:text-base 5xl:text-lg max-w-full mobile:max-w-[450px] md:max-w-[650px] lg:max-w-full xl:max-w-[530px] 2xl:leading-[20px] 5xl:leading-[26px] font-Rationale">
-                          Here are some of the projects I've worked on. Each one represent my step in my journey of learning. Building and growing as a developer.
-                        </p>
                     </div>
 
                     <div className='max-w-max lg:max-w-[400px] flex flex-col gap-y-1 lg:gap-y-3'>

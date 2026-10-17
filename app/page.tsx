@@ -1,4 +1,5 @@
 import Image from "next/image";
+// import Floating3DBox from "./Components/utils/Floating3DBox"
 import Hero from "./Components/Hero";
 import About from "./Components/About";
 import Skills2 from "./Components/Skills2";
@@ -23,6 +24,7 @@ export default async function HomePage() {
 const realProjectCount = projects?.filter((p) => p.category !== "Coming Soon").length;
   return (
     <>
+      {/* <Floating3DBox/> */}
       <Hero initialProfileImage={profileImage} />
       <About initialProjectCount={realProjectCount} />
       <Skills2 />

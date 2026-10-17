@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function ShowcasePage() {
   return (
     <>
-      <Banner heading="Showcase" subheading="Check it out" textColor="text-[var(--text-color)]"/>
+      <Banner heading="Showcase" subheading="Here are some of the projects I've worked on. Each one represent my step in my journey of learning. Building and growing as a developer." textColor="text-[var(--text-color)]"/>
       <Showcase/>
       <InnerPage/>
     </>

@@ -1,6 +1,6 @@
 
 import Banner from "../Components/banner/Banner";
-import Experience from "../Components/Experience";
+import Experience from "./Experience";
 import InnerPage from "../Components/InnerPage";
 import { pageMetadata } from "@/lib/seo";
 
@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function ExperiencePage() {
   return (
     <>
-      <Banner heading="Experience" subheading="Check it out" textColor="text-[var(--text-color)]"/>
+      <Banner heading="Experience" subheading="My professional journey so far, where I've gained hands-on experience, built real projects and continually grown my skills." textColor="text-[var(--text-color)]"/>
       <Experience />
       {/* <SecondBanner heading="Lets Build Something" subheading="Any Idea?" bannerStyle="bg-[var(--background)]" textColor="text-[var(--text-color)]"/> */}
       <InnerPage/>
