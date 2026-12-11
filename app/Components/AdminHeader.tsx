@@ -25,7 +25,7 @@ const pageTitles: Record<string, string> = {
   "/admin/settings": "Settings",
 };
 
-const DEFAULT_IMAGE = "/assets/img/arham3-removebg-preview.png";
+const DEFAULT_IMAGE = "/assets/img/arham3-removebg-preview02.png";
 
 export default function AdminHeader() {
   const { theme, changeTheme } = useTheme();

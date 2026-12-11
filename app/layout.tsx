@@ -106,7 +106,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#person`,
       name: "Arham Khalid",
       url: SITE_URL,
-      image: `${SITE_URL}/assets/img/arham3-removebg-preview.png`,
+      image: `${SITE_URL}/assets/img/arham3-removebg-preview02.png`,
       jobTitle: "Frontend Developer",
       description: DESCRIPTION,
       address: { "@type": "PostalAddress", addressCountry: "PK" },

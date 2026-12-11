@@ -33,7 +33,7 @@ const skillBars = [
   { label: "CREATIVITY", value: "95%", width: "w-[95%]" },
 ];
 
-const DEFAULT_IMAGE = "/assets/img/arham3-removebg-preview.png";
+const DEFAULT_IMAGE = "/assets/img/arham3-removebg-preview02.png";
 
 type HeroProps = {
   // string = custom image, null = default image, undefined = client se fetch karo
