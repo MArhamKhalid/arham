@@ -1,1 +1,14 @@
-{}
+{
+  "id": 1,
+  "contactEmail": null,
+  "resumeLink": null,
+  "profileImage": "https://fixgb722hqrzd81f.public.blob.vercel-storage.com/arham3-removebg-preview02-2WQdSweohBZGI7avsq85Q49zepYMFg.png",
+  "heroDescription": null,
+  "availableForWork": true,
+  "maintenanceMode": false,
+  "socialLinkedin": "https://www.linkedin.com/in/arhamkhalid2003/",
+  "socialGithub": "https://github.com/MArhamKhalid",
+  "socialInstagram": "https://www.instagram.com/ar._.hamm/",
+  "socialFacebook": null,
+  "updatedAt": "2026-11-09T01:31:30.066Z"
+}

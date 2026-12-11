@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": 1,
+    "cardIcon": "fa-solid fa-code",
+    "cardName": "Cloud Nine Webbers",
+    "cardInfo": "Internship",
+    "cardDate": "Aug 2026 – Sep 2026",
+    "cardDescription": "Worked on real-world projects, improved my development skills and learned from an experienced team.",
+    "order": 1,
+    "status": "Published",
+    "createdAt": "2026-10-05T18:35:27.818Z"
+  },
+  {
+    "id": 2,
+    "cardIcon": "fa-solid fa-code",
+    "cardName": "Self Projects  ",
+    "cardInfo": "Personal",
+    "cardDate": "April 2022 – Present  ",
+    "cardDescription": "Built multiple websites including Habitat, MGBoost and Adeel Khaleel, focusing on modern web technologies and responsive design.",
+    "order": 2,
+    "status": "Published",
+    "createdAt": "2026-10-05T18:38:44.717Z"
+  }
+]
