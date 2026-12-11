@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import DotsBackground from "@/app/Components/background animations/Background";
+import DbNotice from "@/app/Components/utils/DbNotice";
+import { readJson, fromSnapshot, isDbDown } from "@/app/Components/utils/adminFetch";
 
 type Project = {
   id: number;
@@ -23,6 +25,7 @@ export default function ShowcaseAdmin() {
   const [loading, setLoading] = useState(true);
   const [imagesLoaded, setImagesLoaded] = useState(false);
   const [processingId, setProcessingId] = useState<number | null>(null);
+  const [dbDown, setDbDown] = useState(false);
   const isPageActive = useRef(null);
 
   useEffect(() => {
@@ -34,7 +37,8 @@ export default function ShowcaseAdmin() {
     setImagesLoaded(false);
     try {
       const res = await fetch("/api/projects");
-      const data = await res.json();
+      const data = await readJson(res);
+      setDbDown(fromSnapshot(res));
       setProjects(data);
       
       // Agar projects empty hain toh loading turant khatam kar do
@@ -43,6 +47,7 @@ export default function ShowcaseAdmin() {
         setImagesLoaded(true);
       }
     } catch (error) {
+      if (isDbDown(error)) setDbDown(true);
       console.error("Failed to fetch projects", error);
       setLoading(false);
       setImagesLoaded(true);
@@ -84,7 +89,8 @@ export default function ShowcaseAdmin() {
 
   const handleDelete = async (id: number) => {
     setProcessingId(id);
-    await fetch(`/api/projects/${id}`, { method: "DELETE" });
+    const res = await fetch(`/api/projects/${id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.status === 503) setDbDown(true);
     await fetchProjects();
     setProcessingId(null);
   };
@@ -144,6 +150,7 @@ export default function ShowcaseAdmin() {
             <p className="text-xs sm:text-sm mt-1">
               Manage your portfolio projects. Add, edit or remove projects from showcase.
             </p>
+            {dbDown && <DbNotice className="mt-2" />}
           </div>
 
           <div className="flex flex-row sm:flex-row items-stretch sm:items-center gap-3">

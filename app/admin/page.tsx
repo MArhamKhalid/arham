@@ -1,5 +1,7 @@
 "use client";
 import DotsBackground from "../Components/background animations/Background";
+import DbNotice from "../Components/utils/DbNotice";
+import { readJson, fromSnapshot, isDbDown } from "../Components/utils/adminFetch";
 import { usePageReady } from "../Components/PageReadyContext";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -27,6 +29,7 @@ export default function Dashboard() {
     unreadMessages: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [dbDown, setDbDown] = useState(false);
   usePageReady(loading);
 
   useEffect(() => {
@@ -46,10 +49,15 @@ export default function Dashboard() {
         fetch("/api/messages"),
       ]);
 
-      const projects = await projectsRes.json();
-      const services = await servicesRes.json();
-      const experience = await experienceRes.json();
-      const messages = await messagesRes.json();
+      const projects = await readJson(projectsRes);
+      const services = await readJson(servicesRes);
+      const experience = await readJson(experienceRes);
+      // Inbox sirf database mein hai: down ho to 0 dikhao
+      const messages = await readJson(messagesRes).catch((error) => {
+        if (!isDbDown(error)) throw error;
+        return [];
+      });
+      setDbDown(messagesRes.status === 503 || [projectsRes, servicesRes, experienceRes].some(fromSnapshot));
 
       setStats({
         totalProjects: projects.length,
@@ -59,6 +67,7 @@ export default function Dashboard() {
         unreadMessages: messages.filter((m: any) => !m.isRead).length,
       });
     } catch (error) {
+      if (isDbDown(error)) setDbDown(true);
       console.error("Failed to load dashboard stats", error);
     } finally {
       setLoading(false);
@@ -80,6 +89,7 @@ export default function Dashboard() {
           <p className="text-sm">
             Track your portfolio content and activity at a glance.
           </p>
+          {dbDown && <DbNotice className="mt-2" />}
         </div>
 
         {/* Stat Cards - Parent card stable rahega, sirf data area animate hoga */}

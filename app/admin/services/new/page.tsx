@@ -4,6 +4,8 @@ import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import DotsBackground from "@/app/Components/background animations/Background";
+import DbNotice from "@/app/Components/utils/DbNotice";
+import { readJson, isDbDown } from "@/app/Components/utils/adminFetch";
 
 function AddEditServiceForm() {
   const router = useRouter();
@@ -17,6 +19,7 @@ function AddEditServiceForm() {
   const [status, setStatus] = useState("Published");
   const [loading, setLoading] = useState(true); // Overall loading state
   const [submitting, setSubmitting] = useState(false);
+  const [dbDown, setDbDown] = useState(false);
 
   useEffect(() => {
     const loadForm = async () => {
@@ -24,8 +27,17 @@ function AddEditServiceForm() {
       await new Promise((resolve) => setTimeout(resolve, 3000));
 
       if (editId) {
-        const res = await fetch(`/api/services/${editId}`);
-        const data = await res.json();
+        const data = await fetch(`/api/services/${editId}`)
+          .then(readJson)
+          .catch((error) => {
+            if (isDbDown(error)) setDbDown(true);
+            else console.error("Failed to load service", error);
+            return null;
+          });
+        if (!data) {
+          setLoading(false);
+          return;
+        }
         setCardIcon(data.cardIcon);
         setCardName(data.cardName);
         setCardDescription(data.cardDescription);
@@ -45,14 +57,15 @@ function AddEditServiceForm() {
 
     const payload = { cardIcon, cardName, cardDescription, order, status };
 
+    let res: Response;
     if (editId) {
-      await fetch(`/api/services/${editId}`, {
+      res = await fetch(`/api/services/${editId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
     } else {
-      await fetch("/api/services", {
+      res = await fetch("/api/services", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -60,6 +73,11 @@ function AddEditServiceForm() {
     }
 
     setSubmitting(false);
+    if (!res.ok) {
+      if (res.status === 503) setDbDown(true);
+      else console.error("Save failed", res.status);
+      return;
+    }
     router.push("/admin/services");
   };
 
@@ -76,6 +94,8 @@ function AddEditServiceForm() {
           <h1 className="text-2xl md:text-3xl font-bold mb-6 text-[var(--text-color)] md:text-[var(--second-text-color)]">
             {editId ? "Edit Service" : "Add New Service"}
           </h1>
+
+          {dbDown && <DbNotice className="mb-4" />}
 
           {loading ? (
             /* Inputs aur fields ke liye Skeleton / Pulse Animation (Overall) */

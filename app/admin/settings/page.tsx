@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import DotsBackground from "@/app/Components/background animations/Background";
+import DbNotice from "@/app/Components/utils/DbNotice";
+import { readJson, fromSnapshot, isDbDown } from "@/app/Components/utils/adminFetch";
 
 type Settings = {
   contactEmail: string | null;
@@ -22,6 +24,7 @@ export default function SettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
+  const [dbDown, setDbDown] = useState(false);
 
   const [profileImageFile, setProfileImageFile] = useState<File | null>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
@@ -39,9 +42,15 @@ export default function SettingsPage() {
 
   const fetchSettings = async () => {
     setLoading(true);
-    const res = await fetch("/api/settings", { cache: "no-store" });
-    const data = await res.json();
-    setSettings(data);
+    try {
+      const res = await fetch("/api/settings", { cache: "no-store" });
+      const data = await readJson(res);
+      setDbDown(fromSnapshot(res));
+      setSettings(data);
+    } catch (error) {
+      if (isDbDown(error)) setDbDown(true);
+      console.error("Failed to fetch settings", error);
+    }
     setLoading(false);
   };
 
@@ -84,7 +93,7 @@ export default function SettingsPage() {
         body: formData,
       });
 
-      const uploadData = await uploadRes.json();
+      const uploadData = await readJson(uploadRes);
 
       // Turant settings state mein naya URL set karo (preview ke liye)
       setSettings({ ...settings, profileImage: uploadData.url });
@@ -108,6 +117,7 @@ export default function SettingsPage() {
       });
 
       if (!res.ok) {
+        if (res.status === 503) setDbDown(true);
         const errData = await res.json().catch(() => ({}));
         console.error("Save failed:", errData);
         setSaveMessage("Failed to save. Check console for error.");
@@ -144,8 +154,9 @@ export default function SettingsPage() {
       body: JSON.stringify({ currentPassword, newPassword }),
     });
 
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     setChangingPassword(false);
+    if (res.status === 503) setDbDown(true);
 
     if (res.ok) {
       setPasswordSuccess("Password updated successfully!");
@@ -179,6 +190,7 @@ export default function SettingsPage() {
           <p className="text-xs sm:text-sm mt-1">
             Manage your site configuration, social links, and account security.
           </p>
+          {dbDown && <DbNotice className="mt-2" />}
         </div>
 
         <div data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain flex flex-col gap-8 pr-1 pb-6">

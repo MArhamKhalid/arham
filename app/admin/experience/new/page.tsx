@@ -4,6 +4,8 @@ import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import DotsBackground from "@/app/Components/background animations/Background";
+import DbNotice from "@/app/Components/utils/DbNotice";
+import { readJson, isDbDown } from "@/app/Components/utils/adminFetch";
 
 function AddEditExperienceForm() {
   const router = useRouter();
@@ -19,6 +21,7 @@ function AddEditExperienceForm() {
   const [status, setStatus] = useState("Published");
   const [loading, setLoading] = useState(true); // Overall loading state
   const [submitting, setSubmitting] = useState(false);
+  const [dbDown, setDbDown] = useState(false);
 
   useEffect(() => {
     const loadForm = async () => {
@@ -26,8 +29,17 @@ function AddEditExperienceForm() {
       await new Promise((resolve) => setTimeout(resolve, 3000));
 
       if (editId) {
-        const res = await fetch(`/api/experience/${editId}`);
-        const data = await res.json();
+        const data = await fetch(`/api/experience/${editId}`)
+          .then(readJson)
+          .catch((error) => {
+            if (isDbDown(error)) setDbDown(true);
+            else console.error("Failed to load experience", error);
+            return null;
+          });
+        if (!data) {
+          setLoading(false);
+          return;
+        }
         setCardIcon(data.cardIcon);
         setCardName(data.cardName);
         setCardInfo(data.cardInfo);
@@ -49,14 +61,15 @@ function AddEditExperienceForm() {
 
     const payload = { cardIcon, cardName, cardInfo, cardDate, cardDescription, order, status };
 
+    let res: Response;
     if (editId) {
-      await fetch(`/api/experience/${editId}`, {
+      res = await fetch(`/api/experience/${editId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
     } else {
-      await fetch("/api/experience", {
+      res = await fetch("/api/experience", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -64,6 +77,11 @@ function AddEditExperienceForm() {
     }
 
     setSubmitting(false);
+    if (!res.ok) {
+      if (res.status === 503) setDbDown(true);
+      else console.error("Save failed", res.status);
+      return;
+    }
     router.push("/admin/experience");
   };
 
@@ -80,6 +98,8 @@ function AddEditExperienceForm() {
           <h1 className="text-2xl md:text-3xl font-bold mb-6 text-[var(--text-color)] md:text-[var(--second-text-color)]">
             {editId ? "Edit Experience" : "Add New Experience"}
           </h1>
+
+          {dbDown && <DbNotice className="mb-4" />}
 
           {loading ? (
             /* Inputs aur fields ke liye Skeleton / Pulse Animation (Overall) */

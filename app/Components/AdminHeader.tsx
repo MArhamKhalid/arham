@@ -40,6 +40,7 @@ export default function AdminHeader() {
     const fetchUnread = async () => {
       try {
         const res = await fetch("/api/messages");
+        if (!res.ok) return; // database down: badge skip
         const data = await res.json();
         setUnreadMessages(data.filter((m: any) => !m.isRead).length);
       } catch {
@@ -54,6 +55,7 @@ export default function AdminHeader() {
     const fetchProfileImage = async () => {
       try {
         const res = await fetch("/api/settings", { cache: "no-store" });
+        if (!res.ok) return;
         const data = await res.json();
         if (data.profileImage) {
           setProfileImage(data.profileImage);

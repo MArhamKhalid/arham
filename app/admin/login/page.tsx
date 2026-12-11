@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "../../Components/ThemeContext";
 import DotsBackground from "../../Components/background animations/Background";
+import { DB_UNAVAILABLE } from "../../Components/utils/adminFetch";
 
 export default function LoginPage() {
   const { theme } = useTheme();
@@ -38,7 +39,7 @@ export default function LoginPage() {
         router.push("/admin");
         router.refresh();
       } else {
-        setError("Wrong password");
+        setError(res.status === 503 ? DB_UNAVAILABLE : "Wrong password");
         setLoading(false);
       }
     } catch (err) {

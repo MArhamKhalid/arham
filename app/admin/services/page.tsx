@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import DotsBackground from "@/app/Components/background animations/Background";
+import DbNotice from "@/app/Components/utils/DbNotice";
+import { readJson, fromSnapshot, isDbDown } from "@/app/Components/utils/adminFetch";
 
 type Service = {
   id: number;
@@ -20,6 +22,7 @@ export default function ServicesAdmin() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [processingId, setProcessingId] = useState<number | null>(null);
+  const [dbDown, setDbDown] = useState(false);
 
   useEffect(() => {
     fetchServices();
@@ -29,16 +32,23 @@ export default function ServicesAdmin() {
     setLoading(true);
     // 3 seconds ka delay data fetch hone par
     await new Promise((resolve) => setTimeout(resolve, 3000));
-    const res = await fetch("/api/services");
-    const data = await res.json();
-    setServices(data);
+    try {
+      const res = await fetch("/api/services");
+      const data = await readJson(res);
+      setDbDown(fromSnapshot(res));
+      setServices(data);
+    } catch (error) {
+      if (isDbDown(error)) setDbDown(true);
+      console.error("Failed to fetch services", error);
+    }
     setLoading(false);
   };
 
   const handleDelete = async (id: number) => {
     setProcessingId(id);
     await new Promise((resolve) => setTimeout(resolve, 600));
-    await fetch(`/api/services/${id}`, { method: "DELETE" });
+    const res = await fetch(`/api/services/${id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.status === 503) setDbDown(true);
     await fetchServices();
     setProcessingId(null);
   };
@@ -68,6 +78,7 @@ export default function ServicesAdmin() {
             <p className="text-xs sm:text-sm mt-1">
               Add, edit or remove services shown on your portfolio.
             </p>
+            {dbDown && <DbNotice className="mt-2" />}
           </div>
 
           <div className="flex flex-row sm:flex-row items-stretch sm:items-center gap-3">

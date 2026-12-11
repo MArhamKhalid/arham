@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import DotsBackground from "@/app/Components/background animations/Background";
+import DbNotice from "@/app/Components/utils/DbNotice";
+import { readJson, fromSnapshot, isDbDown } from "@/app/Components/utils/adminFetch";
 
 type Experience = {
   id: number;
@@ -22,6 +24,7 @@ export default function ExperienceAdmin() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [processingId, setProcessingId] = useState<number | null>(null);
+  const [dbDown, setDbDown] = useState(false);
 
   useEffect(() => {
     fetchExperience();
@@ -31,16 +34,23 @@ export default function ExperienceAdmin() {
     setLoading(true);
     // 3 seconds ka delay data fetch hone par
     await new Promise((resolve) => setTimeout(resolve, 3000));
-    const res = await fetch("/api/experience");
-    const data = await res.json();
-    setExperiences(data);
+    try {
+      const res = await fetch("/api/experience");
+      const data = await readJson(res);
+      setDbDown(fromSnapshot(res));
+      setExperiences(data);
+    } catch (error) {
+      if (isDbDown(error)) setDbDown(true);
+      console.error("Failed to fetch experience", error);
+    }
     setLoading(false);
   };
 
   const handleDelete = async (id: number) => {
     setProcessingId(id);
     await new Promise((resolve) => setTimeout(resolve, 600));
-    await fetch(`/api/experience/${id}`, { method: "DELETE" });
+    const res = await fetch(`/api/experience/${id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.status === 503) setDbDown(true);
     await fetchExperience();
     setProcessingId(null);
   };
@@ -70,6 +80,7 @@ export default function ExperienceAdmin() {
             <p className="text-xs sm:text-sm mt-1">
               Add, edit or remove work/project experience entries.
             </p>
+            {dbDown && <DbNotice className="mt-2" />}
           </div>
 
           <div className="flex flex-row sm:flex-row items-stretch sm:items-center gap-3">

@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import DotsBackground from "@/app/Components/background animations/Background";
+import DbNotice from "@/app/Components/utils/DbNotice";
+import { readJson, isDbDown } from "@/app/Components/utils/adminFetch";
 
 type Message = {
   id: number;
@@ -19,6 +21,7 @@ export default function MessagesAdmin() {
   const [selected, setSelected] = useState<Message | null>(null);
   const [loading, setLoading] = useState(true);
   const [processingId, setProcessingId] = useState<number | null>(null);
+  const [dbDown, setDbDown] = useState(false);
 
   useEffect(() => {
     fetchMessages();
@@ -28,22 +31,28 @@ export default function MessagesAdmin() {
     setLoading(true);
     // Data fetching par 5 seconds ka delay lagaya hai
     await new Promise((resolve) => setTimeout(resolve, 3000));
-    const res = await fetch("/api/messages");
-    const data = await res.json();
-    setMessages(data);
+    try {
+      const data = await readJson(await fetch("/api/messages"));
+      setDbDown(false);
+      setMessages(data);
+    } catch (error) {
+      if (isDbDown(error)) setDbDown(true);
+      console.error("Failed to fetch messages", error);
+    }
     setLoading(false);
-    await fetch("/api/messages", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(FormData),
-});
   };
   
 
   // Message khol kar dekhna - read mark hoga automatically
   const handleOpen = async (id: number) => {
-    const res = await fetch(`/api/messages/${id}`);
-    const data = await res.json();
+    const data = await fetch(`/api/messages/${id}`)
+      .then(readJson)
+      .catch((error) => {
+        if (isDbDown(error)) setDbDown(true);
+        else console.error("Failed to open message", error);
+        return null;
+      });
+    if (!data) return;
     setSelected(data);
 
     // List mein bhi turant "read" dikhao (bina dubara fetch kiye)
@@ -55,7 +64,8 @@ export default function MessagesAdmin() {
   const handleDelete = async (id: number) => {
     setProcessingId(id);
     await new Promise((resolve) => setTimeout(resolve, 500));
-    await fetch(`/api/messages/${id}`, { method: "DELETE" });
+    const res = await fetch(`/api/messages/${id}`, { method: "DELETE" }).catch(() => null);
+    if (res?.status === 503) setDbDown(true);
 
     if (selected?.id === id) setSelected(null);
 
@@ -99,6 +109,7 @@ export default function MessagesAdmin() {
           <p className="text-xs sm:text-sm mt-1">
             Messages submitted through your portfolio's contact form.
           </p>
+          {dbDown && <DbNotice className="mt-2" />}
         </div>
 
         {loading ? (

@@ -4,6 +4,8 @@ import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import DotsBackground from "@/app/Components/background animations/Background";
+import DbNotice from "@/app/Components/utils/DbNotice";
+import { readJson, isDbDown } from "@/app/Components/utils/adminFetch";
 
 const categoryOptions = [
   { label: "Web App", filterValue: "Web Apps" },
@@ -27,6 +29,7 @@ function AddEditProjectForm() {
 
   const [loading, setLoading] = useState(true); // Overall loading state
   const [submitting, setSubmitting] = useState(false);
+  const [dbDown, setDbDown] = useState(false);
 
   // Overall initial load / data fetch with 4 seconds delay
   useEffect(() => {
@@ -35,8 +38,17 @@ function AddEditProjectForm() {
       await new Promise((resolve) => setTimeout(resolve, 3000));
 
       if (editId) {
-        const res = await fetch(`/api/projects/${editId}`);
-        const data = await res.json();
+        const data = await fetch(`/api/projects/${editId}`)
+          .then(readJson)
+          .catch((error) => {
+            if (isDbDown(error)) setDbDown(true);
+            else console.error("Failed to load project", error);
+            return null;
+          });
+        if (!data) {
+          setLoading(false);
+          return;
+        }
 
         setName(data.projectName);
         setLink(data.projectLink || "");
@@ -70,6 +82,11 @@ function AddEditProjectForm() {
         body: formData,
       });
 
+      if (!uploadRes.ok) {
+        console.error("Image upload failed", uploadRes.status);
+        setSubmitting(false);
+        return;
+      }
       const uploadData = await uploadRes.json();
       imageUrl = uploadData.url;
     }
@@ -85,16 +102,17 @@ function AddEditProjectForm() {
       status: status,
     };
 
+    let res: Response;
     if (editId) {
       // Update existing project
-      await fetch(`/api/projects/${editId}`, {
+      res = await fetch(`/api/projects/${editId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
     } else {
       // Naya project create karo
-      await fetch("/api/projects", {
+      res = await fetch("/api/projects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -102,6 +120,11 @@ function AddEditProjectForm() {
     }
 
     setSubmitting(false);
+    if (!res.ok) {
+      if (res.status === 503) setDbDown(true);
+      else console.error("Save failed", res.status);
+      return;
+    }
     router.push("/admin/showcase");
   };
 
@@ -118,6 +141,8 @@ function AddEditProjectForm() {
           <h1 className="text-2xl md:text-3xl font-bold mb-6 text-[var(--text-color)] md:text-[var(--second-text-color)]">
             {editId ? "Edit Project" : "Add New Project"}
           </h1>
+
+          {dbDown && <DbNotice className="mb-4" />}
 
           {loading ? (
             /* Inputs aur fields ke liye Skeleton / Pulse Animation (Overall) */
