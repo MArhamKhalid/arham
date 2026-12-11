@@ -1,11 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { getAllServicesForApi } from "@/lib/data";
 
 export async function GET() {
-  const services = await prisma.service.findMany({
-    orderBy: { order: "asc" },
-  });
-  return NextResponse.json(services);
+  const { data, source } = await getAllServicesForApi();
+  return NextResponse.json(data, { headers: { "x-content-source": source } });
 }
 
 export async function POST(req: Request) {

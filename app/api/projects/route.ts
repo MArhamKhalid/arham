@@ -1,11 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { getAllProjectsForApi } from "@/lib/data";
 
 export async function GET() {
-  const projects = await prisma.project.findMany({
-    orderBy: { createdAt: "desc" },
-  });
-  return NextResponse.json(projects);
+  const { data, source } = await getAllProjectsForApi();
+  return NextResponse.json(data, { headers: { "x-content-source": source } });
 }
 
 export async function POST(req: Request) {
