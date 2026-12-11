@@ -1,17 +1,11 @@
 import { prisma } from "@/lib/prisma";
 import { cache } from "react";
-import { isJsonOnly } from "@/lib/dbErrors";
+import { dbBreaker, isJsonOnly } from "@/lib/dbErrors";
 import { loadExperience, loadProjects, loadServices, loadSettings } from "@/lib/content";
 
 export type ContentSource = "db" | "json";
 
 const DB_TIMEOUT_MS = 4000;
-const DB_COOLDOWN_MS = 60_000;
-
-// Circuit breaker: after a failure skip the database for a minute,
-// so every request doesn't wait for the timeout again.
-let dbDownUntil = 0;
-let warned = false;
 
 /**
  * Database first, JSON snapshot on failure (error, timeout, missing URL).
@@ -21,7 +15,8 @@ export async function withFallback<T>(
   dbFn: () => Promise<T>,
   jsonFn: () => T
 ): Promise<{ data: T; source: ContentSource }> {
-  if (isJsonOnly() || Date.now() < dbDownUntil) return { data: jsonFn(), source: "json" };
+  // dbBreaker (lib/dbErrors): skip the database for 60 s after a failure
+  if (isJsonOnly() || dbBreaker.isOpen()) return { data: jsonFn(), source: "json" };
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
@@ -30,12 +25,11 @@ export async function withFallback<T>(
       timer = setTimeout(() => reject(new Error(`database timeout after ${DB_TIMEOUT_MS} ms`)), DB_TIMEOUT_MS);
     });
     const data = await Promise.race([dbFn(), timeout]);
-    dbDownUntil = 0;
+    dbBreaker.reset();
     return { data, source: "db" };
   } catch (error) {
-    dbDownUntil = Date.now() + DB_COOLDOWN_MS;
-    if (!warned) {
-      warned = true;
+    dbBreaker.trip();
+    if (dbBreaker.firstWarning()) {
       const e = error as { code?: string; name?: string; message?: string };
       // Only the code/name: Prisma messages can contain the host name
       console.warn("[content] database unavailable, using JSON snapshot", `(${e.code ?? e.name ?? "error"})`);

@@ -84,7 +84,7 @@ export const loadExperience = () => byOrder(published(asArray<ContentExperience>
 export function loadSettings(): ContentSettings {
   const raw =
     settingsJson && typeof settingsJson === "object" && !Array.isArray(settingsJson)
-      ? (settingsJson as Partial<ContentSettings> & { adminPasswordHash?: unknown })
+      ? (settingsJson as unknown as Partial<ContentSettings> & { adminPasswordHash?: unknown })
       : {};
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { adminPasswordHash, ...safe } = raw;
