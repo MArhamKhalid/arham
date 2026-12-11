@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { withDb } from "@/lib/dbErrors";
 import bcrypt from "bcryptjs";
 
-export async function PUT(req: Request) {
+export const PUT = withDb(async function PUT(req: Request) {
   const { currentPassword, newPassword } = await req.json();
 
   if (!currentPassword || !newPassword) {
@@ -36,4 +37,4 @@ export async function PUT(req: Request) {
   });
 
   return NextResponse.json({ success: true });
-}
+});

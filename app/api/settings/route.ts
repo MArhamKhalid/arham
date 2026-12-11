@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
+import { withDb } from "@/lib/dbErrors";
 import { getSettingsForApi } from "@/lib/data";
 
 export async function GET() {
@@ -8,7 +9,7 @@ export async function GET() {
   return NextResponse.json(data, { headers: { "x-content-source": source } });
 }
 
-export async function PUT(req: Request) {
+export const PUT = withDb(async function PUT(req: Request) {
   const body = await req.json();
 
   const {
@@ -55,4 +56,4 @@ export async function PUT(req: Request) {
 revalidatePath("/", "layout");
   const { adminPasswordHash, ...safeSettings } = updated;
   return NextResponse.json(safeSettings);
-}
+});

@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { withDb } from "@/lib/dbErrors";
 
 // Single message fetch karo (aur read mark kar do)
-export async function GET(
+export const GET = withDb(async function GET(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -25,14 +26,14 @@ export async function GET(
   }
 
   return NextResponse.json(message);
-}
+});
 
 // Message delete karo
-export async function DELETE(
+export const DELETE = withDb(async function DELETE(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
   await prisma.message.delete({ where: { id: Number(id) } });
   return NextResponse.json({ success: true });
-}
+});

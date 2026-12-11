@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { withDb } from "@/lib/dbErrors";
 import { getAllExperienceForApi } from "@/lib/data";
 
 export async function GET() {
@@ -7,7 +8,7 @@ export async function GET() {
   return NextResponse.json(data, { headers: { "x-content-source": source } });
 }
 
-export async function POST(req: Request) {
+export const POST = withDb(async function POST(req: Request) {
   const body = await req.json();
   const { cardIcon, cardName, cardInfo, cardDate, cardDescription, order, status } = body;
 
@@ -16,4 +17,4 @@ export async function POST(req: Request) {
   });
 
   return NextResponse.json(experience);
-}
+});

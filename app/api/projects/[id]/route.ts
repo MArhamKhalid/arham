@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { withDb } from "@/lib/dbErrors";
 
 // Single project fetch karo (Edit page ke liye)
-export async function GET(
+export const GET = withDb(async function GET(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -17,10 +18,10 @@ export async function GET(
   }
 
   return NextResponse.json(project);
-}
+});
 
 // Project update karo (Edit submit ke liye)
-export async function PUT(
+export const PUT = withDb(async function PUT(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -35,10 +36,10 @@ export async function PUT(
   });
 
   return NextResponse.json(updated);
-}
+});
 
 // Project delete karo
-export async function DELETE(
+export const DELETE = withDb(async function DELETE(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -47,4 +48,4 @@ export async function DELETE(
   await prisma.project.delete({ where: { id: Number(id) } });
 
   return NextResponse.json({ success: true });
-}
+});

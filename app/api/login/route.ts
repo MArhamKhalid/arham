@@ -1,9 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { withDb } from "@/lib/dbErrors";
 import bcrypt from "bcryptjs";
 import { createSession } from "@/lib/session";
 
-export async function POST(req: Request) {
+export const POST = withDb(async function POST(req: Request) {
   const { password } = await req.json();
 
   const settings = await prisma.siteSettings.findUnique({ where: { id: 1 } });
@@ -30,4 +31,4 @@ export async function POST(req: Request) {
   }
 
   return NextResponse.json({ error: "Invalid password" }, { status: 401 });
-}
+});

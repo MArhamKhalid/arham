@@ -24,11 +24,12 @@ const Form = ({ style }: FormProps) => {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(formData),
           });
+          // Inbox copy: best effort, email already sent upar
           await fetch("/api/messages", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(formData),
-          });
+          }).catch(() => {});
     
           if (!res.ok) throw new Error("Failed to send");
     
