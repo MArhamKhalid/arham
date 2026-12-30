@@ -1,51 +1,34 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { withDb } from "@/lib/dbErrors";
+import { withAdmin } from "@/lib/auth";
+import { invalidId, parseBody, parseId, projectSchema } from "@/lib/validation";
 
-// Single project fetch karo (Edit page ke liye)
-export const GET = withDb(async function GET(
-  req: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const { id } = await params;
+type Context = { params: Promise<{ id: string }> };
 
-  const project = await prisma.project.findUnique({
-    where: { id: Number(id) },
-  });
+// Edit page ke liye (admin only: drafts bhi aate hain)
+export const GET = withAdmin(async function GET(req: Request, { params }: Context) {
+  const id = await parseId(params);
+  if (id === null) return invalidId();
 
-  if (!project) {
-    return NextResponse.json({ error: "Project not found" }, { status: 404 });
-  }
-
-  return NextResponse.json(project);
+  const row = await prisma.project.findUnique({ where: { id } });
+  if (!row) return NextResponse.json({ error: "Project not found" }, { status: 404 });
+  return NextResponse.json(row);
 });
 
-// Project update karo (Edit submit ke liye)
-export const PUT = withDb(async function PUT(
-  req: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const { id } = await params;
-  const body = await req.json();
+export const PUT = withAdmin(async function PUT(req: Request, { params }: Context) {
+  const id = await parseId(params);
+  if (id === null) return invalidId();
+  const body = await parseBody(req, projectSchema);
+  if (!body.ok) return body.response;
 
-  const { projectName, projectLink, imagePath, basename, category, status } = body;
-
-  const updated = await prisma.project.update({
-    where: { id: Number(id) },
-    data: { projectName, projectLink, imagePath, basename, category, status },
-  });
-
+  const updated = await prisma.project.update({ where: { id }, data: body.data });
   return NextResponse.json(updated);
 });
 
-// Project delete karo
-export const DELETE = withDb(async function DELETE(
-  req: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const { id } = await params;
+export const DELETE = withAdmin(async function DELETE(req: Request, { params }: Context) {
+  const id = await parseId(params);
+  if (id === null) return invalidId();
 
-  await prisma.project.delete({ where: { id: Number(id) } });
-
+  await prisma.project.delete({ where: { id } });
   return NextResponse.json({ success: true });
 });

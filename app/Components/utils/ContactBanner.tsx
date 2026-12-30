@@ -10,7 +10,7 @@ const ContactBanner = () => {
         <div className="flex flex-col gap-y-6 md:gap-y-8 z-10">
           {/* Main Heading Updated: font-NeveraRegular & Proportional Responsive Font Sizes */}
           <h1 className="text-xl 4xs:text-2xl 2xs:text-3xl xs:text-3xl mobile:text-3xl md:text-4xl 2xl:text-4xl 5xl:text-5xl 8xl:text-5xl font-bold font-NeveraRegular tracking-wide leading-snug md:leading-tight">
-            Let's build something <span className="text-[var(--foreground)]">amazing</span> together.
+            Let&apos;s build something <span className="text-[var(--foreground)]">amazing</span> together.
           </h1>
           
           <p className="text-xs 4xs:text-sm md:text-base opacity-75 font-Rationale">

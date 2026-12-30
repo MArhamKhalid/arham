@@ -22,6 +22,7 @@ const Preloader = () => {
     const handleLoad = () => setIsWindowLoaded(true);
 
     if (document.readyState === "complete") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- readyState exists only in the browser
       setIsWindowLoaded(true);
     } else {
       window.addEventListener("load", handleLoad);
@@ -63,7 +64,7 @@ const Preloader = () => {
           duration: 0.9,
           ease: "power4.inOut",
           onStart: () => {
-            (window as any).__preloaderDone = true;
+            window.__preloaderDone = true;
             window.dispatchEvent(new Event("preloader:done"));
           },
           onComplete: () => {
@@ -78,7 +79,7 @@ const Preloader = () => {
 
   // 5. Scroll lock: body + html + Lenis teeno
   useEffect(() => {
-    const lenis = (window as any).lenis;
+    const lenis = window.__lenis;
 
     if (isLoading) {
       document.body.style.overflow = "hidden";
@@ -93,7 +94,7 @@ const Preloader = () => {
     return () => {
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
-      (window as any).lenis?.start?.();
+      window.__lenis?.start?.();
     };
   }, [isLoading]);
 

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 // Prisma codes that mean "can't talk to the database at all"
 const CONNECTION_CODES = new Set(["P1000", "P1001", "P1002", "P1008", "P1017"]);
 
-/** CONTENT_SOURCE=json: never touch the database. Safe to import from middleware. */
+/** CONTENT_SOURCE=json: never touch the database. Safe to import from proxy.ts. */
 export const isJsonOnly = () => process.env.CONTENT_SOURCE?.trim().toLowerCase() === "json";
 
 const DB_COOLDOWN_MS = 60_000;

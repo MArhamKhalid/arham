@@ -28,10 +28,6 @@ const Showcase = () => {
   const [visibleCount, setVisibleCount] = useState(3);
 
   // Database se projects fetch karo
-  useEffect(() => {
-    fetchProjects();
-  }, []);
-
   const fetchProjects = async () => {
     try {
       const res = await fetch("/api/projects");
@@ -44,6 +40,11 @@ const Showcase = () => {
       /* fallback on fetch error */
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load
+    fetchProjects();
+  }, []);
 
   
   const categories = Array.from(new Set(showCards.map((p) => p.category))).sort((a, b) => {

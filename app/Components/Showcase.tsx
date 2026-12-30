@@ -91,6 +91,7 @@ const Showcase = ({ initialProjects }: { initialProjects?: Project[] }) => {
 
   useEffect(() => {
     if (page > 0 && page > totalPages - 1) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clamps the page once after a resize or filter change
       setPage(Math.max(0, totalPages - 1));
     }
   }, [totalPages, page]);
@@ -189,7 +190,7 @@ const Showcase = ({ initialProjects }: { initialProjects?: Project[] }) => {
                         </h2>
                         
                         <p className="heading text-xs 4xs:text-sm mobile:text-base md:text-lg lg:text-xl xl:text-lg 2xl:text-base 5xl:text-lg max-w-full mobile:max-w-[450px] md:max-w-[650px] lg:max-w-full xl:max-w-[530px] 2xl:leading-[20px] 5xl:leading-[26px] font-Rationale">
-                          Here are some of the projects I've worked on. Each one represent my step in my journey of learning. Building and growing as a developer.
+                          Here are some of the projects I&apos;ve worked on. Each one represent my step in my journey of learning. Building and growing as a developer.
                         </p>
                     </div>
 

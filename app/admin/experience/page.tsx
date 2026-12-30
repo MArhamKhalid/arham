@@ -26,10 +26,6 @@ export default function ExperienceAdmin() {
   const [processingId, setProcessingId] = useState<number | null>(null);
   const [dbDown, setDbDown] = useState(false);
 
-  useEffect(() => {
-    fetchExperience();
-  }, []);
-
   const fetchExperience = async () => {
     setLoading(true);
     // 3 seconds ka delay data fetch hone par
@@ -45,6 +41,11 @@ export default function ExperienceAdmin() {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load
+    fetchExperience();
+  }, []);
 
   const handleDelete = async (id: number) => {
     setProcessingId(id);

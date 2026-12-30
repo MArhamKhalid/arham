@@ -4,6 +4,7 @@ import { useTheme } from "./ThemeContext";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from 'gsap';
+import { isActivePath } from "@/lib/nav";
 import ContactSocialLinks from './utils/ContactSocialLinks';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -94,7 +95,7 @@ const Footer = () => {
               </span>
             </div>
             <p className="text-xs 4xs:text-sm md:text-base font-Rationale text-[var(--second-text-color)]/80 max-w-sm leading-relaxed">
-              Crafting digital experiences with precision, passion, and modern web technologies. Let's build something exceptional together.
+              Crafting digital experiences with precision, passion, and modern web technologies. Let&apos;s build something exceptional together.
             </p>
             <div className="pt-2">
               <ContactSocialLinks style='mt-0' AnchorStyle=' px-3 2xs:px-5 py-3' IconStyle='' NameText='hidden' />
@@ -134,11 +135,12 @@ const Footer = () => {
               </h3>
               <ul className="flex flex-col gap-y-2.5 font-Rationale text-xs 4xs:text-sm md:text-base w-max">
                 {footerLinks.map((link, f) => {
-                  const isActive = pathname === link.href;
+                  const isActive = isActivePath(pathname, link.href);
                   return (
                     <Link
                       key={f}
                       href={link.href}
+                      aria-current={isActive ? "page" : undefined}
                       className={`w-max transition-colors hover:text-[var(--foreground)] ${isActive ? "text-[var(--foreground)] font-semibold underline underline-offset-4" : "text-[var(--second-text-color)]/80"}`}
                     >
                       {link.footerName}
@@ -175,7 +177,7 @@ const Footer = () => {
         <div className="border-t border-[var(--foreground)]/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs md:text-sm font-NeveraRegular tracking-wider text-[var(--second-text-color)]/70">
           <div className="flex items-center gap-x-1 text-center">
             <span>Portfolio website of</span>
-            <a href="https://github.com/arhamk12" target="_blank" className="font-bold text-[var(--foreground)] hover:underline">Arham Khalid</a>
+            <a href="https://github.com/arhamk12" target="_blank" rel="noopener noreferrer" className="font-bold text-[var(--foreground)] hover:underline">Arham Khalid</a>
           </div>
           <div>
             <span>&copy; {new Date().getFullYear()} All Rights Reserved.</span>

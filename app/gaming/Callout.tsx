@@ -76,7 +76,7 @@ export default function CalloutSection({ profileUrl }: CalloutProps) {
         
         <div className="flex flex-col gap-y-3 z-10 max-w-2xl text-left">
           <span className="text-[10px] 4xs:text-xs font-bold uppercase tracking-widest opacity-80 font-Rationale">
-            GG — WHAT'S NEXT?
+            GG — WHAT&apos;S NEXT?
           </span>
           <h3 className="text-3xl 4xs:text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold font-NeveraRegular uppercase tracking-wide leading-[0.95]">
             TEAM UP — <br /> IN CODE OR <br /> IN GAME.

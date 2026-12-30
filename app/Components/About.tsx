@@ -109,7 +109,7 @@ const About = ({ initialProjectCount }: { initialProjectCount?: number }) => {
                 </h2>
 
                 <p className="heading text-xs 4xs:text-sm mobile:text-base md:text-lg xl:text-base 3xl:text-xs 4xl:text-sm 5xl:text-base 8xl:text-lg text-[var(--second-text-color)] max-w-full mobile:max-w-[450px] md:max-w-[650px] lg:max-w-full mt-3 3xl:mt-1 leading-[18px] 4xs:leading-[20px] mobile:leading-[22px] md:leading-[26px] 3xl:leading-[20px] 5xl:leading-[24px] font-Rationale">
-                  I'm a passionate Frontend Developer who loves creating modern, user-friendly and visually appealing websites. I enjoy turning ideas into real products and constantly learning new technologies to improve my skills.
+                  I&apos;m a passionate Frontend Developer who loves creating modern, user-friendly and visually appealing websites. I enjoy turning ideas into real products and constantly learning new technologies to improve my skills.
                 </p>
               </div>
 

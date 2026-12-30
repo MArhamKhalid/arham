@@ -60,7 +60,7 @@ useEffect(() => {
         const res = await fetch("/api/projects");
         const data = await res.json();
         if (!cancelled && Array.isArray(data)) {
-          setProjectCount(data.filter((p: any) => p.status === "Published").length);
+          setProjectCount(data.filter((p: { status: string }) => p.status === "Published").length);
         }
       } catch (error) {
         console.error("Failed to fetch project count", error);

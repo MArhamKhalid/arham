@@ -7,6 +7,7 @@ export default function MaintenanceScreen() {
   const [currentTime, setCurrentTime] = useState<Date | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the clock must start empty to match the server HTML
     setCurrentTime(new Date());
     const timer = setInterval(() => {
       setCurrentTime(new Date());

@@ -1,34 +1,24 @@
-import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
+import { getAdminCredential } from "@/lib/auth";
 import { withDb } from "@/lib/dbErrors";
-import bcrypt from "bcryptjs";
-import { createSession } from "@/lib/session";
+import { clearRateLimit, rateLimit } from "@/lib/rateLimit";
+import { SESSION_COOKIE, createSession, sessionCookieOptions } from "@/lib/session";
+import { loginSchema, parseBody } from "@/lib/validation";
 
 export const POST = withDb(async function POST(req: Request) {
-  const { password } = await req.json();
+  const limited = await rateLimit("login", req);
+  if (limited) return limited;
 
-  const settings = await prisma.siteSettings.findUnique({ where: { id: 1 } });
+  const body = await parseBody(req, loginSchema);
+  if (!body.ok) return body.response;
 
-  let isValid = false;
-
-  if (settings?.adminPasswordHash) {
-    isValid = await bcrypt.compare(password, settings.adminPasswordHash);
-  } else {
-    isValid = password === process.env.ADMIN_PASSWORD;
+  const credential = await getAdminCredential();
+  if (!credential || !(await credential.matches(body.data.password))) {
+    return NextResponse.json({ error: "Invalid password" }, { status: 401 });
   }
 
-  if (isValid) {
+  await clearRateLimit("login", req);
   const response = NextResponse.json({ success: true });
-  response.cookies.set("admin-auth", await createSession(), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 60 * 60 * 24,
-    path: "/",
-  });
+  response.cookies.set(SESSION_COOKIE, await createSession(credential.value), sessionCookieOptions);
   return response;
-
-  }
-
-  return NextResponse.json({ error: "Invalid password" }, { status: 401 });
 });

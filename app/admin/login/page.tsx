@@ -39,7 +39,9 @@ export default function LoginPage() {
         router.push("/admin");
         router.refresh();
       } else {
-        setError(res.status === 503 ? DB_UNAVAILABLE : "Wrong password");
+        setError(
+          res.status === 503 ? DB_UNAVAILABLE : res.status === 429 ? "Too many attempts. Try again in 15 minutes." : "Wrong password"
+        );
         setLoading(false);
       }
     } catch (err) {
@@ -102,7 +104,7 @@ export default function LoginPage() {
         <span className="copyright-sub flex flex-col">
             <span className="flex flex-col md:flex-row md:gap-x-1">
               <span>This is the Portfolio website of </span>
-              <a href="https://github.com/arhamk12" target="_blank" className="font-bold tracking-widest">Arham Khalid</a>
+              <a href="https://github.com/arhamk12" target="_blank" rel="noopener noreferrer" className="font-bold tracking-widest">Arham Khalid</a>
             </span> 
             <span>&copy; All Copyrights reserved.</span>
           </span>

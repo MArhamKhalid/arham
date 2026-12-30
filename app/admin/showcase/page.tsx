@@ -28,10 +28,6 @@ export default function ShowcaseAdmin() {
   const [dbDown, setDbDown] = useState(false);
   const isPageActive = useRef(null);
 
-  useEffect(() => {
-    fetchProjects();
-  }, []);
-
   const fetchProjects = async () => {
     setLoading(true);
     setImagesLoaded(false);
@@ -53,6 +49,11 @@ export default function ShowcaseAdmin() {
       setImagesLoaded(true);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load
+    fetchProjects();
+  }, []);
 
   // Jab projects state update ho jaye toh images ke load hone ka track rakhein
   useEffect(() => {
@@ -261,6 +262,7 @@ export default function ShowcaseAdmin() {
                             <a
                               href={project.projectLink}
                               target="_blank"
+                              rel="noopener noreferrer"
                               className="hover:text-[var(--foreground)]"
                             >
                               <i className="fa-solid fa-arrow-up-right-from-square"></i>
@@ -369,7 +371,7 @@ export default function ShowcaseAdmin() {
 
                       <div className="flex items-center gap-4">
                         {project.projectLink && (
-                          <a href={project.projectLink} target="_blank" className="text-gray-400 hover:text-[var(--foreground)]">
+                          <a href={project.projectLink} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[var(--foreground)]">
                             <i className="fa-solid fa-arrow-up-right-from-square text-sm"></i>
                           </a>
                         )}

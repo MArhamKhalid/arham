@@ -32,6 +32,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const saved = localStorage.getItem("theme") as Theme | null;
     if (saved) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage exists only in the browser
       setTheme(saved);
       applyTheme(saved);
     }

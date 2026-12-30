@@ -1,40 +1,34 @@
-import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { withDb } from "@/lib/dbErrors";
 import bcrypt from "bcryptjs";
+import { getAdminCredential, withAdmin } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { clearRateLimit, rateLimit } from "@/lib/rateLimit";
+import { SESSION_COOKIE, createSession, sessionCookieOptions } from "@/lib/session";
+import { changePasswordSchema, parseBody } from "@/lib/validation";
 
-export const PUT = withDb(async function PUT(req: Request) {
-  const { currentPassword, newPassword } = await req.json();
+export const PUT = withAdmin(async function PUT(req: Request) {
+  const limited = await rateLimit("password", req);
+  if (limited) return limited;
 
-  if (!currentPassword || !newPassword) {
-    return NextResponse.json({ error: "Both fields are required" }, { status: 400 });
-  }
+  const body = await parseBody(req, changePasswordSchema);
+  if (!body.ok) return body.response;
+  const { currentPassword, newPassword } = body.data;
 
-  if (newPassword.length < 6) {
-    return NextResponse.json({ error: "New password must be at least 6 characters" }, { status: 400 });
-  }
-
-  const settings = await prisma.siteSettings.findUnique({ where: { id: 1 } });
-
-  let isCurrentValid = false;
-
-  if (settings?.adminPasswordHash) {
-    isCurrentValid = await bcrypt.compare(currentPassword, settings.adminPasswordHash);
-  } else {
-    isCurrentValid = currentPassword === process.env.ADMIN_PASSWORD;
-  }
-
-  if (!isCurrentValid) {
+  const credential = await getAdminCredential();
+  if (!credential || !(await credential.matches(currentPassword))) {
     return NextResponse.json({ error: "Current password is incorrect" }, { status: 401 });
   }
 
-  const newHash = await bcrypt.hash(newPassword, 10);
-
+  const newHash = await bcrypt.hash(newPassword, 12);
   await prisma.siteSettings.upsert({
     where: { id: 1 },
     update: { adminPasswordHash: newHash },
     create: { id: 1, adminPasswordHash: newHash },
   });
+  await clearRateLimit("password", req);
 
-  return NextResponse.json({ success: true });
+  // The new hash ends every session; keep only this browser signed in
+  const response = NextResponse.json({ success: true });
+  response.cookies.set(SESSION_COOKIE, await createSession(newHash), sessionCookieOptions);
+  return response;
 });

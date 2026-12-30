@@ -1,20 +1,22 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
+import { rateLimit } from "@/lib/rateLimit";
+import { contactSchema, parseBody } from "@/lib/validation";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const HTML_ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => HTML_ENTITIES[char]);
 
 export async function POST(req: Request) {
   try {
-    const { name, email, subject, message } = await req.json();
+    const limited = await rateLimit("contact", req);
+    if (limited) return limited;
 
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: "All fields are required" },
-        { status: 400 }
-      );
-    }
+    const body = await parseBody(req, contactSchema);
+    if (!body.ok) return body.response;
+    const { name, email, subject, message } = body.data;
 
-    const data = await resend.emails.send({
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
       to: "arhamkhalid.portfolio@gmail.com",
       subject: subject || `New message from ${name}`,
@@ -66,7 +68,7 @@ export async function POST(req: Request) {
                             <td style="padding-bottom: 12px;">
                               <div style="background-color: #f9fafb; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 12px 16px;">
                                 <p style="margin: 0; font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px;">From Name</p>
-                                <p style="margin: 4px 0 0; font-size: 16px; font-weight: 700; color: #111827;">${name}</p>
+                                <p style="margin: 4px 0 0; font-size: 16px; font-weight: 700; color: #111827;">${escapeHtml(name)}</p>
                               </div>
                             </td>
                           </tr>
@@ -77,7 +79,7 @@ export async function POST(req: Request) {
                               <div style="background-color: #f9fafb; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 12px 16px;">
                                 <p style="margin: 0; font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px;">Email Address</p>
                                 <p style="margin: 4px 0 0; font-size: 16px; font-weight: 700; color: #111827;">
-                                  <a href="mailto:${email}" style="color: #2563eb; text-decoration: underline;">${email}</a>
+                                  <a href="mailto:${escapeHtml(encodeURIComponent(email))}" style="color: #2563eb; text-decoration: underline;">${escapeHtml(email)}</a>
                                 </p>
                               </div>
                             </td>
@@ -88,7 +90,7 @@ export async function POST(req: Request) {
                             <td>
                               <div style="background-color: #f9fafb; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 12px 16px;">
                                 <p style="margin: 0; font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px;">Subject</p>
-                                <p style="margin: 4px 0 0; font-size: 16px; font-weight: 700; color: #111827;">${subject || "No Subject"}</p>
+                                <p style="margin: 4px 0 0; font-size: 16px; font-weight: 700; color: #111827;">${escapeHtml(subject || "No Subject")}</p>
                               </div>
                             </td>
                           </tr>
@@ -100,7 +102,7 @@ export async function POST(req: Request) {
                             Message Content:
                           </p>
                           <div style="background-color: #f3f4f6; border: 2px solid #000000; border-radius: 16px; padding: 20px; font-size: 15px; line-height: 1.6; color: #1f2937; font-weight: 500;">
-                            ${message}
+                            ${escapeHtml(message).replace(/\r?\n/g, "<br>")}
                           </div>
                         </div>
 
@@ -125,7 +127,10 @@ export async function POST(req: Request) {
       `,
     });
 
-    return NextResponse.json({ success: true, data });
+    // Resend reports failures in the result instead of throwing
+    if (error) throw error;
+
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Resend error:", error);
     return NextResponse.json(

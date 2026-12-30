@@ -185,8 +185,8 @@ const Hero = ({ initialProfileImage }: HeroProps) => {
             {/* Description Paragraph */}
             <div className="hero-item w-full mobile:max-w-[460px] sm:max-w-[620px] md:max-w-[650px] lmd:max-w-[680px] lg:max-w-[700px] 2xl:max-w-[40vw] 5xl:max-w-[38vw] 6xl:max-w-[36vw] 7xl:max-w-[35vw] 8xl:max-w-[34vw] 9xl:max-w-[640px]">
               <p className="text-xs 4xs:text-[13px] 2xs:text-sm mobile:text-base md:text-lg lmd:text-lg 2xl:text-[13px] 3xl:text-sm 4xl:text-[15px] 5xl:text-base 7xl:text-lg 9xl:text-xl leading-[19px] 4xs:leading-[21px] mobile:leading-[24px] md:leading-[28px] 2xl:leading-[21px] 3xl:leading-[23px] 4xl:leading-[25px] 7xl:leading-[29px] text-[var(--text-color)]/80 font-Rationale">
-                I build digital experiences that don't just look good — they feel good to use. Clean design, smooth interactions.
-                On this website, you'll find a{" "}
+                I build digital experiences that don&apos;t just look good — they feel good to use. Clean design, smooth interactions.
+                On this website, you&apos;ll find a{" "}
               <Link
                  href="/showcase"
                  className="text-[var(--foreground)] font-bold hover:underline transition-all"

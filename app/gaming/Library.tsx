@@ -135,7 +135,7 @@ export default function LibrarySection({
               THE LIBRARY / {libraryGames.length} UNLOCKED
             </span>
             <h2 className="lib-text-reveal text-2xl 4xs:text-3xl md:text-5xl lg:text-6xl font-bold font-NeveraRegular uppercase tracking-wide text-[var(--second-text-color)] mt-1">
-              GAMES I'VE <span className="text-[var(--foreground)]">PLAYED</span>
+              GAMES I&apos;VE <span className="text-[var(--foreground)]">PLAYED</span>
             </h2>
           </div>
 

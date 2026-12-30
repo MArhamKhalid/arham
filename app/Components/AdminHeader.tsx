@@ -42,7 +42,7 @@ export default function AdminHeader() {
         const res = await fetch("/api/messages");
         if (!res.ok) return; // database down: badge skip
         const data = await res.json();
-        setUnreadMessages(data.filter((m: any) => !m.isRead).length);
+        setUnreadMessages(data.filter((m: { isRead: boolean }) => !m.isRead).length);
       } catch {
         /* silent fail - not critical */
       }
@@ -237,7 +237,7 @@ export default function AdminHeader() {
         <span className="copyright-sub flex flex-col">
           <span className="flex flex-col md:flex-row md:gap-x-1">
             <span>This is the Portfolio website of </span>
-            <a href="https://github.com/arhamk12" target="_blank" className="font-bold tracking-widest">Arham Khalid</a>
+            <a href="https://github.com/arhamk12" target="_blank" rel="noopener noreferrer" className="font-bold tracking-widest">Arham Khalid</a>
           </span>
           <span>&copy; {new Date().getFullYear()} All Copyrights reserved.</span>
         </span>

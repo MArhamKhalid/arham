@@ -16,7 +16,7 @@
 //       smoothWheel: true,
 //     });
 
-//     window.lenis = lenis;
+//     window.__lenis = lenis;
 
 //     function raf(time: number) {
 //       lenis.raf(time);
@@ -26,7 +26,7 @@
 
 //     return () => {
 //       lenis.destroy();
-//       window.lenis = undefined;
+//       window.__lenis = undefined;
 //     };
 //   }, []);
 
@@ -47,7 +47,7 @@ gsap.registerPlugin(ScrollTrigger);
 const SmoothScroll = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
-    (window as any).lenis = lenis; // Preloader isko stop/start karta hai
+    window.__lenis = lenis; // Preloader isko stop/start karta hai
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -67,7 +67,7 @@ const SmoothScroll = ({ children }: { children: React.ReactNode }) => {
       window.clearTimeout(timer);
       gsap.ticker.remove(tick);
       lenis.destroy();
-      (window as any).lenis = undefined;
+      window.__lenis = undefined;
     };
   }, []);
 

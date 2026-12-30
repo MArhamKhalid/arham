@@ -31,7 +31,7 @@ const Experience = ({ initialExperience }: { initialExperience?: ExperienceCard[
         const res = await fetch("/api/experience");
         const data = await res.json();
         if (!cancelled && Array.isArray(data)) {
-          setExperiencecards(data.filter((e: any) => e.status === "Published"));
+          setExperiencecards(data.filter((e: { status: string }) => e.status === "Published"));
         }
       } catch {
         /* fetch fail ho to khali list */

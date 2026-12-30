@@ -75,7 +75,7 @@ export default function StatsSection({ steamData, cs2Game, totalPlaytimeHours, s
         <div className="lg:col-span-5 flex flex-col gap-y-6 md:gap-y-8">
           <h2 className="stats-heading-text text-3xl 4xs:text-4xl md:text-5xl lg:text-6xl font-bold font-NeveraRegular uppercase tracking-wide leading-tight text-[var(--second-text-color)]">
             THE <span className="text-[var(--foreground)]">HOURS</span> <br />
-            DON'T LIE
+            DON&apos;T LIE
           </h2>
 
           <div className="stats-list flex flex-col gap-y-5 pt-2">

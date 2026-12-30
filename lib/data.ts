@@ -1,11 +1,14 @@
 import { prisma } from "@/lib/prisma";
 import { cache } from "react";
-import { dbBreaker, isJsonOnly } from "@/lib/dbErrors";
-import { loadExperience, loadProjects, loadServices, loadSettings } from "@/lib/content";
+import { dbBreaker, isDbUnavailableError, isJsonOnly } from "@/lib/dbErrors";
+import { DEFAULT_SETTINGS, loadExperience, loadProjects, loadServices, loadSettings } from "@/lib/content";
 
 export type ContentSource = "db" | "json";
 
 const DB_TIMEOUT_MS = 4000;
+
+/** Missing URL or timeout: like a connection error, it means the database is down. */
+class DbDownError extends Error {}
 
 /**
  * Database first, JSON snapshot on failure (error, timeout, missing URL).
@@ -20,15 +23,17 @@ export async function withFallback<T>(
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
+    if (!process.env.DATABASE_URL) throw new DbDownError("DATABASE_URL is not set");
     const timeout = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(new Error(`database timeout after ${DB_TIMEOUT_MS} ms`)), DB_TIMEOUT_MS);
+      timer = setTimeout(() => reject(new DbDownError(`database timeout after ${DB_TIMEOUT_MS} ms`)), DB_TIMEOUT_MS);
     });
     const data = await Promise.race([dbFn(), timeout]);
     dbBreaker.reset();
     return { data, source: "db" };
   } catch (error) {
-    dbBreaker.trip();
+    // Only a real outage pauses the database. Tripping on any error let one bad
+    // public request take the admin panel offline.
+    if (error instanceof DbDownError || isDbUnavailableError(error)) dbBreaker.trip();
     if (dbBreaker.firstWarning()) {
       const e = error as { code?: string; name?: string; message?: string };
       // Only the code/name: Prisma messages can contain the host name
@@ -115,22 +120,46 @@ export async function getProfileImage(): Promise<string | null | undefined> {
   return data;
 }
 
-// ---- Full rows for the public GET API routes (same shape as before) ----
+// ---- Rows for the GET API routes. Drafts only when the caller is the admin. ----
 
-export const getAllProjectsForApi = () =>
-  withFallback<unknown>(() => prisma.project.findMany({ orderBy: { createdAt: "desc" } }), loadProjects);
+const visible = (includeDrafts: boolean) => (includeDrafts ? {} : { status: "Published" });
 
-export const getAllServicesForApi = () =>
-  withFallback<unknown>(() => prisma.service.findMany({ orderBy: { order: "asc" } }), loadServices);
+export const getAllProjectsForApi = (includeDrafts: boolean) =>
+  withFallback<unknown>(
+    () => prisma.project.findMany({ where: visible(includeDrafts), orderBy: { createdAt: "desc" } }),
+    loadProjects
+  );
 
-export const getAllExperienceForApi = () =>
-  withFallback<unknown>(() => prisma.experience.findMany({ orderBy: { order: "asc" } }), loadExperience);
+export const getAllServicesForApi = (includeDrafts: boolean) =>
+  withFallback<unknown>(
+    () => prisma.service.findMany({ where: visible(includeDrafts), orderBy: { order: "asc" } }),
+    loadServices
+  );
+
+export const getAllExperienceForApi = (includeDrafts: boolean) =>
+  withFallback<unknown>(
+    () => prisma.experience.findMany({ where: visible(includeDrafts), orderBy: { order: "asc" } }),
+    loadExperience
+  );
+
+// Everything except adminPasswordHash: new columns stay private until listed here
+export const settingsFields = {
+  id: true,
+  contactEmail: true,
+  resumeLink: true,
+  profileImage: true,
+  heroDescription: true,
+  availableForWork: true,
+  maintenanceMode: true,
+  socialLinkedin: true,
+  socialGithub: true,
+  socialInstagram: true,
+  socialFacebook: true,
+  updatedAt: true,
+} as const;
 
 export const getSettingsForApi = () =>
-  withFallback(async () => {
-    let settings = await prisma.siteSettings.findUnique({ where: { id: 1 } });
-    if (!settings) settings = await prisma.siteSettings.create({ data: { id: 1 } });
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { adminPasswordHash, ...safeSettings } = settings;
-    return safeSettings as unknown as Record<string, unknown>;
-  }, () => loadSettings() as unknown as Record<string, unknown>);
+  withFallback<unknown>(
+    async () => (await prisma.siteSettings.findUnique({ where: { id: 1 }, select: settingsFields })) ?? DEFAULT_SETTINGS,
+    loadSettings
+  );

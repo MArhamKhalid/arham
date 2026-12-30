@@ -36,10 +36,6 @@ export default function SettingsPage() {
   const [passwordSuccess, setPasswordSuccess] = useState("");
   const [changingPassword, setChangingPassword] = useState(false);
 
-  useEffect(() => {
-    fetchSettings();
-  }, []);
-
   const fetchSettings = async () => {
     setLoading(true);
     try {
@@ -53,6 +49,11 @@ export default function SettingsPage() {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load
+    fetchSettings();
+  }, []);
 
   useEffect(() => {
     if (saveMessage) {
@@ -99,6 +100,7 @@ export default function SettingsPage() {
       setSettings({ ...settings, profileImage: uploadData.url });
     } catch (err) {
       console.error("Image upload failed:", err);
+      setSaveMessage(`Image upload failed: ${err instanceof Error ? err.message : "unknown error"}`);
     }
 
     setUploadingImage(false);
@@ -120,7 +122,7 @@ export default function SettingsPage() {
         if (res.status === 503) setDbDown(true);
         const errData = await res.json().catch(() => ({}));
         console.error("Save failed:", errData);
-        setSaveMessage("Failed to save. Check console for error.");
+        setSaveMessage(`Failed to save: ${errData.error ?? "unknown error"}`);
         setSaving(false);
         return;
       }
@@ -227,7 +229,7 @@ export default function SettingsPage() {
                   {uploadingImage ? "Uploading..." : "Change Image"}
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/png,image/jpeg,image/gif,image/webp,image/avif"
                     onChange={handleProfileImageChange}
                     disabled={uploadingImage}
                     className="hidden"
@@ -245,7 +247,7 @@ export default function SettingsPage() {
                 <div className="flex items-center justify-between bg-[var(--second-bg)] p-4 rounded-lg ">
                   <div>
                     <p className="font-medium text-sm">Available for Work</p>
-                    <p className="text-xs text-gray-500">Show visitors you're open to new opportunities</p>
+                    <p className="text-xs text-gray-500">Show visitors you&apos;re open to new opportunities</p>
                   </div>
                   <button
                     onClick={() => handleChange("availableForWork", !settings.availableForWork)}

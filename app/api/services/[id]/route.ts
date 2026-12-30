@@ -1,42 +1,34 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { withDb } from "@/lib/dbErrors";
+import { withAdmin } from "@/lib/auth";
+import { invalidId, parseBody, parseId, serviceSchema } from "@/lib/validation";
 
-export const GET = withDb(async function GET(
-  req: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const { id } = await params;
-  const service = await prisma.service.findUnique({ where: { id: Number(id) } });
+type Context = { params: Promise<{ id: string }> };
 
-  if (!service) {
-    return NextResponse.json({ error: "Service not found" }, { status: 404 });
-  }
+// Edit page ke liye (admin only: drafts bhi aate hain)
+export const GET = withAdmin(async function GET(req: Request, { params }: Context) {
+  const id = await parseId(params);
+  if (id === null) return invalidId();
 
-  return NextResponse.json(service);
+  const row = await prisma.service.findUnique({ where: { id } });
+  if (!row) return NextResponse.json({ error: "Service not found" }, { status: 404 });
+  return NextResponse.json(row);
 });
 
-export const PUT = withDb(async function PUT(
-  req: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const { id } = await params;
-  const body = await req.json();
-  const { cardIcon, cardName, cardDescription, order, status } = body;
+export const PUT = withAdmin(async function PUT(req: Request, { params }: Context) {
+  const id = await parseId(params);
+  if (id === null) return invalidId();
+  const body = await parseBody(req, serviceSchema);
+  if (!body.ok) return body.response;
 
-  const updated = await prisma.service.update({
-    where: { id: Number(id) },
-    data: { cardIcon, cardName, cardDescription, order: Number(order) || 0, status },
-  });
-
+  const updated = await prisma.service.update({ where: { id }, data: body.data });
   return NextResponse.json(updated);
 });
 
-export const DELETE = withDb(async function DELETE(
-  req: Request,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const { id } = await params;
-  await prisma.service.delete({ where: { id: Number(id) } });
+export const DELETE = withAdmin(async function DELETE(req: Request, { params }: Context) {
+  const id = await parseId(params);
+  if (id === null) return invalidId();
+
+  await prisma.service.delete({ where: { id } });
   return NextResponse.json({ success: true });
 });

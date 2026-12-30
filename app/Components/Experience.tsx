@@ -31,7 +31,7 @@ const Experience = ({ initialExperience }: { initialExperience?: ExperienceCard[
         const res = await fetch("/api/experience");
         const data = await res.json();
         if (!cancelled && Array.isArray(data)) {
-          setExperiencecards(data.filter((e: any) => e.status === "Published"));
+          setExperiencecards(data.filter((e: { status: string }) => e.status === "Published"));
         }
       } catch {
         /* fetch fail ho to khali list */
@@ -85,7 +85,7 @@ const Experience = ({ initialExperience }: { initialExperience?: ExperienceCard[
               </h2>
 
               <p className="heading text-xs 4xs:text-sm mobile:text-base md:text-lg lg:text-xl xl:text-lg 2xl:text-base 5xl:text-lg text-[var(--second-text-color)] max-w-full mobile:max-w-[450px] md:max-w-[650px] lg:max-w-full 2xl:max-w-[530px] font-Rationale 2xl:leading-[20px] 5xl:leading-[26px]">
-                My professional journey so far, where I've gained hands-on experience, built real projects and continually grown my skills.
+                My professional journey so far, where I&apos;ve gained hands-on experience, built real projects and continually grown my skills.
               </p>
               <span className='w-[80px] h-[4px] bg-[var(--foreground)] mt-4'></span>
             </div>

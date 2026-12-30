@@ -1,59 +1,25 @@
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { withDb } from "@/lib/dbErrors";
-import { getSettingsForApi } from "@/lib/data";
+import { withAdmin } from "@/lib/auth";
+import { getSettingsForApi, settingsFields } from "@/lib/data";
+import { parseBody, settingsSchema } from "@/lib/validation";
 
 export async function GET() {
   const { data, source } = await getSettingsForApi();
   return NextResponse.json(data, { headers: { "x-content-source": source } });
 }
 
-export const PUT = withDb(async function PUT(req: Request) {
-  const body = await req.json();
-
-  const {
-    contactEmail,
-    resumeLink,
-    profileImage,
-    heroDescription,
-    availableForWork,
-    maintenanceMode,
-    socialLinkedin,
-    socialGithub,
-    socialInstagram,
-    socialFacebook,
-  } = body;
+export const PUT = withAdmin(async function PUT(req: Request) {
+  const body = await parseBody(req, settingsSchema);
+  if (!body.ok) return body.response;
 
   const updated = await prisma.siteSettings.upsert({
     where: { id: 1 },
-    update: {
-      contactEmail,
-      resumeLink,
-      profileImage,
-      heroDescription,
-      availableForWork,
-      maintenanceMode,
-      socialLinkedin,
-      socialGithub,
-      socialInstagram,
-      socialFacebook,
-    },
-    create: {
-      id: 1,
-      contactEmail,
-      resumeLink,
-      profileImage,
-      heroDescription,
-      availableForWork,
-      maintenanceMode,
-      socialLinkedin,
-      socialGithub,
-      socialInstagram,
-      socialFacebook,
-    },
+    update: body.data,
+    create: { id: 1, ...body.data },
+    select: settingsFields, // never the password hash
   });
-revalidatePath("/", "layout");
-  const { adminPasswordHash, ...safeSettings } = updated;
-  return NextResponse.json(safeSettings);
+  revalidatePath("/", "layout");
+  return NextResponse.json(updated);
 });

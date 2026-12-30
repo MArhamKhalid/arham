@@ -27,7 +27,7 @@ export function isLiteDevice() {
 export function whenPreloaderDone(cb: () => void) {
   if (typeof window === "undefined") return () => {};
 
-  if ((window as any).__preloaderDone) {
+  if (window.__preloaderDone) {
     cb();
     return () => {};
   }

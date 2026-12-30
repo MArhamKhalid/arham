@@ -125,7 +125,7 @@ export default function HeroSection({ steamData, cs2Game, totalPlaytimeHours, ge
             </h2>
 
             <p className="text-xs 4xs:text-sm md:text-base lg:text-lg opacity-85 leading-relaxed max-w-2xl mx-auto">
-              I'm <strong className="text-[var(--second-text-color)] font-bold">{steamData.persona}</strong> — developer by day and a competitive player by night, with <strong className="text-[var(--foreground)] font-bold">{totalHours.toLocaleString("en-US")}+ hours</strong> on record and <strong className="text-[var(--foreground)] font-bold">{gamesCount} games</strong> played on Steam.
+              I&apos;m <strong className="text-[var(--second-text-color)] font-bold">{steamData.persona}</strong> — developer by day and a competitive player by night, with <strong className="text-[var(--foreground)] font-bold">{totalHours.toLocaleString("en-US")}+ hours</strong> on record and <strong className="text-[var(--foreground)] font-bold">{gamesCount} games</strong> played on Steam.
             </p>
           </div>
 

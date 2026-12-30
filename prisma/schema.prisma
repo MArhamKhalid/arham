@@ -64,3 +64,12 @@ model SiteSettings {
   adminPasswordHash  String?
   updatedAt          DateTime @updatedAt
 }
+
+// Request counters for login and the contact form (lib/rateLimit.ts)
+model RateLimit {
+  key     String   @id @db.VarChar(64)
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}

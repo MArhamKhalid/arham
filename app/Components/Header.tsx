@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, useLayoutEffect, useRef, useEffect } from "react";
 import { useTheme } from "./ThemeContext";
 import gsap from "gsap";
+import { isActivePath } from "@/lib/nav";
 
 const navLinks = [
   {
@@ -48,8 +49,7 @@ const Header = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   // const [settingsOpen, setSettingsOpen] = useState(false);
   const { theme, changeTheme } = useTheme();
-  const currentPath = usePathname();
-  const pathname = currentPath || "/";
+  const pathname = usePathname();
 
   useLayoutEffect(() => {
     gsap.set(".header-mobile", {
@@ -141,12 +141,13 @@ const Header = () => {
         </div>
         <div className=" links-container font-light w-full gap-x-15 flex flex-col 4xs:items-start gap-y-3 2xs:gap-y-5 md:gap-y-8 my-auto" >
           {navLinks.map((navLink, i) => {
-            const isActive = pathname === navLink.href;
+            const isActive = isActivePath(pathname, navLink.href);
             return (
               <Link
                 href={navLink.href}
                 key={i}
                 onClick={closeSidebar}
+                aria-current={isActive ? "page" : undefined}
                 className={` font-bold text-sm 4xs:text-base 3xs:text-xl sm:text-2xl md:text-3xl w-max h-max mobile-links outline-none ${isActive ? " text-[var(--foreground)] border-b md:border-b-3" : "text-[var(--second-text-color)] "} 
                 `}>
                 {navLink.navName}
@@ -183,12 +184,14 @@ const Header = () => {
           <button onClick={openSidebar} className="w-max text-xl 2xs:text-2xl md:text-3xl lg:hidden"><i className="fa-solid fa-bars-staggered rotate-180"></i></button>
           <div className="hidden lg:flex justify-end w-max h-max relative ">
             <div className=" links-container font-light w-max lg:gap-x-8 xl:gap-x-15 2xl:gap-x-10 4xl:gap-x-12 9xl:gap-x-15 flex justify-between items-center px-8.5 py-6 2xl:py-3.5 3xl:py-4.5 4xl:py-5 5xl:py-6 9xl:py-8 rounded-[50px] shadow-[0_0_30px_var(--foreground)] lg:bg-[var(--background)]" >
-              {navLinks.filter((link) => !link.hidden).map((navLink, i) => {
-                const isActive = pathname === navLink.href;
+              {/* Hidden links still show while they are the current page */}
+              {navLinks.filter((link) => !link.hidden || isActivePath(pathname, link.href)).map((navLink) => {
+                const isActive = isActivePath(pathname, navLink.href);
                 return (
                   <Link
                     href={navLink.href}
-                    key={i}
+                    key={navLink.href}
+                    aria-current={isActive ? "page" : undefined}
                     className={` outline-none font-medium lg:text-sm xl:text-base 2xl:text-base 5xl:text-base 9xl:text-lg font-NeveraRegular relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-[var(--foreground)] hover:text-[var(--foreground)] after:origin-left after:transition-transform after:duration-300 after:ease-in-out
                       ${isActive ? "after:scale-x-100 text-[var(--foreground)]" : "after:scale-x-0 hover:after:scale-x-100 "}`}
                   >

@@ -1,8 +1,14 @@
+// Admin session cookie: "<expiry>.<version>.<signature>", valid for 24 hours.
+// `version` is derived from the current admin password, so changing the
+// password signs out every existing session (checked in lib/auth.ts).
+export const SESSION_COOKIE = "admin-auth";
+const SESSION_SECONDS = 60 * 60 * 24;
+
 const encoder = new TextEncoder();
 
-async function sign(value: string) {
+async function hmac(value: string) {
   const secret = process.env.ADMIN_SESSION_SECRET;
-  if (!secret) throw new Error("ADMIN_SESSION_SECRET set nahi hai");
+  if (!secret) throw new Error("ADMIN_SESSION_SECRET is not set");
 
   const key = await crypto.subtle.importKey(
     "raw",
@@ -18,29 +24,47 @@ async function sign(value: string) {
     .join("");
 }
 
-function safeEqual(a: string, b: string) {
+/** Constant-time for strings of equal length. Compare digests, not raw secrets. */
+function equalDigests(a: string, b: string) {
   if (a.length !== b.length) return false;
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
 
-// Cookie ki value: "<expiry>.<signature>", 24 ghante valid
-export async function createSession() {
-  const expires = String(Date.now() + 24 * 60 * 60 * 1000);
-  return `${expires}.${await sign(expires)}`;
+/** Compares two secrets without leaking their length or content through timing. */
+export async function safeEqual(a: string, b: string) {
+  return equalDigests(await hmac(`compare:${a}`), await hmac(`compare:${b}`));
 }
 
-export async function verifySession(token?: string | null) {
-  if (!token) return false;
+const credentialVersion = async (credential: string) => (await hmac(`credential:${credential}`)).slice(0, 32);
 
-  const [expires, signature] = token.split(".");
-  if (!expires || !signature) return false;
+export async function createSession(credential: string) {
+  const payload = `${Date.now() + SESSION_SECONDS * 1000}.${await credentialVersion(credential)}`;
+  return `${payload}.${await hmac(`session:${payload}`)}`;
+}
+
+/**
+ * Checks signature and expiry (no database, safe for proxy.ts).
+ * Pass `credential` to also reject sessions issued before a password change.
+ */
+export async function verifySession(token?: string | null, credential?: string) {
+  const [expires, version, signature, extra] = token?.split(".") ?? [];
+  if (!expires || !version || !signature || extra !== undefined) return false;
   if (!(Number(expires) > Date.now())) return false;
 
   try {
-    return safeEqual(signature, await sign(expires));
+    if (!equalDigests(signature, await hmac(`session:${expires}.${version}`))) return false;
+    return credential === undefined || equalDigests(version, await credentialVersion(credential));
   } catch {
     return false;
   }
 }
+
+export const sessionCookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "strict",
+  maxAge: SESSION_SECONDS,
+  path: "/",
+} as const;

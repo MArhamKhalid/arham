@@ -24,10 +24,6 @@ export default function ServicesAdmin() {
   const [processingId, setProcessingId] = useState<number | null>(null);
   const [dbDown, setDbDown] = useState(false);
 
-  useEffect(() => {
-    fetchServices();
-  }, []);
-
   const fetchServices = async () => {
     setLoading(true);
     // 3 seconds ka delay data fetch hone par
@@ -43,6 +39,11 @@ export default function ServicesAdmin() {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load
+    fetchServices();
+  }, []);
 
   const handleDelete = async (id: number) => {
     setProcessingId(id);

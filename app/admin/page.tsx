@@ -32,10 +32,6 @@ export default function Dashboard() {
   const [dbDown, setDbDown] = useState(false);
   usePageReady(loading);
 
-  useEffect(() => {
-    fetchStats();
-  }, []);
-
   const fetchStats = async () => {
     setLoading(true);
     try {
@@ -64,7 +60,7 @@ export default function Dashboard() {
         totalServices: services.length,
         totalExperience: experience.length,
         totalMessages: messages.length,
-        unreadMessages: messages.filter((m: any) => !m.isRead).length,
+        unreadMessages: messages.filter((m: { isRead: boolean }) => !m.isRead).length,
       });
     } catch (error) {
       if (isDbDown(error)) setDbDown(true);
@@ -74,6 +70,11 @@ export default function Dashboard() {
     }
     
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load
+    fetchStats();
+  }, []);
 
   return (
     <section className="w-full h-max md:min-h-dvh px-4 pb-16 2xs:pb-26 pt-24 sm:px-6 sm:pt-28 md:pl-[90px] md:pt-[100px] md:pb-16 bg-[var(--background)] relative">
@@ -107,7 +108,7 @@ export default function Dashboard() {
                   <div className="w-12 h-7.5 bg-gray-500/20 rounded animate-pulse mb-1"></div>
                 ) : (
                   <p className="text-2xl sm:text-3xl font-bold leading-none mb-1">
-                    {(stats as any)[card.key]}
+                    {stats[card.key as keyof typeof stats]}
                   </p>
                 )}
                 <p className="text-xs sm:text-sm text-gray-500">{card.label}</p>

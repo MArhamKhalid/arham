@@ -60,7 +60,7 @@ useEffect(() => {
         const res = await fetch("/api/projects");
         const data = await res.json();
         if (!cancelled && Array.isArray(data)) {
-          setProjectCount(data.filter((p: any) => p.status === "Published").length);
+          setProjectCount(data.filter((p: { status: string }) => p.status === "Published").length);
         }
       } catch (error) {
         console.error("Failed to fetch project count", error);
@@ -136,7 +136,7 @@ useEffect(() => {
               </h2>
 
               <p className="text-xs 4xs:text-sm mobile:text-base md:text-lg text-[var(--second-text-color)]/85 font-Rationale leading-relaxed max-w-xl">
-                I provide modern web solutions with clean code, beautiful design and a focus on performance. Whether it's a website, UI/UX or custom project, I'm here to help bring your ideas to life.
+                I provide modern web solutions with clean code, beautiful design and a focus on performance. Whether it&apos;s a website, UI/UX or custom project, I&apos;m here to help bring your ideas to life.
               </p>
               <div className='w-20 h-1 bg-[var(--foreground)] rounded-full mt-4'></div>
             </div>

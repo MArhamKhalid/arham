@@ -30,6 +30,7 @@ function AddEditProjectForm() {
   const [loading, setLoading] = useState(true); // Overall loading state
   const [submitting, setSubmitting] = useState(false);
   const [dbDown, setDbDown] = useState(false);
+  const [formError, setFormError] = useState("");
 
   // Overall initial load / data fetch with 4 seconds delay
   useEffect(() => {
@@ -69,6 +70,7 @@ function AddEditProjectForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setFormError("");
 
     let imageUrl = existingImageUrl; // default: purani image (agar Edit mein nayi image select nahi ki)
 
@@ -83,7 +85,8 @@ function AddEditProjectForm() {
       });
 
       if (!uploadRes.ok) {
-        console.error("Image upload failed", uploadRes.status);
+        const { error } = await uploadRes.json().catch(() => ({ error: null }));
+        setFormError(error ?? `Image upload failed (${uploadRes.status})`);
         setSubmitting(false);
         return;
       }
@@ -122,7 +125,10 @@ function AddEditProjectForm() {
     setSubmitting(false);
     if (!res.ok) {
       if (res.status === 503) setDbDown(true);
-      else console.error("Save failed", res.status);
+      else {
+        const { error } = await res.json().catch(() => ({ error: null }));
+        setFormError(error ?? `Save failed (${res.status})`);
+      }
       return;
     }
     router.push("/admin/showcase");
@@ -143,6 +149,7 @@ function AddEditProjectForm() {
           </h1>
 
           {dbDown && <DbNotice className="mb-4" />}
+          {formError && <p role="alert" className="mb-4 text-sm text-red-500">{formError}</p>}
 
           {loading ? (
             /* Inputs aur fields ke liye Skeleton / Pulse Animation (Overall) */
@@ -180,7 +187,7 @@ function AddEditProjectForm() {
               <div className="flex flex-col gap-2 w-full">
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/png,image/jpeg,image/gif,image/webp,image/avif"
                   onChange={(e) => setImageFile(e.target.files?.[0] || null)}
                   className="text-[var(--second-text-color)] border-[var(--foreground)] border p-2 outline-none rounded w-full file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-[var(--foreground)] file:text-[var(--background)] file:cursor-pointer"
                   required={!editId}

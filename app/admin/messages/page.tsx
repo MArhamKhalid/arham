@@ -23,10 +23,6 @@ export default function MessagesAdmin() {
   const [processingId, setProcessingId] = useState<number | null>(null);
   const [dbDown, setDbDown] = useState(false);
 
-  useEffect(() => {
-    fetchMessages();
-  }, []);
-
   const fetchMessages = async () => {
     setLoading(true);
     // Data fetching par 5 seconds ka delay lagaya hai
@@ -41,11 +37,16 @@ export default function MessagesAdmin() {
     }
     setLoading(false);
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial load
+    fetchMessages();
+  }, []);
   
 
   // Message khol kar dekhna - read mark hoga automatically
   const handleOpen = async (id: number) => {
-    const data = await fetch(`/api/messages/${id}`)
+    const data = await fetch(`/api/messages/${id}`, { method: "PATCH" })
       .then(readJson)
       .catch((error) => {
         if (isDbDown(error)) setDbDown(true);
@@ -107,7 +108,7 @@ export default function MessagesAdmin() {
             )}
           </h1>
           <p className="text-xs sm:text-sm mt-1">
-            Messages submitted through your portfolio's contact form.
+            Messages submitted through your portfolio&apos;s contact form.
           </p>
           {dbDown && <DbNotice className="mt-2" />}
         </div>
@@ -201,7 +202,7 @@ export default function MessagesAdmin() {
 
                     <div className="flex items-center gap-3 shrink-0">
                       <a
-                        href={`mailto:${selected.email}?subject=Re: ${selected.subject}`}
+                        href={`mailto:${encodeURIComponent(selected.email)}?subject=${encodeURIComponent(`Re: ${selected.subject}`)}`}
                         className="bg-[var(--foreground)] text-[var(--text-color)] px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap"
                       >
                         Reply

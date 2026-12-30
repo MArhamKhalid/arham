@@ -61,14 +61,13 @@ export default function GamingClient({ steamData }: Props) {
 
   // Modal chunk idle time mein pehle se load kar lo
   useEffect(() => {
-    const w = window as any;
     const warm = () => {
       void import("./GameModal");
     };
-    const id = w.requestIdleCallback ? w.requestIdleCallback(warm) : window.setTimeout(warm, 2500);
+    const id = window.requestIdleCallback ? window.requestIdleCallback(warm) : window.setTimeout(warm, 2500);
 
     return () => {
-      if (w.cancelIdleCallback) w.cancelIdleCallback(id);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(id);
       else window.clearTimeout(id);
     };
   }, []);

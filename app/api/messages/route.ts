@@ -1,10 +1,12 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { withDb } from "@/lib/dbErrors";
+import { withAdmin } from "@/lib/auth";
 import { withFallback } from "@/lib/data";
+import { rateLimit } from "@/lib/rateLimit";
+import { contactSchema, parseBody } from "@/lib/validation";
 
 // Admin ke liye - sab messages fetch karna
-export const GET = withDb(async function GET() {
+export const GET = withAdmin(async function GET() {
   const messages = await prisma.message.findMany({
     orderBy: { createdAt: "desc" },
   });
@@ -14,14 +16,15 @@ export const GET = withDb(async function GET() {
 // Contact form se naya message save karna.
 // Email (/api/contact) already ja chuki hoti hai, is liye DB fail ho to bhi 200.
 export async function POST(req: Request) {
-  const body = await req.json();
-  const { name, email, subject, message } = body;
+  const limited = await rateLimit("message", req);
+  if (limited) return limited;
 
-  const { data: saved, source } = await withFallback(
-    () => prisma.message.create({ data: { name, email, subject, message } }),
+  const body = await parseBody(req, contactSchema);
+  if (!body.ok) return body.response;
+
+  const { source } = await withFallback(
+    () => prisma.message.create({ data: body.data, select: { id: true } }),
     () => null
   );
-
-  if (source === "db" && saved) return NextResponse.json(saved);
-  return NextResponse.json({ ok: true, saved: false });
+  return NextResponse.json({ ok: true, saved: source === "db" });
 }

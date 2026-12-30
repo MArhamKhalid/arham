@@ -1,24 +1,37 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { verifySession } from "@/lib/session";
+import { SESSION_COOKIE, verifySession } from "@/lib/session";
 import { isJsonOnly } from "@/lib/dbErrors";
 
-// Public site ye padhti hai, is liye GET khula rahega
+// First gate only: every admin route handler checks the session again (lib/auth.ts).
+
+// Public site ye padhti hai, is liye GET khula rahega (sirf list, /[id] nahi)
 const PUBLIC_READ = ["/api/projects", "/api/services", "/api/experience", "/api/settings"];
+const PUBLIC_POST = ["/api/login", "/api/logout", "/api/contact", "/api/messages"];
 
 function isPublicApi(path: string, method: string) {
-  if (path === "/api/login" || path === "/api/logout" || path === "/api/contact") return true;
-  if (method === "POST" && path === "/api/messages") return true; // contact form
-  if (method === "GET" && PUBLIC_READ.some((p) => path === p || path.startsWith(`${p}/`))) return true;
-  return false;
+  return method === "POST" ? PUBLIC_POST.includes(path) : method === "GET" && PUBLIC_READ.includes(path);
 }
 
-export async function middleware(req: NextRequest) {
+/** CSRF: browsers always send Origin on cross-site writes, so it must match our host. */
+function isCrossSiteWrite(req: NextRequest) {
+  if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return false;
+  const origin = req.headers.get("origin");
+  if (origin === null) return req.headers.get("sec-fetch-site") === "cross-site";
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  return !URL.canParse(origin) || new URL(origin).host !== host;
+}
+
+export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  if (isCrossSiteWrite(req)) {
+    return NextResponse.json({ error: "Cross-site request blocked" }, { status: 403 });
+  }
 
   // CONTENT_SOURCE=json: no database, so no admin and no writes
   if (isJsonOnly()) return jsonOnlyMode(req, pathname);
-  const authed = await verifySession(req.cookies.get("admin-auth")?.value);
+  const authed = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
 
   // API routes
   if (pathname.startsWith("/api/")) {

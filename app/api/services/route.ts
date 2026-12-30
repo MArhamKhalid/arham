@@ -1,20 +1,19 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { withDb } from "@/lib/dbErrors";
+import { isAdminOrFalse, withAdmin } from "@/lib/auth";
 import { getAllServicesForApi } from "@/lib/data";
+import { parseBody, serviceSchema } from "@/lib/validation";
 
+// Public: published rows only. Drafts are included for a signed-in admin.
 export async function GET() {
-  const { data, source } = await getAllServicesForApi();
+  const { data, source } = await getAllServicesForApi(await isAdminOrFalse());
   return NextResponse.json(data, { headers: { "x-content-source": source } });
 }
 
-export const POST = withDb(async function POST(req: Request) {
-  const body = await req.json();
-  const { cardIcon, cardName, cardDescription, order, status } = body;
+export const POST = withAdmin(async function POST(req: Request) {
+  const body = await parseBody(req, serviceSchema);
+  if (!body.ok) return body.response;
 
-  const service = await prisma.service.create({
-    data: { cardIcon, cardName, cardDescription, order: Number(order) || 0, status },
-  });
-
-  return NextResponse.json(service);
+  const created = await prisma.service.create({ data: body.data });
+  return NextResponse.json(created);
 });

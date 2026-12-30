@@ -1,7 +1,9 @@
-let inflight: Promise<any> | null = null;
+import type { ContentSettings } from "@/lib/content";
+
+let inflight: Promise<ContentSettings> | null = null;
 let fetchedAt = 0;
 
-export function getSettings(maxAgeMs = 30000): Promise<any> {
+export function getSettings(maxAgeMs = 30000): Promise<ContentSettings> {
   if (inflight && Date.now() - fetchedAt < maxAgeMs) return inflight;
 
   fetchedAt = Date.now();
